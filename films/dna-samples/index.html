@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Channel DNA samples</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, createRng, lerp, smoothstep as ease, smootherstep, noise2D, TAU, Easing } from "/core/runtime/motion.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+
+const DUR = 64;
+const world = createPhysicalWorld("noir-maquette", { floor: false, fov: 30, shadowSpan: 70, fogDensity: 0.0035, exposure: 1.0 });
+const { scene, camera, renderer, sun, hemi, rim } = world;
+scene.environmentIntensity = 0.25;
+sun.shadow.camera.far = 400;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.04;
+
+const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
+const { stone } = PhysicalMaterials;
+const matte = (color, roughness = 0.85, metalness = 0.04) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+const glossy = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.18, metalness: 0.3 });
+const luminous = (color) => new THREE.MeshBasicMaterial({ color, toneMapped: false });
+
+const groundMat = matte("#3D4433");
+const fieldMat = matte("#4A4F37");
+const roadMat = matte("#26272A", 0.95);
+const wallMat = stone("#B9B1A2");
+const wallHot = new THREE.MeshStandardMaterial({ color: "#B9B1A2", roughness: 0.9, emissive: "#FF8A2A", emissiveIntensity: 0 });
+const houseMat = stone("#D8D1C3");
+const roofMat = matte("#8E8677");
+const winMat = matte("#14181D", 0.4);
+const neighborMats = ["#C9C0AF", "#BFB6A4", "#D2CABB", "#B4AB9A"].map(c => stone(c));
+const treeMat = matte("#2F3B27");
+const trunkMat = matte("#4B3A2A");
+const heliMat = matte("#58616A", 0.55, 0.3);
+const heliDark = matte("#1B1F22", 0.5, 0.3);
+const glassMat = glossy("#0C1116");
+const wireMat = matte("#3A3A3A", 0.5, 0.6);
+const carMat = matte("#E8E4DA", 0.35, 0.2);
+const gateMat = matte("#5A4E3E", 0.7, 0.3);
+
+function mesh(parent, geo, mat, x = 0, y = 0, z = 0, shadow = true) {
+  const o = new THREE.Mesh(geo, mat);
+  o.position.set(x, y, z);
+  o.castShadow = o.receiveShadow = shadow;
+  parent.add(o);
+  return o;
+}
+function group(parent, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  parent.add(g);
+  return g;
+}
+const unitBox = new THREE.BoxGeometry(1, 1, 1);
+function box(parent, mat, x, y, z, w, h, d, yaw = 0) {
+  const o = mesh(parent, unitBox, mat, x, y, z);
+  o.scale.set(w, h, d);
+  o.rotation.y = yaw;
+  return o;
+}
+function texture(w, h, paint) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  paint(c.getContext("2d"), w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const falloff = texture(128, 128, g => {
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  [1, 0.7, 0.35, 0.12, 0.03, 0].forEach((a, i) => grad.addColorStop(i / 5, `rgba(255,255,255,${a})`));
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+});
+
+const ground = mesh(scene, new THREE.PlaneGeometry(1400, 1400), groundMat, 0, 0, 0);
+ground.rotation.x = -PI / 2;
+ground.castShadow = false;
+
+const rng = createRng("abbottabad / town");
+for (let i = 0; i < 26; i++) {
+  const w = 40 + rng() * 70, d = 30 + rng() * 60;
+  const x = (rng() - 0.5) * 900, z = (rng() - 0.5) * 900;
+  if (Math.abs(x) < 90 && Math.abs(z) < 80) continue;
+  const f = mesh(scene, new THREE.PlaneGeometry(w, d), fieldMat, x, 0.02, z);
+  f.rotation.x = -PI / 2; f.rotation.z = rng() * 0.4; f.castShadow = false;
+}
+const roads = [
+  [0, 0.04, 42, 1400, 7, 0.035],
+  [-70, 0.05, 0, 7, 1400, 0.02],
+  [120, 0.05, 0, 6, 1400, -0.03],
+  [0, 0.05, -95, 1400, 6, 0.0],
+];
+for (const [x, y, z, w, d, yaw] of roads) {
+  const r = mesh(scene, new THREE.PlaneGeometry(w, d), roadMat, x, y, z);
+  r.rotation.x = -PI / 2; r.rotation.z = yaw; r.castShadow = false;
+}
+const neighbors = new THREE.Group(); scene.add(neighbors);
+for (let gx = -260; gx <= 260; gx += 26) {
+  for (let gz = -260; gz <= 260; gz += 24) {
+    const x = gx + (rng() - 0.5) * 9, z = gz + (rng() - 0.5) * 8;
+    if (Math.abs(x) < 52 && Math.abs(z) < 46) continue;
+    if (Math.abs(z - 42) < 9 || Math.abs(x + 70) < 8 || Math.abs(x - 120) < 7 || Math.abs(z + 95) < 7) continue;
+    if (rng() < 0.32) continue;
+    const w = 8 + rng() * 7, d = 7 + rng() * 6, h = 3 + Math.floor(rng() * 2) * 3;
+    box(neighbors, neighborMats[Math.floor(rng() * 4)], x, h / 2, z, w, h, d, (rng() - 0.5) * 0.12);
+    if (rng() < 0.5) box(neighbors, wallMat, x, 1.1, z + d / 2 + 2.5, w + 2, 2.2, 0.35);
+  }
+}
+function tree(x, z, s) {
+  mesh(scene, new THREE.CylinderGeometry(0.25 * s, 0.35 * s, 3 * s, 6), trunkMat, x, 1.5 * s, z);
+  const c = mesh(scene, new THREE.IcosahedronGeometry(2.4 * s, 0), treeMat, x, 4.2 * s, z);
+  c.scale.y = 1.15;
+}
+const trng = createRng("trees");
+for (let i = 0; i < 60; i++) {
+  const x = (trng() - 0.5) * 420, z = (trng() - 0.5) * 420;
+  if (Math.abs(x) < 46 && Math.abs(z) < 40) continue;
+  tree(x, z, 0.8 + trng() * 0.7);
+}
+
+const compound = new THREE.Group(); scene.add(compound);
+const PLOT = [[-30, -26], [28, -30], [31, 24], [-28, 27]];
+const WALL_H = [4.4, 4.0, 5.5, 4.2];
+const southZ = x => lerp(24, 27, (31 - x) / 59);
+const wallSegs = [];
+PLOT.forEach(([x0, z0], i) => {
+  const [x1, z1] = PLOT[(i + 1) % PLOT.length];
+  const len = Math.hypot(x1 - x0, z1 - z0), yaw = -Math.atan2(z1 - z0, x1 - x0);
+  const h = WALL_H[i];
+  const w = box(compound, i === 2 ? wallHot : wallMat, (x0 + x1) / 2, h / 2, (z0 + z1) / 2, len + 0.5, h, 0.5, yaw);
+  wallSegs.push({ x0, z0, x1, z1, h, yaw, len, mesh: w });
+  const wire = mesh(compound, new THREE.CylinderGeometry(0.045, 0.045, len, 5), wireMat, (x0 + x1) / 2, h + 0.55, (z0 + z1) / 2);
+  wire.rotation.set(0, yaw, PI / 2);
+  const n = Math.floor(len / 1.8);
+  for (let k = 0; k <= n; k++) {
+    const u = k / n, px = lerp(x0, x1, u), pz = lerp(z0, z1, u);
+    const post = mesh(compound, new THREE.BoxGeometry(0.07, 0.75, 0.07), wireMat, px, h + 0.35, pz);
+    post.rotation.z = (k % 2 ? 0.35 : -0.35);
+    post.rotation.y = yaw;
+  }
+});
+box(compound, gateMat, -1, 2.0, southZ(-1) + 0.32, 5, 3.6, 0.25, -Math.atan2(3, 59) * -1);
+box(compound, gateMat, -29.2, 1.9, 4, 0.25, 3.4, 4.5, 0.04);
+box(compound, wallMat, -9, 1.6, 0.5, 40, 3.2, 0.4, 0.02);
+box(compound, wallMat, 22, 1.6, -0.3, 18, 3.2, 0.4, 0.02);
+box(compound, wallMat, -6, 1.6, -13, 0.4, 3.2, 26, 0.0);
+
+const house = group(compound, 9, 0, -12);
+box(house, houseMat, 0, 1.5, 0, 18, 3, 13);
+box(house, houseMat, 0, 4.5, 0, 18, 3, 13);
+box(house, houseMat, 2, 7.5, -2, 11, 3, 8.5);
+box(house, roofMat, 0, 3.05, 0, 18.3, 0.12, 13.3);
+box(house, roofMat, 0, 6.05, 0, 18.3, 0.16, 13.3);
+box(house, roofMat, 2, 9.05, -2, 11.3, 0.16, 8.8);
+const privacy = box(house, houseMat, 0, 7.1, 6.3, 18, 2.1, 0.35);
+box(house, houseMat, -8.85, 7.1, 2.5, 0.35, 2.1, 7.6);
+for (const [x, y, z, w, h] of [[-5, 1.6, 6.52, 1.1, 1.1], [4, 4.6, 6.52, 1.1, 1.1], [6, 1.6, 6.52, 1.1, 1.1], [2, 7.7, 2.27, 1, 0.9]]) box(house, winMat, x, y, z, w, h, 0.06);
+box(house, gateMat, -1, 1.15, 6.55, 1.6, 2.3, 0.1);
+const guest = group(compound, -18, 0, -16);
+box(guest, houseMat, 0, 1.5, 0, 10, 3, 7);
+box(guest, roofMat, 0, 3.05, 0, 10.3, 0.12, 7.3);
+box(guest, winMat, 2, 1.6, 3.52, 1, 1, 0.06);
+box(guest, gateMat, -2, 1.1, 3.55, 1.4, 2.2, 0.1);
+for (const [x, z, s] of [[-24, 20, 0.7], [24, 15, 0.8], [-24, -23, 0.6], [20, 18, 0.6]]) tree(x, z, s);
+compound.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+
+function helicopter() {
+  const root = new THREE.Group(); scene.add(root);
+  const body = group(root);
+  const cabin = mesh(body, new THREE.CapsuleGeometry(1.15, 6.2, 6, 14), heliMat, 1.2, 0, 0);
+  cabin.rotation.z = PI / 2; cabin.scale.set(1, 1, 1.05);
+  mesh(body, new THREE.BoxGeometry(5.2, 1.0, 1.9), heliMat, 0.6, 1.05, 0);
+  const nose = mesh(body, new THREE.SphereGeometry(1.1, 14, 10), heliMat, 5.0, -0.15, 0);
+  nose.scale.set(1.25, 0.85, 1.0);
+  const glass = mesh(body, new THREE.SphereGeometry(1.0, 14, 10, 0, PI, 0, PI / 2), glassMat, 4.6, 0.25, 0);
+  glass.rotation.set(0, PI / 2, 0); glass.scale.set(1.12, 0.75, 1.15);
+  const boom = mesh(body, new THREE.CylinderGeometry(0.32, 0.62, 9.2, 10), heliMat, -6.9, 0.55, 0);
+  boom.rotation.z = PI / 2;
+  const fin = mesh(body, new THREE.BoxGeometry(1.5, 2.4, 0.22), heliMat, -11.3, 1.6, 0);
+  fin.rotation.z = -0.35;
+  mesh(body, new THREE.BoxGeometry(1.3, 0.1, 3.4), heliMat, -10.6, 0.7, 0);
+  for (const s of [-1, 1]) {
+    mesh(body, new THREE.CylinderGeometry(0.34, 0.34, 0.25, 12), heliDark, 2.6, -1.45, s * 1.3).rotation.x = PI / 2;
+    mesh(body, new THREE.BoxGeometry(0.15, 0.8, 0.15), heliDark, 2.6, -1.05, s * 1.2);
+  }
+  mesh(body, new THREE.CylinderGeometry(0.22, 0.22, 0.2, 10), heliDark, -9.7, -0.2, 0).rotation.x = PI / 2;
+  mesh(body, new THREE.CylinderGeometry(0.16, 0.16, 0.8, 8), heliDark, 1.0, 1.8, 0);
+  const rotor = group(body, 1.0, 2.25, 0);
+  mesh(rotor, new THREE.CylinderGeometry(0.42, 0.42, 0.3, 12), heliDark);
+  for (let k = 0; k < 4; k++) {
+    const b = mesh(rotor, new THREE.BoxGeometry(8.0, 0.06, 0.5), heliDark, 0, 0.05, 0);
+    b.geometry = b.geometry.clone(); b.geometry.translate(4.1, 0, 0);
+    b.rotation.y = k * PI / 2;
+  }
+  const disc = mesh(rotor, new THREE.CircleGeometry(8.2, 48), new THREE.MeshBasicMaterial({ color: "#9FB3C2", transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }), 0, 0.02, 0, false);
+  disc.rotation.x = -PI / 2;
+  const tail = group(body, -11.4, 1.9, 0.3);
+  for (let k = 0; k < 4; k++) {
+    const b = mesh(tail, new THREE.BoxGeometry(0.16, 1.5, 0.05), heliDark);
+    b.geometry = b.geometry.clone(); b.geometry.translate(0, 0.75, 0);
+    b.rotation.z = k * PI / 2;
+  }
+  root.traverse(o => { if (o.isMesh && o !== disc) { o.castShadow = true; o.receiveShadow = true; } });
+  return { root, body, rotor, tail, disc };
+}
+const h1 = helicopter(), h2 = helicopter();
+function project(st, p) {
+  const v = p.clone().project(camera);
+  return { x: st.W * (1 + v.x) / 2, y: st.H * (1 - v.y) / 2, ok: v.z < 1 && v.z > -1 };
+}
+
+const sans = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
+const mono = 'Consolas, "SFMono-Regular", Menlo, monospace';
+const white = "#F4F2EC", silver = "#C4CDD4", red = "#FF4457", amber = "#FFB547", cyan = "#8FE3FF";
+
+function type(st, text, x, y, size, opts = {}) {
+  return st.drawText(text, x, y, { family: mono, size, color: white, weight: 600, letterSpacing: 1.6, baseline: "top", role: "telemetry", ...opts });
+}
+function tag(st, p3, title, sub, alpha, color, dx, dy) {
+  if (alpha <= 0.01) return;
+  const p = project(st, p3);
+  if (!p.ok) return;
+  const g = st.ctx;
+  const ex = p.x + dx, ey = p.y + dy;
+  g.save();
+  g.globalAlpha = alpha;
+  g.strokeStyle = color; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(ex, ey); g.lineTo(ex + (dx >= 0 ? 26 : -26), ey); g.stroke();
+  g.fillStyle = color; g.beginPath(); g.arc(p.x, p.y, 6, 0, TAU); g.fill();
+  g.strokeStyle = "#0008"; g.lineWidth = 2; g.stroke();
+  g.restore();
+  const tx = ex + (dx >= 0 ? 36 : -36), align = dx >= 0 ? "left" : "right";
+  type(st, title, tx, ey - 15, 24, { color, align, alpha, role: "label", shadowBlur: 8, shadowColor: "#000D" });
+  if (sub) type(st, sub, tx, ey + 15, 19, { color: silver, align, alpha, role: "label", letterSpacing: 1.2, shadowBlur: 8, shadowColor: "#000D" });
+}
+
+function backdrop(st, d) {
+  const g = st.ctx;
+  const sky = g.createLinearGradient(0, 0, 0, st.H);
+  sky.addColorStop(0, hexLerp(night.bgTop, day.bgTop, d));
+  sky.addColorStop(1, hexLerp(night.bgBot, day.bgBot, d));
+  g.fillStyle = sky; g.fillRect(0, 0, st.W, st.H);
+}
+const grain = texture(192, 192, (g, w, h) => {
+  const rand = createRng("grain"), im = g.createImageData(w, h);
+  for (let i = 0; i < im.data.length; i += 4) {
+    im.data[i] = im.data[i + 1] = im.data[i + 2] = rand() < 0.5 ? 255 : 0;
+    im.data[i + 3] = Math.floor(12 * rand());
+  }
+  g.putImageData(im, 0, 0);
+}).image;
+
+const shot = new URLSearchParams(location.search).get("shot") || "macro";
+const stage = new ExplainerStage({ id: "dna-" + shot, title: "Channel DNA sample", duration: 1, fps: 30, bg: "#04070D" });
+
+sun.color.set("#A9BFE8"); sun.intensity = 1.7; sun.position.set(-70, 130, -50);
+hemi.color.set("#3A4E78"); hemi.groundColor.set("#0B0F16"); hemi.intensity = 0.85;
+rim.color.set("#6FA8FF"); rim.intensity = 1.4;
+scene.fog.color.set("#101B2E"); scene.fog.density = 0.003;
+renderer.toneMappingExposure = 1.3;
+
+const blue = "#7DB5FF";
+const CRASH = V(-6, 1.25, 13.4);
+function pose(h, pos, yaw, pitch, roll, rotorA) {
+  h.root.position.copy(pos);
+  h.root.rotation.set(0, yaw, 0);
+  h.body.rotation.set(roll, 0, pitch);
+  h.rotor.rotation.y = rotorA;
+  h.tail.rotation.z = rotorA * 1.7;
+}
+
+const edgeMat = new THREE.LineBasicMaterial({ color: cyan, transparent: true, opacity: 0.9 });
+const edgeFaint = new THREE.LineBasicMaterial({ color: cyan, transparent: true, opacity: 0.35 });
+function outline(m, mat = edgeMat) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), mat);
+  m.add(e);
+  return e;
+}
+const slabMat = new THREE.MeshStandardMaterial({ color: "#1C2C40", roughness: 0.8, metalness: 0.05, transparent: true, opacity: 0.92 });
+const cutWall = stone("#D8D1C3");
+const ghostMat = new THREE.MeshStandardMaterial({ color: "#2A3B52", roughness: 0.9, transparent: true, opacity: 0.35, depthWrite: false });
+const privacyHot = new THREE.MeshStandardMaterial({ color: "#D8D1C3", roughness: 0.9, emissive: "#FFB547", emissiveIntensity: 0.55 });
+
+function storey(parent, y, w, d, ox, oz, partitions, wallH, privacy) {
+  const g = group(parent, ox, y, oz);
+  const slab = box(g, slabMat, 0, 0, 0, w, 0.35, d);
+  outline(slab);
+  const t = 0.3;
+  for (const [x, z, ww, dd] of [[0, -d / 2, w, t], [0, d / 2, w, t], [-w / 2, 0, t, d], [w / 2, 0, t, d]]) {
+    const m = box(g, cutWall, x, wallH / 2 + 0.17, z, ww, wallH, dd);
+    outline(m, edgeFaint);
+  }
+  for (const [x, z, ww, dd] of partitions) {
+    const m = box(g, cutWall, x, wallH / 2 + 0.17, z, ww, wallH, dd);
+    outline(m, edgeFaint);
+  }
+  if (privacy) {
+    const m = box(g, privacyHot, 0, 2.1 / 2 + 0.17, d / 2 + 1.6, w, 2.1, 0.3);
+    outline(m);
+  }
+  return g;
+}
+
+const grooves = texture(256, 256, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 8) { g.fillStyle = "#5E5E5E"; g.fillRect(x, 0, 2, h); g.fillStyle = "#A2A2A2"; g.fillRect(x + 3, 0, 1, h); }
+});
+grooves.wrapS = grooves.wrapT = THREE.RepeatWrapping; grooves.repeat.set(1, 2);
+function clay(color, opacity = 1) {
+  return new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.03, bumpMap: grooves, bumpScale: 3, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+}
+const UP = V(0, 1, 0);
+function seg(parent, a, b, r0, r1, mat) {
+  const d = b.clone().sub(a), len = d.length();
+  const m = mesh(parent, new THREE.CylinderGeometry(r1, r0, len, 14), mat);
+  m.position.copy(a).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(UP, d.normalize());
+  return m;
+}
+function ball(parent, c, r, mat, sx = 1, sy = 1, sz = 1) {
+  const m = mesh(parent, new THREE.SphereGeometry(r, 16, 12), mat, c.x, c.y, c.z);
+  m.scale.set(sx, sy, sz);
+  return m;
+}
+function block(parent, c, w, h, d, mat, dir = null) {
+  const m = mesh(parent, new THREE.BoxGeometry(w, h, d), mat, c.x, c.y, c.z);
+  if (dir) m.quaternion.setFromUnitVectors(UP, dir.clone().normalize());
+  return m;
+}
+const POSES = {
+  stand: {
+    pelvis: [0, 0.96, 0], chest: [0.02, 1.36, 0], neck: [0.03, 1.55, 0], head: [0.04, 1.69, 0],
+    hipL: [0, 0.93, -0.1], kneeL: [0.04, 0.52, -0.11], ankleL: [0, 0.09, -0.12],
+    hipR: [0, 0.93, 0.1], kneeR: [0.02, 0.52, 0.12], ankleR: [-0.02, 0.09, 0.14],
+    shL: [0, 1.45, -0.2], elL: [0.16, 1.2, -0.25], wrL: [0.42, 1.25, -0.06],
+    shR: [0, 1.45, 0.2], elR: [0.04, 1.15, 0.27], wrR: [0.2, 1.12, 0.1],
+    rifle: [[-0.02, 1.13, 0.08], [0.78, 1.28, -0.05]],
+  },
+  walk: {
+    pelvis: [0, 0.93, 0], chest: [0.08, 1.33, 0], neck: [0.11, 1.52, 0], head: [0.14, 1.65, 0],
+    hipL: [0, 0.9, -0.1], kneeL: [0.22, 0.52, -0.11], ankleL: [0.32, 0.09, -0.11],
+    hipR: [0, 0.9, 0.1], kneeR: [-0.06, 0.5, 0.11], ankleR: [-0.3, 0.15, 0.11],
+    shL: [0.07, 1.42, -0.2], elL: [0.24, 1.18, -0.25], wrL: [0.5, 1.22, -0.06],
+    shR: [0.07, 1.42, 0.2], elR: [0.11, 1.12, 0.27], wrR: [0.28, 1.09, 0.1],
+    rifle: [[0.05, 1.1, 0.08], [0.86, 1.22, -0.05]],
+  },
+  kneel: {
+    pelvis: [-0.05, 0.6, 0], chest: [0.06, 0.98, 0], neck: [0.1, 1.16, 0], head: [0.15, 1.29, 0],
+    hipL: [-0.05, 0.58, -0.11], kneeL: [0.36, 0.5, -0.12], ankleL: [0.34, 0.09, -0.12],
+    hipR: [-0.05, 0.58, 0.11], kneeR: [-0.06, 0.1, 0.12], ankleR: [-0.46, 0.1, 0.12],
+    shL: [0.06, 1.07, -0.2], elL: [0.3, 0.98, -0.2], wrL: [0.5, 1.1, -0.04],
+    shR: [0.05, 1.07, 0.2], elR: [0.12, 0.92, 0.26], wrR: [0.2, 1.06, 0.12],
+    rifle: [[0.02, 1.1, 0.13], [0.86, 1.16, 0.0]],
+  },
+};
+function cap(parent, a, b, r, mat) {
+  const d = b.clone().sub(a), len = d.length();
+  const m = mesh(parent, new THREE.CapsuleGeometry(r, Math.max(0.001, len), 6, 16), mat);
+  m.position.copy(a).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(UP, d.normalize());
+  return m;
+}
+function oriented(parent, c, w, h, d, mat, up, fwd) {
+  const u = up.clone().normalize();
+  const f = fwd.clone().sub(u.clone().multiplyScalar(fwd.dot(u))).normalize();
+  const sd = new THREE.Vector3().crossVectors(f, u).normalize();
+  const m = mesh(parent, new THREE.BoxGeometry(w, h, d, 2, 2, 2), mat, c.x, c.y, c.z);
+  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f, u, sd));
+  return m;
+}
+function soldier(poseName, color, opacity = 1) {
+  const P = Object.fromEntries(Object.entries(POSES[poseName]).map(([k, v]) => [k, k === "rifle" ? v.map(q => V(...q)) : V(...v)]));
+  const root = new THREE.Group(); scene.add(root);
+  const body = clay(color, opacity), dark = clay(new THREE.Color(color).multiplyScalar(0.72), opacity);
+  const up = P.neck.clone().sub(P.pelvis), fwd = V(1, 0, 0);
+  const t1 = cap(root, P.pelvis.clone().add(V(0, 0.08, 0)), P.neck.clone().add(V(0, -0.1, 0)), 0.17, body);
+  t1.scale.set(0.82, 1, 1.12);
+  cap(root, P.shL, P.shR, 0.085, body);
+  cap(root, P.hipL, P.hipR, 0.115, body);
+  const plateC = P.pelvis.clone().lerp(P.neck, 0.6);
+  oriented(root, plateC.clone().add(V(0.13, 0, 0)), 0.07, 0.36, 0.32, dark, up, fwd);
+  oriented(root, plateC.clone().add(V(-0.14, 0, 0)), 0.07, 0.36, 0.3, dark, up, fwd);
+  for (const dz of [-0.095, 0, 0.095]) oriented(root, P.pelvis.clone().lerp(P.neck, 0.47).add(V(0.185, 0, dz)), 0.06, 0.12, 0.08, dark, up, fwd);
+  cap(root, P.pelvis.clone().add(V(0, 0.04, -0.17)), P.pelvis.clone().add(V(0, 0.04, 0.17)), 0.05, dark).scale.set(1.9, 1, 1);
+  cap(root, P.neck.clone().add(V(0, -0.04, 0)), P.head.clone().add(V(0, -0.06, 0)), 0.055, body);
+  ball(root, P.head, 0.105, body, 0.95, 1.12, 0.92);
+  const helm = mesh(root, new THREE.SphereGeometry(0.128, 20, 12, 0, TAU, 0, PI * 0.5), body, P.head.x - 0.008, P.head.y + 0.03, P.head.z);
+  helm.scale.set(1.08, 0.98, 1.0);
+  const brim = mesh(root, new THREE.TorusGeometry(0.128, 0.014, 8, 28), dark, P.head.x - 0.008, P.head.y + 0.03, P.head.z);
+  brim.rotation.x = PI / 2; brim.scale.set(1.08, 1, 1);
+  oriented(root, P.head.clone().add(V(0.115, 0.085, 0)), 0.04, 0.05, 0.06, dark, UP, fwd);
+  for (const dz of [-0.03, 0.03]) {
+    const tube = mesh(root, new THREE.CapsuleGeometry(0.019, 0.05, 4, 10), dark, P.head.x + 0.13, P.head.y + 0.135, P.head.z + dz);
+    tube.rotation.z = -0.45;
+  }
+  for (const [h, k, a] of [[P.hipL, P.kneeL, P.ankleL], [P.hipR, P.kneeR, P.ankleR]]) {
+    cap(root, h, k, 0.082, body);
+    cap(root, k, a, 0.062, body);
+    const kd = a.clone().sub(k);
+    oriented(root, k.clone().add(V(0.065, -0.02, 0)), 0.04, 0.09, 0.1, dark, kd, fwd);
+    const boot = cap(root, a.clone().add(V(-0.06, -0.03, 0)), a.clone().add(V(0.13, -0.035, 0)), 0.058, dark);
+    boot.scale.set(1, 1, 1.15);
+    oriented(root, h.clone().lerp(k, 0.5).add(V(0, 0, Math.sign(h.z) * 0.085)), 0.11, 0.12, 0.04, dark, k.clone().sub(h), fwd);
+  }
+  for (const [sh, el, wr] of [[P.shL, P.elL, P.wrL], [P.shR, P.elR, P.wrR]]) {
+    cap(root, sh, el, 0.058, body);
+    cap(root, el, wr, 0.047, body);
+    ball(root, wr, 0.048, dark, 1.25, 1, 1);
+  }
+  const [r0, r1] = P.rifle;
+  const rd = r1.clone().sub(r0);
+  cap(root, r0, r0.clone().addScaledVector(rd, 0.72), 0.034, dark);
+  cap(root, r0.clone().addScaledVector(rd, 0.7), r1, 0.016, dark);
+  oriented(root, r0.clone().addScaledVector(rd, 0.38).add(V(0, -0.075, 0)), 0.05, 0.13, 0.04, dark, UP, rd);
+  oriented(root, r0.clone().addScaledVector(rd, 0.48).add(V(0, 0.055, 0)), 0.12, 0.04, 0.04, dark, UP, rd);
+  root.traverse(o => { if (o.isMesh) { o.castShadow = opacity >= 1; o.receiveShadow = true; } });
+  return root;
+}
+
+function hud(st, chapter, stamp) {
+  const s = st.safe, L = s.left + 8, R = s.right - 8, top = s.top + 4;
+  type(st, chapter[0], L, top, 22, { color: red, role: "chapter" });
+  type(st, "/  " + chapter[1], L + 53, top, 22, { role: "chapter" });
+  const tc = type(st, stamp, R, top, 22, { align: "right" });
+  st.ctx.fillStyle = red; st.ctx.beginPath(); st.ctx.arc(R - tc.width - 22, top + 10, 6, 0, TAU); st.ctx.fill();
+  type(st, "ILLUSTRATION  ·  NOT TO SCALE", R, s.bottom - 6, 16, { align: "right", color: "#AEB8C0", letterSpacing: 2, role: "disclaimer" });
+}
+function tier(st, n, en, vi, note) {
+  const s = st.safe, L = s.left + 8, y = s.top + 64, g = st.ctx;
+  g.save(); g.fillStyle = "#06101CD9"; g.strokeStyle = "#8FE3FF55"; g.lineWidth = 1.5;
+  g.beginPath(); g.roundRect(L - 16, y - 14, 560, 132, 12); g.fill(); g.stroke(); g.restore();
+  type(st, "SAMPLE  ·  TIER " + n, L, y, 18, { color: cyan, letterSpacing: 3, role: "label" });
+  type(st, en, L, y + 30, 44, { family: sans, weight: 700, letterSpacing: 0, role: "title" });
+  type(st, vi + "  —  " + note, L, y + 86, 19, { family: sans, weight: 500, color: silver, letterSpacing: 0, role: "label", maxWidth: 528 });
+}
+function caption(st, text) {
+  const s = st.safe;
+  type(st, text, s.left + 8, s.bottom - 52, 36, { family: sans, weight: 500, role: "caption", maxWidth: 1200, letterSpacing: 0, shadowBlur: 10, shadowColor: "#000D" });
+}
+function finish(st) {
+  const g = st.ctx, W = st.W, H = st.H;
+  const vig = g.createRadialGradient(W * 0.5, H * 0.48, H * 0.2, W * 0.5, H * 0.48, Math.hypot(W, H) * 0.56);
+  vig.addColorStop(0, "#02050A00"); vig.addColorStop(0.7, "#02050A22"); vig.addColorStop(1, "#02050AD0");
+  g.fillStyle = vig; g.fillRect(0, 0, W, H);
+  const shade = g.createLinearGradient(0, 0, 0, H);
+  shade.addColorStop(0, "#02060DE0"); shade.addColorStop(0.13, "#02060D00");
+  shade.addColorStop(0.74, "#02060D00"); shade.addColorStop(0.92, "#02060DE6"); shade.addColorStop(1, "#02060DF5");
+  g.fillStyle = shade; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = 0.7; g.fillStyle = g.createPattern(grain, "repeat"); g.fillRect(0, 0, W, H); g.restore();
+}
+function sky(st, top, bottom) {
+  const g = st.ctx, s = g.createLinearGradient(0, 0, 0, st.H);
+  s.addColorStop(0, top); s.addColorStop(1, bottom);
+  g.fillStyle = s; g.fillRect(0, 0, st.W, st.H);
+}
+function look(pos, target, fov) {
+  camera.position.copy(pos); camera.lookAt(target); camera.fov = fov;
+}
+
+const pawns = [];
+const trails = [];
+if (shot === "macro") {
+  pose(h1, V(-6, 14, 10), 0.35, 0.03, 0.04, 0.6);
+  pose(h2, V(-30, 18, -9), 0.55, 0.02, -0.03, 1.4);
+  look(V(92, 58, 112), V(-6, 6, 2), 30);
+} else if (shot === "meso") {
+  h1.root.visible = h2.root.visible = false;
+  house.visible = false;
+  neighbors.traverse(o => { if (o.isMesh) o.material = ghostMat; });
+  compound.traverse(o => { if (o.isMesh && o.parent !== house) { o.material = ghostMat; o.castShadow = false; } });
+  const exploded = group(scene, 9, 0, -12);
+  storey(exploded, 0.2, 18, 13, 0, 0, [[-3, 0, 0.25, 13], [4.5, -2, 9, 0.25], [4.5, 2.6, 0.25, 7.8]], 1.6, false);
+  storey(exploded, 7.2, 18, 13, 0, 0, [[-1, 0, 0.25, 13], [-5, 2, 8, 0.25], [5, -1.5, 8, 0.25]], 1.6, false);
+  storey(exploded, 14.2, 11, 8.5, 2, -2, [[2, 0, 0.25, 8.5]], 1.6, true);
+  for (const y of [0.2, 7.2, 14.2]) {
+    const pts = [V(-9, y, -6.5), V(-9, y + 7, -6.5)];
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: cyan, dashSize: 0.6, gapSize: 0.5, transparent: true, opacity: 0.5 }));
+    l.computeLineDistances(); exploded.add(l);
+  }
+  look(V(66, 46, 58), V(7, 8.5, -11), 30);
+} else if (shot === "figures") {
+  h1.root.visible = h2.root.visible = false;
+  scene.fog.density = 0;
+  const C = V(400, 0, 400);
+  const plinth = mesh(scene, new THREE.CylinderGeometry(3.4, 3.6, 0.2, 48), matte("#141E2C"), C.x, 0.1, C.z);
+  plinth.castShadow = false;
+  [["stand", -1.5], ["walk", 0], ["kneel", 1.5]].forEach(([p, dx]) => {
+    const f = soldier(p, "#CF8C68");
+    f.position.set(C.x + dx, 0.2, C.z);
+    f.rotation.y = 0.5;
+  });
+  sun.position.set(C.x + 4, 9, C.z + 6); sun.target.position.copy(C); sun.target.updateMatrixWorld();
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -5; sun.shadow.camera.right = sun.shadow.camera.top = 5; sun.shadow.camera.updateProjectionMatrix();
+  sun.intensity = 2.6; sun.color.set("#FFE7CC");
+  look(V(C.x + 1.2, 1.7, C.z + 6.4), V(C.x, 0.85, C.z), 30);
+} else {
+  h2.root.visible = false;
+  pose(h1, CRASH, PI / 2, -0.3, 0.07, 0.9);
+  neighbors.visible = false;
+  scene.fog.density = 0.0;
+  const P = [
+    [V(-2.4, 0, 11.0), V(3.0, 0, 9.4), V(8.6, 0, 7.2)],
+    [V(-2.4, 0, 12.5), V(3.4, 0, 11.6), V(9.2, 0, 10.2)],
+    [V(-2.0, 0, 14.0), V(3.0, 0, 14.2), V(7.6, 0, 13.6)],
+    [V(-2.8, 0, 15.4), V(1.6, 0, 16.8), V(5.2, 0, 17.6)],
+    [V(-2.6, 0, 17.2), V(1.4, 0, 19.0), V(4.6, 0, 20.4)],
+  ];
+  const kinds = ["solid", "solid", "dash", "dash", "red"];
+  const finals = ["stand", "kneel", "walk", "stand", "stand"];
+  P.forEach((pts, i) => {
+    const color = kinds[i] === "red" ? "#C9503F" : "#CF8C68";
+    const dir = pts[2].clone().sub(pts[1]);
+    const yaw = -Math.atan2(dir.z, dir.x);
+    const f = soldier(finals[i], color);
+    f.position.copy(pts[2]); f.rotation.y = yaw;
+    pawns.push({ p: f, n: i + 1, pts, kind: kinds[i] });
+    for (const [k, q] of pts.slice(1, 2).entries()) {
+      const d2 = pts[2].clone().sub(q);
+      const ghost = soldier("walk", color, 0.28);
+      ghost.position.copy(q); ghost.rotation.y = -Math.atan2(d2.z, d2.x);
+    }
+  });
+  sun.shadow.mapSize.set(4096, 4096);
+  const key = new THREE.DirectionalLight("#FFE3C8", 1.6);
+  key.position.set(30, 18, 40); key.target.position.set(4, 0, 13); scene.add(key, key.target);
+  look(V(15.5, 6.2, 23.2), V(3.6, 0.9, 13.2), 34);
+}
+function drawTrail(st, pts, kind) {
+  const g = st.ctx;
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => p.clone().setY(0.15)));
+  const n = 40;
+  g.save(); g.lineWidth = 4; g.lineCap = "round"; g.strokeStyle = kind === "red" ? red : blue;
+  if (kind === "dash") g.setLineDash([14, 12]);
+  if (kind === "red") g.setLineDash([5, 8]);
+  g.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const q = project(st, curve.getPointAt(i / n));
+    i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
+  }
+  g.stroke();
+  const a = project(st, curve.getPointAt(0.96)), b = project(st, curve.getPointAt(1));
+  const ang = Math.atan2(b.y - a.y, b.x - a.x);
+  g.setLineDash([]); g.fillStyle = g.strokeStyle;
+  g.translate(b.x, b.y); g.rotate(ang);
+  g.beginPath(); g.moveTo(-6, 0); g.lineTo(-22, -10); g.lineTo(-22, 10); g.fill();
+  g.restore();
+}
+
+stage.start((t, st) => {
+  camera.aspect = st.W / st.H; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  if (world.canvas.width !== st.W || world.canvas.height !== st.H) renderer.setSize(st.W, st.H, false);
+  if (shot === "micro") {
+    groundMat.color.set("#0E1B2B"); fieldMat.color.set("#0E1B2B"); roadMat.color.set("#0E1B2B");
+    sky(st, "#081321", "#0B1A2C");
+  } else sky(st, "#03060C", "#0C1626");
+  renderer.render(scene, camera);
+  st.ctx.drawImage(world.canvas, 0, 0, st.W, st.H);
+  const g = st.ctx;
+  if (shot === "micro") {
+    g.save(); g.globalAlpha = 0.5;
+    for (let i = -6; i <= 6; i++) {
+      for (const [a, b] of [[V(i * 10, 0, -40), V(i * 10, 0, 40)], [V(-60, 0, i * 7), V(60, 0, i * 7)]]) {
+        const p = project(st, a), q = project(st, b);
+        g.strokeStyle = "#7CCBFF18"; g.lineWidth = 1; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
+      }
+    }
+    g.restore();
+  }
+  finish(st);
+  if (shot === "macro") {
+    const s = st.safe, L = s.left + 8, y = s.top + 8;
+    type(st, "02 MAY 2011", L, y, 64, { family: sans, weight: 700, letterSpacing: 0, role: "title" });
+    g.fillStyle = red; g.fillRect(L, y + 92, 44, 4);
+    type(st, "AFTER MIDNIGHT  ·  LOCAL TIME", L + 62, y + 83, 20, { color: silver, letterSpacing: 3, role: "edition" });
+    type(st, "ILLUSTRATION  ·  NOT TO SCALE", s.right - 8, s.bottom - 6, 16, { align: "right", color: "#AEB8C0", letterSpacing: 2, alpha: 0.7, role: "disclaimer" });
+  } else if (shot === "meso") {
+    hud(st, ["03", "THE HOUSE"], "2010");
+    const X = 9, Z = -12;
+    tag(st, V(X - 9, 0.4, Z + 6.5), "GROUND FLOOR", null, 1, cyan, -60, 60);
+    tag(st, V(X - 9, 7.4, Z + 6.5), "FIRST FLOOR", null, 1, cyan, -70, 30);
+    tag(st, V(X - 3.5, 14.4, Z + 2.25), "SECOND FLOOR", "ADDED LATER, PER A LOCAL ARCHITECT", 1, cyan, -90, -60);
+    tag(st, V(X + 2, 16.3, Z + 3.85), "7-FT PRIVACY WALL", "HID THE BALCONY FROM THE STREET", 1, amber, 110, -70);
+    tag(st, V(X + 4.5, 2.2, Z - 2), "ROOM LAYOUT", "ILLUSTRATIVE ONLY", 1, silver, 160, 70);
+    tier(st, 2, "Meso: the building", "Trung cảnh", "nhấc mái, tách từng tầng");
+    caption(st, "Three floors, few windows, and a wall that hid the top-floor balcony.");
+  } else if (shot === "figures") {
+    type(st, "FIGURE STUDY  ·  STAND  ·  MOVE  ·  KNEEL", st.safe.left + 8, st.safe.top + 4, 20, { color: silver, letterSpacing: 3, role: "label" });
+  } else {
+    for (const pw of pawns) drawTrail(st, pw.pts, pw.kind);
+    type(st, "DEMO DATA  ·  ILLUSTRATION", st.safe.right - 8, st.safe.bottom - 6, 16, { align: "right", color: "#AEB8C0", letterSpacing: 2, alpha: 0.7, role: "disclaimer" });
+  }
+});
+</script>
+</body>
+</html>

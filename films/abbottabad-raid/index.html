@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Abbottabad Raid · Part 1 · Opening</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, createRng, lerp, smoothstep as ease, smootherstep, noise2D, TAU, Easing } from "/core/runtime/motion.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+
+const DUR = 64;
+const VO = 0.25;
+const TI = 21.9;
+const RW0 = 30.6, RW1 = 34.4;
+const DAY0 = 34.2, DAY1 = 35.2;
+const BP0 = 52.0;
+const TITLE0 = 59.4;
+
+const lines = [
+  [0.10, 6.17, "Abbottabad, Pakistan. Just after midnight on the second of May, 2011."],
+  [7.07, 12.81, "Two American helicopters drop toward a walled compound, carrying about two dozen Navy SEALs."],
+  [13.71, 16.21, "The first one tries to hover over the yard."],
+  [17.11, 18.53, "It becomes unstable."],
+  [19.43, 23.72, "Instead of a clean landing, it comes down hard, inside the walls."],
+  [24.62, 30.31, "No one is killed. But the raid has only just begun, and it is already off plan."],
+  [31.21, 34.28, "To understand how they got here, we have to go back."],
+  [35.18, 39.20, "In 2010, the CIA followed a courier to this house."],
+  [40.22, 44.30, "Its walls stood up to eighteen feet high, topped with barbed wire."],
+  [45.22, 50.80, "There was no phone line and no internet. The people inside burned their own trash."],
+  [51.88, 58.50, "Go back further, to September 2001. This is the end of a hunt that took nearly ten years."],
+  [59.41, 61.11, "This is the Abbottabad raid."],
+];
+const capCues = [
+  [0.10, 2.0, "Abbottabad, Pakistan."],
+  [2.0, 6.17, "Just after midnight on the second of May, 2011."],
+  [7.07, 9.9, "Two American helicopters drop toward a walled compound,"],
+  [9.9, 12.81, "carrying about two dozen Navy SEALs."],
+  [13.71, 16.21, "The first one tries to hover over the yard."],
+  [17.11, 18.9, "It becomes unstable."],
+  [19.43, 23.72, "Instead of a clean landing, it comes down hard, inside the walls."],
+  [24.62, 26.3, "No one is killed."],
+  [26.3, 30.31, "But the raid has only just begun, and it is already off plan."],
+  [31.21, 34.28, "To understand how they got here, we have to go back."],
+  [35.18, 39.6, "In 2010, the CIA followed a courier to this house."],
+  [40.22, 44.6, "Its walls stood up to eighteen feet high, topped with barbed wire."],
+  [45.22, 48.3, "There was no phone line and no internet."],
+  [48.3, 51.2, "The people inside burned their own trash."],
+  [51.88, 55.3, "Go back further, to September 2001."],
+  [55.3, 58.9, "This is the end of a hunt that took nearly ten years."],
+  [59.41, 61.6, "This is the Abbottabad raid."],
+].map(([a, b, text]) => [a + VO, b + VO, text]);
+
+const stage = new ExplainerStage({
+  id: "abbottabad-raid-opening",
+  title: "The Abbottabad Raid · Part 1 · Opening",
+  duration: DUR, fps: 30, bg: "#04070D",
+  chapters: [
+    { title: "Insertion", start: 0, end: RW0 },
+    { title: "Rewind", start: RW0, end: DAY0 + 0.4 },
+    { title: "The house", start: DAY0 + 0.4, end: BP0 },
+    { title: "The hunt", start: BP0, end: TITLE0 },
+    { title: "The Abbottabad raid", start: TITLE0, end: DUR },
+  ],
+  events: [
+    { t: 0.2, sfx: "shutter", gain: 0.4 },
+    { t: 7.4, sfx: "whoosh", gain: 0.45 },
+    { t: 17.5, sfx: "glitch", gain: 0.3 },
+    { t: 20.0, sfx: "riser", gain: 0.35 },
+    { t: TI, sfx: "sub_drop", gain: 0.85 },
+    { t: TI + 0.03, sfx: "stamp", gain: 0.6 },
+    { t: RW0 + 0.1, sfx: "glitch", gain: 0.55 },
+    { t: RW0 + 0.5, sfx: "whoosh", gain: 0.5 },
+    { t: DAY0 + 0.5, sfx: "shutter", gain: 0.55 },
+    { t: 36.0, sfx: "radar_ping", gain: 0.5 },
+    { t: 40.7, sfx: "marker", gain: 0.45 },
+    { t: 45.6, sfx: "click", gain: 0.5 },
+    { t: 47.3, sfx: "click", gain: 0.5 },
+    { t: 48.8, sfx: "pop", gain: 0.4 },
+    { t: BP0 + 0.2, sfx: "paper_flip", gain: 0.5 },
+    { t: 53.6, sfx: "data_tick", gain: 0.35 },
+    { t: 56.4, sfx: "marker", gain: 0.4 },
+    { t: TITLE0 + 0.5, sfx: "stamp", gain: 0.7 },
+  ],
+});
+stage.meta.bgm = "docu_drone";
+stage.meta.lang = "en";
+stage.meta.narration = lines.map(l => l[2]).join(" ");
+stage.meta.captions = capCues.map(([start, end, text]) => ({ start, end, text }));
+const noCaptions = new URLSearchParams(location.search).get("nocap") === "1";
+
+const world = createPhysicalWorld("noir-maquette", { floor: false, fov: 30, shadowSpan: 70, fogDensity: 0.0035, exposure: 1.0 });
+const { scene, camera, renderer, sun, hemi, rim } = world;
+scene.environmentIntensity = 0.25;
+sun.shadow.camera.far = 400;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.04;
+
+const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
+const { stone } = PhysicalMaterials;
+const matte = (color, roughness = 0.85, metalness = 0.04) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+const glossy = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.18, metalness: 0.3 });
+const luminous = (color) => new THREE.MeshBasicMaterial({ color, toneMapped: false });
+
+const groundMat = matte("#3D4433");
+const fieldMat = matte("#4A4F37");
+const roadMat = matte("#26272A", 0.95);
+const wallMat = stone("#B9B1A2");
+const wallHot = new THREE.MeshStandardMaterial({ color: "#B9B1A2", roughness: 0.9, emissive: "#FF8A2A", emissiveIntensity: 0 });
+const houseMat = stone("#D8D1C3");
+const roofMat = matte("#8E8677");
+const winMat = matte("#14181D", 0.4);
+const neighborMats = ["#C9C0AF", "#BFB6A4", "#D2CABB", "#B4AB9A"].map(c => stone(c));
+const treeMat = matte("#2F3B27");
+const trunkMat = matte("#4B3A2A");
+const heliMat = matte("#58616A", 0.55, 0.3);
+const heliDark = matte("#1B1F22", 0.5, 0.3);
+const glassMat = glossy("#0C1116");
+const wireMat = matte("#3A3A3A", 0.5, 0.6);
+const carMat = matte("#E8E4DA", 0.35, 0.2);
+const gateMat = matte("#5A4E3E", 0.7, 0.3);
+
+function mesh(parent, geo, mat, x = 0, y = 0, z = 0, shadow = true) {
+  const o = new THREE.Mesh(geo, mat);
+  o.position.set(x, y, z);
+  o.castShadow = o.receiveShadow = shadow;
+  parent.add(o);
+  return o;
+}
+function group(parent, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  parent.add(g);
+  return g;
+}
+const unitBox = new THREE.BoxGeometry(1, 1, 1);
+function box(parent, mat, x, y, z, w, h, d, yaw = 0) {
+  const o = mesh(parent, unitBox, mat, x, y, z);
+  o.scale.set(w, h, d);
+  o.rotation.y = yaw;
+  return o;
+}
+function texture(w, h, paint) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  paint(c.getContext("2d"), w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const falloff = texture(128, 128, g => {
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  [1, 0.7, 0.35, 0.12, 0.03, 0].forEach((a, i) => grad.addColorStop(i / 5, `rgba(255,255,255,${a})`));
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+});
+
+const ground = mesh(scene, new THREE.PlaneGeometry(1400, 1400), groundMat, 0, 0, 0);
+ground.rotation.x = -PI / 2;
+ground.castShadow = false;
+
+const rng = createRng("abbottabad / town");
+for (let i = 0; i < 26; i++) {
+  const w = 40 + rng() * 70, d = 30 + rng() * 60;
+  const x = (rng() - 0.5) * 900, z = (rng() - 0.5) * 900;
+  if (Math.abs(x) < 90 && Math.abs(z) < 80) continue;
+  const f = mesh(scene, new THREE.PlaneGeometry(w, d), fieldMat, x, 0.02, z);
+  f.rotation.x = -PI / 2; f.rotation.z = rng() * 0.4; f.castShadow = false;
+}
+const roads = [
+  [0, 0.04, 42, 1400, 7, 0.035],
+  [-70, 0.05, 0, 7, 1400, 0.02],
+  [120, 0.05, 0, 6, 1400, -0.03],
+  [0, 0.05, -95, 1400, 6, 0.0],
+];
+for (const [x, y, z, w, d, yaw] of roads) {
+  const r = mesh(scene, new THREE.PlaneGeometry(w, d), roadMat, x, y, z);
+  r.rotation.x = -PI / 2; r.rotation.z = yaw; r.castShadow = false;
+}
+const neighbors = new THREE.Group(); scene.add(neighbors);
+for (let gx = -260; gx <= 260; gx += 26) {
+  for (let gz = -260; gz <= 260; gz += 24) {
+    const x = gx + (rng() - 0.5) * 9, z = gz + (rng() - 0.5) * 8;
+    if (Math.abs(x) < 52 && Math.abs(z) < 46) continue;
+    if (Math.abs(z - 42) < 9 || Math.abs(x + 70) < 8 || Math.abs(x - 120) < 7 || Math.abs(z + 95) < 7) continue;
+    if (rng() < 0.32) continue;
+    const w = 8 + rng() * 7, d = 7 + rng() * 6, h = 3 + Math.floor(rng() * 2) * 3;
+    box(neighbors, neighborMats[Math.floor(rng() * 4)], x, h / 2, z, w, h, d, (rng() - 0.5) * 0.12);
+    if (rng() < 0.5) box(neighbors, wallMat, x, 1.1, z + d / 2 + 2.5, w + 2, 2.2, 0.35);
+  }
+}
+function tree(x, z, s) {
+  mesh(scene, new THREE.CylinderGeometry(0.25 * s, 0.35 * s, 3 * s, 6), trunkMat, x, 1.5 * s, z);
+  const c = mesh(scene, new THREE.IcosahedronGeometry(2.4 * s, 0), treeMat, x, 4.2 * s, z);
+  c.scale.y = 1.15;
+}
+const trng = createRng("trees");
+for (let i = 0; i < 60; i++) {
+  const x = (trng() - 0.5) * 420, z = (trng() - 0.5) * 420;
+  if (Math.abs(x) < 46 && Math.abs(z) < 40) continue;
+  tree(x, z, 0.8 + trng() * 0.7);
+}
+
+const compound = new THREE.Group(); scene.add(compound);
+const PLOT = [[-30, -26], [28, -30], [31, 24], [-28, 27]];
+const WALL_H = [4.4, 4.0, 5.5, 4.2];
+const southZ = x => lerp(24, 27, (31 - x) / 59);
+const wallSegs = [];
+PLOT.forEach(([x0, z0], i) => {
+  const [x1, z1] = PLOT[(i + 1) % PLOT.length];
+  const len = Math.hypot(x1 - x0, z1 - z0), yaw = -Math.atan2(z1 - z0, x1 - x0);
+  const h = WALL_H[i];
+  const w = box(compound, i === 2 ? wallHot : wallMat, (x0 + x1) / 2, h / 2, (z0 + z1) / 2, len + 0.5, h, 0.5, yaw);
+  wallSegs.push({ x0, z0, x1, z1, h, yaw, len, mesh: w });
+  const wire = mesh(compound, new THREE.CylinderGeometry(0.045, 0.045, len, 5), wireMat, (x0 + x1) / 2, h + 0.55, (z0 + z1) / 2);
+  wire.rotation.set(0, yaw, PI / 2);
+  const n = Math.floor(len / 1.8);
+  for (let k = 0; k <= n; k++) {
+    const u = k / n, px = lerp(x0, x1, u), pz = lerp(z0, z1, u);
+    const post = mesh(compound, new THREE.BoxGeometry(0.07, 0.75, 0.07), wireMat, px, h + 0.35, pz);
+    post.rotation.z = (k % 2 ? 0.35 : -0.35);
+    post.rotation.y = yaw;
+  }
+});
+box(compound, gateMat, -1, 2.0, southZ(-1) + 0.32, 5, 3.6, 0.25, -Math.atan2(3, 59) * -1);
+box(compound, gateMat, -29.2, 1.9, 4, 0.25, 3.4, 4.5, 0.04);
+box(compound, wallMat, -9, 1.6, 0.5, 40, 3.2, 0.4, 0.02);
+box(compound, wallMat, 22, 1.6, -0.3, 18, 3.2, 0.4, 0.02);
+box(compound, wallMat, -6, 1.6, -13, 0.4, 3.2, 26, 0.0);
+
+const house = group(compound, 9, 0, -12);
+box(house, houseMat, 0, 1.5, 0, 18, 3, 13);
+box(house, houseMat, 0, 4.5, 0, 18, 3, 13);
+box(house, houseMat, 2, 7.5, -2, 11, 3, 8.5);
+box(house, roofMat, 0, 3.05, 0, 18.3, 0.12, 13.3);
+box(house, roofMat, 0, 6.05, 0, 18.3, 0.16, 13.3);
+box(house, roofMat, 2, 9.05, -2, 11.3, 0.16, 8.8);
+const privacy = box(house, houseMat, 0, 7.1, 6.3, 18, 2.1, 0.35);
+box(house, houseMat, -8.85, 7.1, 2.5, 0.35, 2.1, 7.6);
+for (const [x, y, z, w, h] of [[-5, 1.6, 6.52, 1.1, 1.1], [4, 4.6, 6.52, 1.1, 1.1], [6, 1.6, 6.52, 1.1, 1.1], [2, 7.7, 2.27, 1, 0.9]]) box(house, winMat, x, y, z, w, h, 0.06);
+box(house, gateMat, -1, 1.15, 6.55, 1.6, 2.3, 0.1);
+const guest = group(compound, -18, 0, -16);
+box(guest, houseMat, 0, 1.5, 0, 10, 3, 7);
+box(guest, roofMat, 0, 3.05, 0, 10.3, 0.12, 7.3);
+box(guest, winMat, 2, 1.6, 3.52, 1, 1, 0.06);
+box(guest, gateMat, -2, 1.1, 3.55, 1.4, 2.2, 0.1);
+for (const [x, z, s] of [[-24, 20, 0.7], [24, 15, 0.8], [-24, -23, 0.6], [20, 18, 0.6]]) tree(x, z, s);
+compound.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+
+function helicopter() {
+  const root = new THREE.Group(); scene.add(root);
+  const body = group(root);
+  const cabin = mesh(body, new THREE.CapsuleGeometry(1.15, 6.2, 6, 14), heliMat, 1.2, 0, 0);
+  cabin.rotation.z = PI / 2; cabin.scale.set(1, 1, 1.05);
+  mesh(body, new THREE.BoxGeometry(5.2, 1.0, 1.9), heliMat, 0.6, 1.05, 0);
+  const nose = mesh(body, new THREE.SphereGeometry(1.1, 14, 10), heliMat, 5.0, -0.15, 0);
+  nose.scale.set(1.25, 0.85, 1.0);
+  const glass = mesh(body, new THREE.SphereGeometry(1.0, 14, 10, 0, PI, 0, PI / 2), glassMat, 4.6, 0.25, 0);
+  glass.rotation.set(0, PI / 2, 0); glass.scale.set(1.12, 0.75, 1.15);
+  const boom = mesh(body, new THREE.CylinderGeometry(0.32, 0.62, 9.2, 10), heliMat, -6.9, 0.55, 0);
+  boom.rotation.z = PI / 2;
+  const fin = mesh(body, new THREE.BoxGeometry(1.5, 2.4, 0.22), heliMat, -11.3, 1.6, 0);
+  fin.rotation.z = -0.35;
+  mesh(body, new THREE.BoxGeometry(1.3, 0.1, 3.4), heliMat, -10.6, 0.7, 0);
+  for (const s of [-1, 1]) {
+    mesh(body, new THREE.CylinderGeometry(0.34, 0.34, 0.25, 12), heliDark, 2.6, -1.45, s * 1.3).rotation.x = PI / 2;
+    mesh(body, new THREE.BoxGeometry(0.15, 0.8, 0.15), heliDark, 2.6, -1.05, s * 1.2);
+  }
+  mesh(body, new THREE.CylinderGeometry(0.22, 0.22, 0.2, 10), heliDark, -9.7, -0.2, 0).rotation.x = PI / 2;
+  mesh(body, new THREE.CylinderGeometry(0.16, 0.16, 0.8, 8), heliDark, 1.0, 1.8, 0);
+  const rotor = group(body, 1.0, 2.25, 0);
+  mesh(rotor, new THREE.CylinderGeometry(0.42, 0.42, 0.3, 12), heliDark);
+  for (let k = 0; k < 4; k++) {
+    const b = mesh(rotor, new THREE.BoxGeometry(8.0, 0.06, 0.5), heliDark, 0, 0.05, 0);
+    b.geometry = b.geometry.clone(); b.geometry.translate(4.1, 0, 0);
+    b.rotation.y = k * PI / 2;
+  }
+  const disc = mesh(rotor, new THREE.CircleGeometry(8.2, 48), new THREE.MeshBasicMaterial({ color: "#9FB3C2", transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }), 0, 0.02, 0, false);
+  disc.rotation.x = -PI / 2;
+  const tail = group(body, -11.4, 1.9, 0.3);
+  for (let k = 0; k < 4; k++) {
+    const b = mesh(tail, new THREE.BoxGeometry(0.16, 1.5, 0.05), heliDark);
+    b.geometry = b.geometry.clone(); b.geometry.translate(0, 0.75, 0);
+    b.rotation.z = k * PI / 2;
+  }
+  root.traverse(o => { if (o.isMesh && o !== disc) { o.castShadow = true; o.receiveShadow = true; } });
+  return { root, body, rotor, tail, disc };
+}
+const h1 = helicopter(), h2 = helicopter();
+
+const dustRng = createRng("dust");
+const dust = Array.from({ length: 46 }, () => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: falloff, color: "#8F8470", transparent: true, depthWrite: false, opacity: 0 }));
+  scene.add(s);
+  const ang = dustRng() * TAU, r = 3 + dustRng() * 9;
+  return { s, dx: Math.cos(ang) * r, dz: Math.sin(ang) * r, up: 0.5 + dustRng() * 3.5, size: 5 + dustRng() * 8, lag: dustRng() * 0.25 };
+});
+const CRASH = V(-6, 1.25, 13.4);
+function updateDust(a) {
+  for (const p of dust) {
+    const s = a - TI - p.lag;
+    if (s <= 0 || s > 9) { p.s.visible = false; continue; }
+    p.s.visible = true;
+    const grow = 1 - Math.exp(-s * 1.6);
+    p.s.position.set(CRASH.x + p.dx * (0.4 + grow), 0.6 + p.up * grow, CRASH.z + p.dz * (0.4 + grow));
+    p.s.scale.setScalar(p.size * (0.5 + grow));
+    p.s.material.opacity = 0.32 * Math.exp(-s * 0.42) * ease(0, 0.15, s);
+  }
+}
+
+const fireRng = createRng("fire");
+const FIRE = V(-19, 0, 15);
+const fireBase = box(compound, matte("#2A2622"), FIRE.x, 0.25, FIRE.z, 1.6, 0.5, 1.4);
+const flames = Array.from({ length: 7 }, (_, i) => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: falloff, color: i % 2 ? "#FF9A3C" : "#FFD27A", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0 }));
+  scene.add(s);
+  return { s, ox: (fireRng() - 0.5) * 1.0, oz: (fireRng() - 0.5) * 0.8, ph: fireRng() * TAU };
+});
+const smoke = Array.from({ length: 12 }, (_, i) => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: falloff, color: "#6F6A63", transparent: true, depthWrite: false, opacity: 0 }));
+  scene.add(s);
+  return { s, k: i / 12 };
+});
+function updateFire(t) {
+  const on = ease(48.4, 49.1, t) * (1 - ease(52.2, 53, t));
+  fireBase.visible = t > 45;
+  for (const f of flames) {
+    const flick = 0.75 + 0.25 * Math.sin(t * 13 + f.ph) + 0.15 * noise2D(t * 3, f.ph, 5);
+    f.s.position.set(FIRE.x + f.ox, 0.9 + 0.6 * flick, FIRE.z + f.oz);
+    f.s.scale.setScalar(1.6 * flick);
+    f.s.material.opacity = on * 0.85;
+    f.s.visible = on > 0.01;
+  }
+  for (const m of smoke) {
+    const u = ((t * 0.18 + m.k) % 1);
+    m.s.position.set(FIRE.x + 1.8 * u + 0.4 * Math.sin(u * 7 + m.k * 9), 1.5 + 11 * u, FIRE.z - 0.8 * u);
+    m.s.scale.setScalar(1.5 + 5 * u);
+    m.s.material.opacity = on * 0.42 * (1 - u) * ease(0, 0.12, u);
+    m.s.visible = on > 0.01;
+  }
+}
+
+const car = group(scene);
+box(car, carMat, 0, 0.75, 0, 4.4, 0.9, 1.9);
+box(car, carMat, -0.3, 1.45, 0, 2.4, 0.7, 1.7);
+box(car, glassMat, -0.3, 1.47, 0, 2.45, 0.5, 1.72);
+for (const sx of [-1.4, 1.4]) for (const sz of [-0.95, 0.95]) {
+  const w = mesh(car, new THREE.CylinderGeometry(0.38, 0.38, 0.3, 12), heliDark, sx, 0.38, sz);
+  w.rotation.x = PI / 2;
+}
+const carPath = new THREE.CatmullRomCurve3([V(-200, 0, 42), V(-60, 0, 42.6), V(-12, 0, 43.2), V(-2, 0, 36), V(-1, 0, 29.5)]);
+function updateCar(t) {
+  const u = Easing.easeInOutCubic(clamp((t - 35.2) / 4.6));
+  car.visible = t > DAY0 && t < BP0 + 0.5;
+  const p = carPath.getPointAt(u), q = carPath.getPointAt(Math.min(1, u + 0.01));
+  car.position.copy(p);
+  car.rotation.y = -Math.atan2(q.z - p.z, q.x - p.x);
+}
+
+const P0a = [V(-330, 50, -40), V(-170, 34, -10), V(-60, 22, 4), V(-6, 14, 10)];
+const P0b = [V(-340, 56, -100), V(-180, 40, -80), V(-75, 28, -60), V(-34, 22, -50)];
+const pathA = new THREE.CatmullRomCurve3(P0a), pathB = new THREE.CatmullRomCurve3(P0b);
+const ARRIVE0 = 6.2, ARRIVE1 = 13.8;
+function rotorAngle(a, stopAt = null) {
+  const rate = 26;
+  if (stopAt === null || a < stopAt) return rate * a;
+  const s = a - stopAt, k = 0.45;
+  return rate * stopAt + rate * (1 - Math.exp(-k * s)) / k;
+}
+function rotorRate(a, stopAt = null) {
+  if (stopAt === null || a < stopAt) return 1;
+  return Math.exp(-0.45 * (a - stopAt));
+}
+function flyIn(path, a) {
+  const u = Easing.easeOutCubic(clamp((a - ARRIVE0) / (ARRIVE1 - ARRIVE0)));
+  const p = path.getPointAt(u), q = path.getPointAt(Math.min(1, u + 0.004));
+  const heading = -Math.atan2(q.z - p.z, q.x - p.x);
+  const speed = 1 - u;
+  return { p, heading, pitch: -0.16 * speed + 0.12 * ease(0.78, 0.95, u) * (1 - ease(0.97, 1, u)) };
+}
+function pose(h, pos, yaw, pitch, roll) {
+  h.root.position.copy(pos);
+  h.root.rotation.set(0, yaw, 0);
+  h.body.rotation.set(roll, 0, pitch);
+}
+function updateHelis(a) {
+  const show = a > ARRIVE0 - 0.1;
+  h1.root.visible = h2.root.visible = show;
+  if (!show) return;
+  const head0 = flyIn(pathA, ARRIVE1).heading;
+  if (a < ARRIVE1) {
+    const f = flyIn(pathA, a);
+    pose(h1, f.p, f.heading, f.pitch, 0.04 * Math.sin(a * 1.3));
+  } else if (a < 17.4) {
+    const p = P0a[3].clone(); p.y += 0.25 * Math.sin(a * 2.1);
+    pose(h1, p, head0 + 0.05 * Math.sin(a * 0.9), 0.03 * Math.sin(a * 1.7), 0.03 * Math.sin(a * 2.3));
+  } else if (a < 19.8) {
+    const w = ease(17.4, 19.8, a);
+    const p = P0a[3].clone(); p.y -= 3.2 * w; p.x += 0.8 * Math.sin(a * 5) * w;
+    pose(h1, p, head0 + 0.55 * w * w, 0.05 * Math.sin(a * 6) * w, 0.2 * w * Math.sin(a * 7.5));
+  } else if (a < TI) {
+    const d = (clamp((a - 19.8) / (TI - 19.8)) ** 2);
+    const from = P0a[3].clone(); from.y -= 3.2; from.x += 0.8 * Math.sin(19.8 * 5);
+    const p = from.lerp(CRASH, d);
+    pose(h1, p, lerp(head0 + 0.55, PI / 2, d), lerp(0, -0.3, d), lerp(0.2 * Math.sin(19.8 * 7.5), 0.07, d));
+  } else {
+    const s = a - TI;
+    const p = CRASH.clone(); p.y += 0.3 * Math.exp(-s * 5) * Math.abs(Math.sin(s * 14));
+    pose(h1, p, PI / 2, -0.3 + 0.03 * Math.exp(-s * 4) * Math.sin(s * 12), 0.07);
+  }
+  const r1 = rotorAngle(a, TI);
+  h1.rotor.rotation.y = r1; h1.tail.rotation.z = r1 * 1.7;
+  h1.disc.material.opacity = 0.11 * rotorRate(a, TI);
+  if (a < ARRIVE1) {
+    const f = flyIn(pathB, a);
+    pose(h2, f.p, f.heading, f.pitch, -0.04 * Math.sin(a * 1.1));
+  } else {
+    const p = P0b[3].clone(); p.y += 0.3 * Math.sin(a * 1.8 + 1) - 4 * ease(25, 30, a);
+    const hb = flyIn(pathB, ARRIVE1).heading;
+    pose(h2, p, hb + 0.4 * ease(22.5, 27, a), 0.03 * Math.sin(a * 1.4), 0.025 * Math.sin(a * 2));
+  }
+  const r2 = rotorAngle(a);
+  h2.rotor.rotation.y = r2 + 0.4; h2.tail.rotation.z = r2 * 1.7;
+}
+
+function animTime(t) {
+  if (t < RW0) return t;
+  if (t < RW1) return lerp(RW0, -1, Easing.easeInOutCubic(clamp((t - RW0) / (RW1 - RW0))));
+  return -1;
+}
+
+const night = {
+  sunC: new THREE.Color("#A9BFE8"), sunI: 1.7, sunP: V(-70, 130, -50),
+  skyC: new THREE.Color("#3A4E78"), grC: new THREE.Color("#0B0F16"), hemiI: 0.85,
+  fog: new THREE.Color("#101B2E"), fogD: 0.003, exp: 1.3, bgTop: "#03060C", bgBot: "#0C1626",
+};
+const day = {
+  sunC: new THREE.Color("#FFE1B5"), sunI: 3.1, sunP: V(95, 120, 70),
+  skyC: new THREE.Color("#D4E3F3"), grC: new THREE.Color("#6E5D45"), hemiI: 0.95,
+  fog: new THREE.Color("#C7BBA6"), fogD: 0.0026, exp: 1.0, bgTop: "#7F9BB6", bgBot: "#E3D3B6",
+};
+function mixColor(a, b, u) { return a.clone().lerp(b, u); }
+function hexLerp(a, b, u) { return "#" + mixColor(new THREE.Color(a), new THREE.Color(b), u).getHexString(); }
+function lighting(t) {
+  const d = smootherstep(DAY0, DAY1, t);
+  sun.color.copy(mixColor(night.sunC, day.sunC, d));
+  sun.intensity = lerp(night.sunI, day.sunI, d);
+  sun.position.copy(night.sunP.clone().lerp(day.sunP, d));
+  sun.target.position.set(0, 0, 0); sun.target.updateMatrixWorld();
+  hemi.color.copy(mixColor(night.skyC, day.skyC, d));
+  hemi.groundColor.copy(mixColor(night.grC, day.grC, d));
+  hemi.intensity = lerp(night.hemiI, day.hemiI, d);
+  rim.intensity = lerp(1.4, 0.25, d);
+  rim.color.set("#6FA8FF");
+  scene.fog.color.copy(mixColor(night.fog, day.fog, d));
+  scene.fog.density = lerp(night.fogD, day.fogD, d);
+  renderer.toneMappingExposure = lerp(night.exp, day.exp, d);
+  return d;
+}
+
+const KEYS = [
+  [0.0, [150, 105, 175], [0, 3, 0], 28],
+  [6.6, [118, 80, 140], [0, 4, 2], 28],
+  [9.2, [70, 36, 118], [-70, 22, -12], 30],
+  [12.8, [56, 26, 72], [-6, 12, 6], 30],
+  [16.4, [40, 19, 44], [-5, 11, 8], 30],
+  [19.6, [33, 13, 37], [-5, 8, 10], 30],
+  [23.2, [20, 24, 46], [-6, 2.5, 14], 30],
+  [27.8, [64, 30, 70], [-2, 4, 4], 30],
+  [RW0, [66, 31, 72], [-2, 4, 4], 30],
+  [RW1, [130, 92, 155], [0, 4, 2], 28],
+  [DAY1, [-18, 34, 118], [-45, 1, 36], 30],
+  [39.6, [22, 17, 76], [-3, 2, 30], 30],
+  [40.6, [30, 8.5, 56], [4, 3.2, 25], 30],
+  [44.6, [44, 11, 62], [4, 3.6, 22], 30],
+  [45.8, [62, 40, 76], [2, 5, 0], 30],
+  [51.2, [44, 30, 56], [-4, 3, 2], 30],
+  [53.6, [6, 150, 58], [1, 0, -1], 30],
+  [58.8, [4, 132, 40], [1, 0, -1], 30],
+  [DUR, [30, 210, 150], [0, 0, 0], 30],
+];
+function shotAt(t) {
+  let i = 0;
+  while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++;
+  const [ta, pa, ca, fa] = KEYS[i], [tb, pb, cb, fb] = KEYS[i + 1];
+  const u = smootherstep(ta, tb, t);
+  return {
+    pos: V(...pa).lerp(V(...pb), u),
+    target: V(...ca).lerp(V(...cb), u),
+    fov: lerp(fa, fb, u),
+  };
+}
+function frameCamera(st, t) {
+  const s = shotAt(t);
+  const follow = ease(DAY0, DAY1, t) * (1 - ease(39.2, 40.4, t));
+  if (follow > 0) {
+    s.target.lerp(car.position.clone().add(V(8, 1, -11)), follow);
+    s.pos.lerp(car.position.clone().add(V(34, 62, 50)), follow);
+  }
+  const k = t > TI && t < RW0 ? Math.exp(-(t - TI) * 2.4) : 0;
+  const shake = V(noise2D(t * 23, 1.1, 3), noise2D(2.7, t * 19, 7), noise2D(t * 17, 4.4, 11)).multiplyScalar(0.9 * k);
+  camera.fov = s.fov + (st.isPortrait ? 22 : 0);
+  camera.position.copy(s.pos).add(shake);
+  camera.lookAt(s.target.clone().add(shake.multiplyScalar(0.4)));
+  camera.aspect = st.W / st.H;
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+}
+function project(st, p) {
+  const v = p.clone().project(camera);
+  return { x: st.W * (1 + v.x) / 2, y: st.H * (1 - v.y) / 2, ok: v.z < 1 && v.z > -1 };
+}
+
+const sans = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
+const mono = 'Consolas, "SFMono-Regular", Menlo, monospace';
+const white = "#F4F2EC", silver = "#C4CDD4", red = "#FF4457", amber = "#FFB547", cyan = "#8FE3FF";
+
+function type(st, text, x, y, size, opts = {}) {
+  return st.drawText(text, x, y, { family: mono, size, color: white, weight: 600, letterSpacing: 1.6, baseline: "top", role: "telemetry", ...opts });
+}
+function tag(st, p3, title, sub, alpha, color, dx, dy) {
+  if (alpha <= 0.01) return;
+  const p = project(st, p3);
+  if (!p.ok) return;
+  const g = st.ctx;
+  const ex = p.x + dx, ey = p.y + dy;
+  g.save();
+  g.globalAlpha = alpha;
+  g.strokeStyle = color; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(ex, ey); g.lineTo(ex + (dx >= 0 ? 26 : -26), ey); g.stroke();
+  g.fillStyle = color; g.beginPath(); g.arc(p.x, p.y, 6, 0, TAU); g.fill();
+  g.strokeStyle = "#0008"; g.lineWidth = 2; g.stroke();
+  g.restore();
+  const tx = ex + (dx >= 0 ? 36 : -36), align = dx >= 0 ? "left" : "right";
+  type(st, title, tx, ey - 15, 24, { color, align, alpha, role: "label", shadowBlur: 8, shadowColor: "#000D" });
+  if (sub) type(st, sub, tx, ey + 15, 19, { color: silver, align, alpha, role: "label", letterSpacing: 1.2, shadowBlur: 8, shadowColor: "#000D" });
+}
+
+function backdrop(st, d) {
+  const g = st.ctx;
+  const sky = g.createLinearGradient(0, 0, 0, st.H);
+  sky.addColorStop(0, hexLerp(night.bgTop, day.bgTop, d));
+  sky.addColorStop(1, hexLerp(night.bgBot, day.bgBot, d));
+  g.fillStyle = sky; g.fillRect(0, 0, st.W, st.H);
+}
+const grain = texture(192, 192, (g, w, h) => {
+  const rand = createRng("grain"), im = g.createImageData(w, h);
+  for (let i = 0; i < im.data.length; i += 4) {
+    im.data[i] = im.data[i + 1] = im.data[i + 2] = rand() < 0.5 ? 255 : 0;
+    im.data[i + 3] = Math.floor(12 * rand());
+  }
+  g.putImageData(im, 0, 0);
+}).image;
+
+function finish(st, t, d) {
+  const g = st.ctx, W = st.W, H = st.H;
+  const vig = g.createRadialGradient(W * 0.5, H * 0.48, H * 0.2, W * 0.5, H * 0.48, Math.hypot(W, H) * 0.56);
+  vig.addColorStop(0, "#02050A00"); vig.addColorStop(0.7, "#02050A22"); vig.addColorStop(1, "#02050AD0");
+  g.fillStyle = vig; g.fillRect(0, 0, W, H);
+  const shade = g.createLinearGradient(0, 0, 0, H);
+  shade.addColorStop(0, "#02060DE0"); shade.addColorStop(0.13, "#02060D00");
+  shade.addColorStop(0.74, "#02060D00"); shade.addColorStop(0.92, "#02060DE6"); shade.addColorStop(1, "#02060DF5");
+  g.fillStyle = shade; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = 0.7; g.fillStyle = g.createPattern(grain, "repeat"); g.fillRect(0, 0, W, H); g.restore();
+  const hit = Math.exp(-Math.abs(t - TI) * 7) * (t > TI - 0.05 ? 1 : 0);
+  if (hit > 0.002) {
+    g.save(); g.globalAlpha = hit * 0.55; g.fillStyle = "#FFE7C2"; g.fillRect(0, 0, W, H); g.restore();
+  }
+}
+function rewindFx(st, t) {
+  const k = ease(RW0 - 0.05, RW0 + 0.35, t) * (1 - ease(RW1 - 0.1, DAY1, t));
+  if (k <= 0) return;
+  const g = st.ctx, W = st.W, H = st.H;
+  g.save();
+  g.globalCompositeOperation = "saturation"; g.globalAlpha = k; g.fillStyle = "hsl(0,0%,50%)"; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = "source-over";
+  g.globalAlpha = 0.22 * k; g.fillStyle = "#0B1E33"; g.fillRect(0, 0, W, H);
+  const rr = createRng("rw" + Math.floor(t * 30));
+  for (let i = 0; i < 9; i++) {
+    const y = rr() * H, h = 2 + rr() * 10;
+    g.globalAlpha = 0.25 * k; g.fillStyle = "#E8F4FF"; g.fillRect(0, y, W, h);
+  }
+  g.globalAlpha = 0.12 * k;
+  for (let y = 0; y < H; y += 4) { g.fillStyle = "#000"; g.fillRect(0, y, W, 1.5); }
+  g.restore();
+  const s = st.safe;
+  const blink = Math.sin(t * 9) > -0.2 ? 1 : 0.35;
+  g.save(); g.globalAlpha = k * blink; g.fillStyle = white;
+  const cx = s.left + 4, cy = s.top + 120;
+  for (const ox of [0, 34]) { g.beginPath(); g.moveTo(cx + ox + 30, cy); g.lineTo(cx + ox, cy + 22); g.lineTo(cx + ox + 30, cy + 44); g.fill(); }
+  g.restore();
+  type(st, "REWIND", s.left + 92, s.top + 118, 46, { family: sans, weight: 700, alpha: k, letterSpacing: 4, role: "title" });
+}
+const flash = t => Math.exp(-Math.abs(t - (DAY0 + 0.5)) * 6);
+
+function hud(st, t) {
+  const s = st.safe, g = st.ctx;
+  const L = s.left + 8, R = s.right - 8, top = s.top + 4;
+  const chs = stage.meta.chapters;
+  const n = chs.filter(c => c.start <= t).length;
+  if (t < TITLE0 + 0.4) {
+    type(st, "0" + n, L, top, 22, { color: red, role: "chapter" });
+    type(st, "/  " + chs[n - 1].title.toUpperCase(), L + 53, top, 22, { maxWidth: 620, role: "chapter" });
+  }
+  let stamp = "02 MAY 2011";
+  if (t >= RW0 && t < DAY0 + 0.4) {
+    const u = Easing.easeInCubic(clamp((t - RW0) / (DAY0 + 0.4 - RW0)));
+    const days = Math.floor(u * 260);
+    const dd = new Date(Date.UTC(2011, 4, 2) - days * 86400000);
+    stamp = [String(dd.getUTCDate()).padStart(2, "0"), ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][dd.getUTCMonth()], dd.getUTCFullYear()].join(" ");
+  } else if (t >= DAY0 + 0.4 && t < BP0) stamp = "2010";
+  else if (t >= BP0 && t < TITLE0) {
+    const yr = Math.round(lerp(2011, 2001, Easing.easeInOutCubic(clamp((t - 52.4) / 2.6))));
+    stamp = yr === 2001 ? "SEP 2001" : String(yr);
+  }
+  if (t < TITLE0 + 0.4) {
+    const tc = type(st, stamp, R, top, 22, { align: "right", color: t >= RW0 && t < DAY0 + 0.4 ? amber : white, maxWidth: 360 });
+    g.fillStyle = red; g.beginPath(); g.arc(R - tc.width - 22, top + 10, 6, 0, TAU); g.fill();
+  }
+  type(st, "ILLUSTRATION  ·  NOT TO SCALE", R, s.bottom - 6, 16, { align: "right", color: "#AEB8C0", letterSpacing: 2, alpha: t < TITLE0 ? 0.85 : 0, role: "disclaimer" });
+}
+function opening(st, t) {
+  const k = 1 - ease(5.9, 6.7, t);
+  if (k <= 0) return;
+  const s = st.safe, L = s.left + 5, y = s.top + 96 - 14 * (1 - k);
+  ["Abbottabad,", "Pakistan"].forEach((line, i) => type(st, line, L, y + i * 98, 92, { family: sans, weight: 700, alpha: k, letterSpacing: -2, role: "title", maxWidth: 760 }));
+  const g = st.ctx;
+  g.save(); g.globalAlpha = k; g.fillStyle = red; g.fillRect(L, y + 222, 52, 4); g.restore();
+  type(st, "2 MAY 2011  ·  JUST AFTER MIDNIGHT", L + 72, y + 213, 21, { color: silver, alpha: k, letterSpacing: 3, role: "edition" });
+}
+function yearCard(st, t) {
+  const k = ease(DAY0 + 0.3, DAY0 + 0.9, t) * (1 - ease(39.4, 40.2, t));
+  if (k <= 0) return;
+  const s = st.safe, L = s.left + 5;
+  type(st, "2010", L - 4, s.top + 70, 150, { family: sans, weight: 700, alpha: k, letterSpacing: -3, role: "title" });
+  type(st, "ONE YEAR EARLIER", L + 4, s.top + 236, 21, { color: amber, alpha: k, letterSpacing: 3, role: "edition" });
+}
+function wallDim(st, t) {
+  const k = ease(40.5, 41.3, t) * (1 - ease(44.8, 45.4, t));
+  if (k <= 0) return;
+  const x = 9, z = southZ(x) + 0.6, top = 5.5;
+  const a = project(st, V(x, 0, z)), b = project(st, V(x, top * ease(40.5, 41.6, t), z)), w = project(st, V(x, top + 0.6, z));
+  const g = st.ctx;
+  g.save(); g.globalAlpha = k; g.strokeStyle = amber; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  for (const p of [a, b]) { g.beginPath(); g.moveTo(p.x - 16, p.y); g.lineTo(p.x + 16, p.y); g.stroke(); }
+  g.restore();
+  type(st, "UP TO 18 FT", a.x + 34, (a.y + b.y) / 2 - 34, 40, { family: sans, weight: 700, color: amber, alpha: k, role: "label", shadowBlur: 10, shadowColor: "#000C", letterSpacing: 0 });
+  type(st, "5.5 M  ·  CONCRETE", a.x + 36, (a.y + b.y) / 2 + 14, 20, { color: white, alpha: k, role: "label", shadowBlur: 8, shadowColor: "#000C" });
+  tag(st, V(-14, WALL_H[2] + 0.55, southZ(-14)), "BARBED WIRE", null, k * ease(42.6, 43.2, t), red, -40, -70);
+}
+function plan(st, t) {
+  const k = ease(BP0, BP0 + 1.1, t);
+  if (k <= 0) return;
+  const g = st.ctx;
+  g.save(); g.globalAlpha = 0.72 * k; g.fillStyle = "#04192B"; g.fillRect(0, 0, st.W, st.H); g.restore();
+  const line = (pts, color, width) => {
+    g.beginPath();
+    pts.forEach((p, i) => { const q = project(st, p); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); });
+    g.strokeStyle = color; g.lineWidth = width; g.stroke();
+  };
+  g.save(); g.globalAlpha = k;
+  for (let i = -8; i <= 8; i++) {
+    line([V(i * 12, 0, -96), V(i * 12, 0, 96)], "#7CCBFF22", 1);
+    line([V(-96, 0, i * 12), V(96, 0, i * 12)], "#7CCBFF22", 1);
+  }
+  const plot = PLOT.map(([x, z]) => V(x, 0, z));
+  line([...plot, plot[0]], cyan, 3);
+  const rect = (cx, cz, w, d) => line([V(cx - w / 2, 0, cz - d / 2), V(cx + w / 2, 0, cz - d / 2), V(cx + w / 2, 0, cz + d / 2), V(cx - w / 2, 0, cz + d / 2), V(cx - w / 2, 0, cz - d / 2)], cyan, 2);
+  rect(9, -12, 18, 13); rect(-18, -16, 10, 7);
+  line([V(-29, 0, 0.5), V(11, 0, 0.5)], "#8FE3FF99", 1.5);
+  line([V(13, 0, -0.3), V(31, 0, -0.3)], "#8FE3FF99", 1.5);
+  g.restore();
+  const s = st.safe;
+  const by = s.bottom - 190, bx0 = s.left + 8, bx1 = s.left + 760;
+  const kk = ease(BP0 + 0.4, BP0 + 1.2, t) * (1 - ease(TITLE0, TITLE0 + 0.6, t));
+  g.save(); g.globalAlpha = kk; g.strokeStyle = "#B9DDF0AA"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(bx0, by); g.lineTo(bx1, by); g.stroke();
+  for (let y = 2001; y <= 2011; y++) {
+    const x = lerp(bx0, bx1, (y - 2001) / 10), major = y === 2001 || y === 2011;
+    g.beginPath(); g.moveTo(x, by - (major ? 16 : 8)); g.lineTo(x, by + 4); g.stroke();
+  }
+  const m = lerp(bx1, bx0, Easing.easeInOutCubic(clamp((t - 52.4) / 2.6)));
+  g.fillStyle = red; g.fillRect(m - 2, by - 26, 4, 34);
+  const br = ease(55.6, 56.6, t);
+  if (br > 0) {
+    g.globalAlpha = kk * br; g.strokeStyle = amber; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(bx0, by + 22); g.lineTo(bx0, by + 32); g.lineTo(lerp(bx0, bx1, br), by + 32); g.lineTo(lerp(bx0, bx1, br), by + 22); g.stroke();
+  }
+  g.restore();
+  type(st, "SEP 2001", bx0, by - 60, 20, { color: silver, alpha: kk, role: "label" });
+  type(st, "MAY 2011", bx1, by - 60, 20, { color: silver, alpha: kk, align: "right", role: "label" });
+  type(st, "NEARLY 10 YEARS", (bx0 + bx1) / 2, by + 44, 24, { color: amber, alpha: kk * br, align: "center", role: "label" });
+}
+function title(st, t) {
+  const k = ease(TITLE0 + 0.3, TITLE0 + 1.1, t);
+  if (k <= 0) return;
+  const g = st.ctx, W = st.W, H = st.H;
+  g.save(); g.globalAlpha = 0.5 * k; g.fillStyle = "#02050A"; g.fillRect(0, 0, W, H); g.restore();
+  const y = H * 0.4;
+  type(st, "THE ABBOTTABAD RAID", W / 2, y, 118, { family: sans, weight: 800, align: "center", alpha: k, letterSpacing: 2, role: "title", maxWidth: st.safe.w - 40 });
+  g.save(); g.globalAlpha = k; g.fillStyle = red; g.fillRect(W / 2 - 40, y + 150, 80, 4); g.restore();
+  type(st, "PART 1  ·  THE COURIER'S HOUSE", W / 2, y + 178, 26, { align: "center", color: silver, alpha: k, letterSpacing: 5, role: "edition" });
+  const out = ease(DUR - 1.0, DUR - 0.1, t);
+  if (out > 0) { g.save(); g.globalAlpha = out; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.restore(); }
+}
+function captions(st, t) {
+  if (noCaptions) return;
+  const cue = capCues.find(([a, b]) => t >= a && t < b);
+  if (!cue) return;
+  const [a, b, text] = cue;
+  const k = Math.min(ease(a, a + 0.15, t), 1 - ease(b - 0.15, b, t));
+  const s = st.safe;
+  type(st, text, s.left + 8, s.bottom - 52, 36, { family: sans, weight: 500, role: "caption", maxWidth: 1200, alpha: k, letterSpacing: 0, shadowBlur: 10, shadowColor: "#000D" });
+}
+function labels(st, t, a) {
+  const k1 = ease(8.4, 9.2, t) * (1 - ease(12.6, 13.2, t));
+  tag(st, h1.root.position.clone().add(V(0, 2.5, 0)), "TWO HELICOPTERS", "ABOUT TWO DOZEN NAVY SEALS", k1, white, 60, -90);
+  const k2 = ease(17.3, 17.7, t) * (1 - ease(20.6, 21.0, t));
+  tag(st, h1.root.position.clone().add(V(0, 3, 0)), "UNSTABLE", null, k2 * (0.7 + 0.3 * Math.sin(t * 16)), red, 70, -80);
+  const k3 = ease(22.6, 23.2, t) * (1 - ease(RW0 - 0.3, RW0, t));
+  tag(st, CRASH.clone().add(V(0, 2.4, 0)), "HARD LANDING", "INSIDE THE WALLS", k3, red, -80, -120);
+  const k4 = ease(36.0, 36.6, t) * (1 - ease(39.6, 40.2, t));
+  tag(st, car.position.clone().add(V(0, 2.2, 0)), "COURIER", "FOLLOWED BY THE CIA", k4, amber, -60, -90);
+  const k5 = ease(38.6, 39.2, t) * (1 - ease(40.2, 40.6, t));
+  tag(st, V(9, 9.6, -12), "THIS HOUSE", null, k5, white, 110, 120);
+  const k6 = ease(45.6, 46.2, t) * (1 - ease(51.3, 51.9, t));
+  tag(st, V(13, 9.4, -14), "NO PHONE LINE", null, k6, white, 80, -60);
+  const k7 = ease(47.2, 47.8, t) * (1 - ease(51.3, 51.9, t));
+  tag(st, V(15, 6.2, -6), "NO INTERNET", null, k7, white, 120, 10);
+  const k8 = ease(48.7, 49.3, t) * (1 - ease(51.3, 51.9, t));
+  tag(st, FIRE.clone().add(V(0, 2.2, 0)), "TRASH BURNED ON SITE", null, k8, amber, -70, -80);
+}
+
+stage.start((t, st) => {
+  const d = lighting(t);
+  const a = animTime(t);
+  updateHelis(a);
+  updateDust(a);
+  updateFire(t);
+  updateCar(t);
+  const glowWall = ease(40.5, 41.4, t) * (1 - ease(44.8, 45.6, t));
+  wallHot.emissiveIntensity = 0.35 * glowWall;
+  frameCamera(st, t);
+  if (world.canvas.width !== st.W || world.canvas.height !== st.H) renderer.setSize(st.W, st.H, false);
+  backdrop(st, d);
+  renderer.render(scene, camera);
+  st.ctx.drawImage(world.canvas, 0, 0, st.W, st.H);
+  plan(st, t);
+  finish(st, t, d);
+  rewindFx(st, t);
+  const fl = flash(t);
+  if (fl > 0.003) { st.ctx.save(); st.ctx.globalAlpha = fl * 0.85; st.ctx.fillStyle = "#FFFFFF"; st.ctx.fillRect(0, 0, st.W, st.H); st.ctx.restore(); }
+  labels(st, t, a);
+  wallDim(st, t);
+  opening(st, t);
+  yearCard(st, t);
+  title(st, t);
+  hud(st, t);
+  captions(st, t);
+});
+</script>
+</body>
+</html>
