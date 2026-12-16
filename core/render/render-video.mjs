@@ -255,6 +255,7 @@ Options:
   --aspect <16:9|9:16>    Canvas aspect ratio (default: 16:9)
   --fps <number>          Video frame rate (default: 30)
   --duration <sec>        Override render duration in seconds
+  --start-time <sec>      Seek in before capturing (cut a window out of a style)
   --scale <number>        Viewport scale factor (default: 1)
   --out <path.mp4>        Output MP4 file path
   --webp <path.webp>      Output looping animated WebP preview path
@@ -281,6 +282,7 @@ Options:
     aspect: getOpt("--aspect", "16:9"),
     fps: Number(getOpt("--fps", "30")),
     duration: getOpt("--duration") ? Number(getOpt("--duration")) : null,
+    startTime: Number(getOpt("--start-time", "0")),
     scale: Number(getOpt("--scale", "1")),
     outMp4,
     outWebp,
