@@ -8,17 +8,20 @@
 <script type="module">
   import { mount } from "/templates/swiss-kinetic/swiss-kinetic.js";
 
-  // Beat times are the sentence boundaries measured in script/v02.json.
+  // One beat per spoken clause in script/v02.json. This style is kinetic typography,
+  // not a slide: held past ~4s per beat it stops reading as motion.
   mount({
     id: "mcdvn-s02",
     title: "February 2014 — the promise",
     header: "McDONALD’S   /   VIETNAM 2014–2026",
-    tail: 5.81,
+    tail: 5.51,
     beats: [
-      { at: 0,    art: 0, words: ["February", "2014."],        name: "Day one",      note: "McDonald’s opens its first restaurant in Ho Chi Minh City." },
-      { at: 5.4,  art: 1, words: ["Ten years", "for a licence."], name: "Henry Nguyen", note: "Henry Nguyen spent about a decade securing the franchise." },
-      { at: 10.6, art: 2, words: ["A modest", "target."],       name: "The promise",  note: "Modest — for the largest restaurant company on earth." },
-      { at: 15.2, art: 3, words: ["100 stores.", "By 2024."],   name: "The number",   note: "One hundred restaurants in Vietnam, within a decade." },
+      { at: 0,    art: 0, words: ["February", "2014."],          name: "Arrival",  note: "McDonald’s opens its first restaurant in Vietnam." },
+      { at: 2.9,  art: 1, words: ["First store,", "Saigon."],    name: "Saigon",   note: "The first restaurant, in Ho Chi Minh City." },
+      { at: 5.5,  art: 2, words: ["Henry", "Nguyen."],           name: "The man",  note: "The franchise went to Henry Nguyen." },
+      { at: 7.9,  art: 3, words: ["Ten years", "for a licence."], name: "Licence", note: "He had spent about a decade securing it." },
+      { at: 10.9, art: 4, words: ["A modest", "target."],        name: "Modest",   note: "Modest — for the largest restaurant company on earth." },
+      { at: 15.5, art: 5, words: ["100 stores.", "By 2024."],    name: "The number", note: "One hundred restaurants in Vietnam, within a decade." },
     ],
   });
 </script>

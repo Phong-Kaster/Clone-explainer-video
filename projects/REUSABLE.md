@@ -52,6 +52,8 @@ demo — limits that only surface when you point the style at different data.
 | ✅ | **Pick the card kind by magnitude** | A two-disc share comparison stops reading below ~5%. For 0.9% (a Big Mac against a monthly wage) a ranked bar carries it — the sliver next to a full bar *is* the argument. |
 | ✅ | **Do not zoom past the relief resolution** | The terrain texture is ~100px per degree. A Hanoi district shot at 300px/deg was a 3× magnification: soft, and with no coastline left for context. Pull back and let the caption name the districts. |
 | ✅ | **Never let a country label land on a neighbour** | At 15°N Vietnam is ~60 km wide and cannot hold its own name; the label sat over Laos. Put country labels on the widest part of the landmass (for Vietnam, the north around 104.75°E 22.25°N). |
+| ✅ | **Respect each style's native beat rhythm** | `swiss-kinetic` runs 6 beats in 20s upstream — 3.35s each. Cast at 5.25s it stopped reading as motion and looked like PowerPoint. Check the demo's own beat spacing before deciding how many beats a segment gets. |
+| ✅ | **Grep for the import alias, not the library name** | `machine-cutaway-3d` does `import * as T from "three"`, so a search for `THREE.*Geometry` returned zero and led to the wrong conclusion that it was hand-drawn 2D. It is real Three.js with a mechanical parts library. |
 
 ### Vietnam atlas — built once, every episode about Vietnam reuses it
 
@@ -90,7 +92,20 @@ country is the same recipe with a different country name in the extraction scrip
 | ✅ | Recurring source set for SEA brand stories | Inside Retail Asia, Retail News Asia, Saigoneer, Vietnam Briefing, B-Company, The Investor, VnExpress International. These carry store counts, market share and entry/exit news for most chains operating in Vietnam. |
 | ✅ | Framing rule | Report an **undershoot against a stated target**, not a "failure". Accurate, more interesting, and keeps the script defensible. |
 
-## 7 · Still per-episode (never amortises)
+## 7 · Planned, not yet built
+
+| Asset | Why it will pay |
+| --- | --- |
+| **B-roll library of everyday Vietnam** | Street traffic, food stalls, markets, people eating. Shot once on a phone, reused by every episode about Vietnamese consumers — the same amortisation as a template. The single asset a foreign creator covering Vietnam cannot obtain. Episode-specific footage (one named store) does **not** amortise. |
+| **Interleaved footage in `assemble.py`** | It already concats MP4s; clips normalised to 1920×1080/30fps/h264 drop in as ordinary segments. ~half a day. Gets ~80% of the PolyMatter feel. |
+| `empire-territory-timelapse` template | @RealLifeLore's "Market Conquest Map Timelapse" — regional rollout over time, this niche's recurring shot. Needs rewiring onto a projection; `vietnam-atlas.js` already exists. ~1 day. |
+
+**Known pipeline limit — overlay compositing.** True PolyMatter-style graphics-over-footage needs an
+alpha render path (`render-video.mjs` currently screenshots JPEG, which has no alpha) *and* a separate
+overlay-only graphics set, because every current style paints a full-frame background — remove it and
+the style is no longer itself. That is a second template branch, not a pipeline tweak.
+
+## 8 · Still per-episode (never amortises)
 
 Research and sourcing · script writing · filling in each segment's CONFIG · render · QA.
 Budget ~1.5 days per episode once section 1 is complete.

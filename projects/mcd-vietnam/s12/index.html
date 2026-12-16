@@ -8,15 +8,17 @@
 <script type="module">
   import { mount } from "/templates/swiss-kinetic/swiss-kinetic.js";
 
-  // Beat times are the sentence boundaries measured in script/v12.json.
+  // One beat per spoken clause in script/v12.json. This style is kinetic typography,
+  // not a slide: held past ~4s per beat it stops reading as motion.
   mount({
     id: "mcdvn-s12",
     title: "Round two",
     header: "McDONALD’S   /   VIETNAM 2014–2026",
-    tail: 5.82,
+    tail: 5.92,
     beats: [
-      { at: 0,   art: 2, words: ["January", "2026."],     name: "Round two",  note: "McDonald’s Vietnam announces a new target." },
-      { at: 6.4, art: 4, words: ["100 stores.", "Again."], name: "The target", note: "The same number it missed, now on a three-year clock." },
+      { at: 0,   art: 2, words: ["January", "2026."],      name: "Round two",  note: "In January twenty twenty-six, McDonald’s Vietnam spoke again." },
+      { at: 3.3, art: 3, words: ["A new", "target."],      name: "The plan",   note: "It announced a new target." },
+      { at: 6.3, art: 4, words: ["100 stores.", "Again."], name: "The number", note: "One hundred stores. Within three years." },
     ],
   });
 </script>

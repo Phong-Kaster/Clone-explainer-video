@@ -175,8 +175,10 @@ export function mount(cfg) {
     const centerY = H * (p ? 0.454 : 0.445);
     const radius = p ? W * 0.263 : Math.min(span * 0.196, H * 0.294);
     const whip = (1 - smoothstep(0, 0.47, localT)) * (index % 2 ? -1 : 1);
+    // Upstream ran a 0.046 push over a 3.35s beat. Held longer than that the frame goes
+    // dead and the layout reads as a slide, so the move is roughly doubled here.
     const cam = computeBeatCamera(t, cuts, {
-      pushZoom: 0.046, punchZoom: 0.036, driftX: 6, driftY: 4, punchShake: 1.8,
+      pushZoom: 0.092, punchZoom: 0.058, driftX: 15, driftY: 9, punchShake: 2.6,
     });
     const prevArt = index ? beats[index - 1].art : beats[index].art;
     st.useCamera({ ...cam, x: cam.x + whip * radius * 0.44, rotate: cam.angle }, () => {
