@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Eventually, someone listens</title>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/swiss-kinetic/swiss-kinetic.js";
+
+  // Beat times are the sentence boundaries measured in script/v14.json.
+  mount({
+    id: "mcdvn-s14",
+    title: "Eventually, someone listens",
+    header: "McDONALD’S   /   VIETNAM 2014–2026",
+    tail: 5.58,
+    beats: [
+      { at: 0,    art: 5, words: ["Stated", "precisely."],          name: "Admission", note: "“Perceived as a premium establishment” — the company’s own words." },
+      { at: 2.9,  art: 0, words: ["Twelve years", "late."],         name: "Handover",  note: "Burger King switched off Hanoi. Shake Shack is walking in." },
+      { at: 10.7, art: 1, words: ["Same country.", "Same lesson."], name: "The lesson", note: "Vietnam keeps telling the same thing to the same kind of company." },
+      { at: 15.1, art: 3, words: ["Eventually,", "someone listens."], name: "End",     note: "One of them, at some point, will hear it." },
+    ],
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Late nineties vs 2014</title>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/swiss-kinetic/swiss-kinetic.js";
+
+  // Beat times are the sentence boundaries measured in script/v07b.json.
+  mount({
+    id: "mcdvn-s07b",
+    title: "Late nineties vs 2014",
+    header: "McDONALD’S   /   VIETNAM 2014–2026",
+    tail: 5.27,
+    beats: [
+      { at: 0,    art: 4, words: ["Late", "nineties."],      name: "1990s",   note: "KFC, Lotteria and Jollibee all arrived fifteen years earlier." },
+      { at: 7.0,  art: 5, words: ["Arrived", "2014."],       name: "2014",    note: "McDonald’s entered at the tail end of the boom." },
+      { at: 12.4, art: 0, words: ["Same menu", "as Chicago."], name: "Chicago", note: "The format that worked everywhere else, brought over unchanged." },
+    ],
+  });
+</script>
+</body>
+</html>
