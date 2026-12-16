@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Two cities</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/border-microcartography/border-map.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s04",
+    title: "Two cities",
+    tail: 12.53,
+    cards: [
+      { at: 0, name: "The country", center: [106.6, 16.2], scale: 46,
+        caption: ["Not spread across", "the country."],
+        places: [{ text: "Vietnam", lon: 104.75, lat: 22.25, w: 260, size: 48 },
+                 { text: "South China Sea", lon: 112.6, lat: 14.0, w: 330, size: 34, water: true }],
+        cities: [{ text: "Ho Chi Minh City", lon: 106.70, lat: 10.78, side: -1, dy: 18 },
+                 { text: "Hanoi", lon: 105.85, lat: 21.03, side: 1, dy: -14 }],
+        note: "Those stores were not spread across the country." },
+      { at: 7.65, name: "Two cities", center: [106.6, 16.2], scale: 52,
+        caption: ["Twenty-three stores.", "Two cities."],
+        places: [{ text: "Vietnam", lon: 104.75, lat: 22.25, w: 260, size: 48 }],
+        cities: [{ text: "Ho Chi Minh City", lon: 106.70, lat: 10.78, side: -1, dy: 18, focus: true },
+                 { text: "Hanoi", lon: 105.85, lat: 21.03, side: 1, dy: -14, focus: true }],
+        note: "All twenty-three sat in exactly two cities — Ho Chi Minh City and Hanoi." },
+    ],
+  });
+</script>
+</body>
+</html>

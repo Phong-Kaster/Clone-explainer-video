@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The new map</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/border-microcartography/border-map.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s13",
+    title: "The new map",
+    tail: 14.02,
+    cards: [
+      { at: 0, name: "A shorter clock", center: [106.6, 16.2], scale: 46,
+        caption: ["The same number.", "A shorter clock."],
+        places: [{ text: "Vietnam", lon: 104.75, lat: 22.25, w: 260, size: 48 }],
+        cities: [{ text: "Ho Chi Minh City", lon: 106.70, lat: 10.78, side: -1, dy: 18 },
+                 { text: "Hanoi", lon: 105.85, lat: 21.03, side: 1, dy: -14 }],
+        note: "The same number it missed the first time, now on a shorter clock." },
+      { at: 7.62, name: "Tier two", center: [107.2, 15.4], scale: 50,
+        caption: ["Not the big two.", "The coast."],
+        places: [{ text: "Vietnam", lon: 104.75, lat: 22.25, w: 260, size: 48 }],
+        cities: [{ text: "Hue", lon: 107.58, lat: 16.46, side: 1, dy: -30, focus: true },
+                 { text: "Da Nang", lon: 108.22, lat: 16.05, side: 1, dy: 8, focus: true },
+                 { text: "Nha Trang", lon: 109.19, lat: 12.24, side: 1, dy: 0, focus: true },
+                 { text: "Da Lat", lon: 108.44, lat: 11.94, side: -1, dy: 34, focus: true },
+                 { text: "Vung Tau", lon: 107.08, lat: 10.35, side: -1, dy: 30, focus: true },
+                 { text: "Phu Quoc", lon: 103.96, lat: 10.22, side: -1, dy: -16, focus: true }],
+        note: "Aiming instead at Phu Quoc, Da Nang, Hue, Nha Trang, Da Lat and Vung Tau." },
+      { at: 15.21, name: "The admission", center: [106.9, 15.8], scale: 48,
+        caption: ["“Perceived as a", "premium establishment.”"],
+        places: [{ text: "Vietnam", lon: 104.75, lat: 22.25, w: 260, size: 48 }],
+        cities: [{ text: "Da Nang", lon: 108.22, lat: 16.05, side: 1, dy: 8, focus: true },
+                 { text: "Nha Trang", lon: 109.19, lat: 12.24, side: 1, dy: 0, focus: true },
+                 { text: "Phu Quoc", lon: 103.96, lat: 10.22, side: -1, dy: -16, focus: true }],
+        note: "The company finally said the quiet part out loud — its brand is perceived as premium." },
+    ],
+  });
+</script>
+</body>
+</html>

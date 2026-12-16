@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hanoi goes dark</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/border-microcartography/border-map.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s10",
+    title: "Hanoi goes dark",
+    tail: 13.48,
+    cards: [
+      { at: 0, name: "Four left", center: [106.9, 15.0], scale: 46,
+        caption: ["All four left", "are in the south."],
+        places: [{ text: "Vietnam", lon: 104.75, lat: 22.25, w: 260, size: 48 }],
+        cities: [{ text: "Ho Chi Minh City", lon: 106.70, lat: 10.78, side: -1, dy: 18, focus: true },
+                 { text: "Hanoi", lon: 105.85, lat: 21.03, side: 1, dy: -14, dim: true }],
+        note: "All four of them are in Ho Chi Minh City." },
+      { at: 4.25, name: "Hanoi dark", center: [106.4, 20.6], scale: 105,
+        caption: ["Tay Ho. Ba Dinh. Cau Giay.", "Only the airport is left."],
+        places: [{ text: "Gulf of Tonkin", lon: 107.8, lat: 19.9, w: 260, size: 30, water: true }],
+        cities: [{ text: "Hanoi", lon: 105.85, lat: 21.03, side: 1, dy: 0, dim: true }],
+        note: "Tay Ho, Ba Dinh, Cau Giay — all dark. Only the airport is left." },
+    ],
+  });
+</script>
+</body>
+</html>

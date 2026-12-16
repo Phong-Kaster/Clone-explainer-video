@@ -16,7 +16,7 @@ and calls `mount()`; nothing else is written per episode.
 | --- | --- | ---: | --- |
 | ✅ | `swiss-kinetic/swiss-kinetic.js` | 5 | Chapter cards, thesis statements, closers. Any number of beats, any runtime. |
 | ✅ | `kinetic-data-poster/kinetic-data-poster.js` | 4 | Ranked bars with a headline total; two-disc share comparison. Any card count, any runtime, minority or majority subject. |
-| ⬜ | `border-microcartography/` | 3 | Country maps, highlight + magnifier inset |
+| ✅ | `border-microcartography/border-map.js` + `vietnam-atlas.js` | 3 | Any country map: procedural relief, true lon/lat projection, highlighted host country, city dots, red caption bar. |
 | ⬜ | `infographics-flat-motion/` | 3 | Characters explaining a mechanism |
 | ⬜ | `polymatter-vector-econ/` | 2 | Two-value price comparison |
 
@@ -33,6 +33,10 @@ demo — limits that only surface when you point the style at different data.
   disc takes the base radius, and the two layout slots swap so the larger disc gets the roomy one.
   Numbers also print through `formatNumber()`, which rounds decimals away, so rows accept an
   explicit display string: `[label, value, text]`.
+- `border-microcartography` hardcoded three subjects (Lesotho, San Marino, Vatican City), two
+  baked relief textures and a caption list keyed by scene index. The projection, the procedural
+  relief generator and the coastline renderer were already general — only the wiring was not.
+  Atlas, relief box, mountain belts and every label now come from CONFIG.
 
 ## 2 · Method — knowledge that does not expire
 
@@ -46,14 +50,32 @@ demo — limits that only surface when you point the style at different data.
 | ✅ | **Split any beat over ~24s** | Style arcs are ~20-24s. Three beats were split in ep01 after measurement. |
 | ✅ | **readcheck is necessary, not sufficient** | It samples frames. In ep01 it passed a share card whose disc visually ran under the headline. Always eyeball a contact sheet of poster frames as well. |
 | ✅ | **Pick the card kind by magnitude** | A two-disc share comparison stops reading below ~5%. For 0.9% (a Big Mac against a monthly wage) a ranked bar carries it — the sliver next to a full bar *is* the argument. |
+| ✅ | **Do not zoom past the relief resolution** | The terrain texture is ~100px per degree. A Hanoi district shot at 300px/deg was a 3× magnification: soft, and with no coastline left for context. Pull back and let the caption name the districts. |
+| ✅ | **Never let a country label land on a neighbour** | At 15°N Vietnam is ~60 km wide and cannot hold its own name; the label sat over Laos. Put country labels on the widest part of the landmass (for Vietnam, the north around 104.75°E 22.25°N). |
 
-## 3 · Engine patches
+### Vietnam atlas — built once, every episode about Vietnam reuses it
+
+`templates/border-microcartography/vietnam-atlas.js` holds Vietnam plus mainland South-East
+Asia as SVG paths in the engine's map space (lon×100, −lat×100), derived from **Natural Earth
+1:50m admin-0** (public domain, no attribution required), decimated to ~0.03° for Vietnam and
+~0.07° for the surrounding landmass. It also carries the relief bounding box and the mountain
+belts (Annamite chain, northern highlands, Yunnan edge, Thai/Burmese ranges) that the
+procedural terrain generator needs. Any future Vietnam episode imports it unchanged; another
+country is the same recipe with a different country name in the extraction script.
+
+## 3 · Tooling
+
+| Status | Asset | Note |
+| --- | --- | --- |
+| ✅ | `projects/_tools/assemble.py` | Builds a film from `seg:beat` pairs — renders each segment silently, lays every narration clip on **one continuous audio timeline**, masters it with a single BGM bed plus Foley at the cuts, then concats and muxes. One bed across the whole film is why music does not restart at each cut. Works for a full episode or any preview subset. |
+
+## 4 · Engine patches
 
 | Status | Asset | Note |
 | --- | --- | --- |
 | ✅ | `--start-time` on `render-video.mjs` | Cuts a clean window out of a style. Isolated in commit `f0bcb3a` so it can be sent upstream as a PR — if merged, our only divergence from upstream disappears. |
 
-## 4 · Repo workflow
+## 5 · Repo workflow
 
 | Status | Asset | Note |
 | --- | --- | --- |
@@ -61,14 +83,14 @@ demo — limits that only surface when you point the style at different data.
 | ✅ | Never edit `styles/` or `core/` in place | The rule that actually prevents conflicts. See `projects/README.md`. |
 | ✅ | `projects/.gitignore` | Keeps regenerable `*.wav` and `*.mp4` out of history — 53 MB caught in ep01. |
 
-## 5 · Research
+## 6 · Research
 
 | Status | Asset | Note |
 | --- | --- | --- |
 | ✅ | Recurring source set for SEA brand stories | Inside Retail Asia, Retail News Asia, Saigoneer, Vietnam Briefing, B-Company, The Investor, VnExpress International. These carry store counts, market share and entry/exit news for most chains operating in Vietnam. |
 | ✅ | Framing rule | Report an **undershoot against a stated target**, not a "failure". Accurate, more interesting, and keeps the script defensible. |
 
-## 6 · Still per-episode (never amortises)
+## 7 · Still per-episode (never amortises)
 
 Research and sourcing · script writing · filling in each segment's CONFIG · render · QA.
 Budget ~1.5 days per episode once section 1 is complete.
