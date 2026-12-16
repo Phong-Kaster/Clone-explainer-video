@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Under one percent of a month</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/kinetic-data-poster/kinetic-data-poster.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s05",
+    title: "Under one percent of a month",
+    tail: 13.43,
+    cards: [
+      { kind: "rank", at: 0, name: "The price", title: "ONE BIG MAC",
+        headline: "₫76,000", band: "AGAINST A MONTHLY WAGE", legend: "VIETNAM · 2026",
+        rows: [["Monthly income", 8300000, "₫8,300,000"], ["Big Mac", 76000, "₫76,000"]],
+        note: "A Big Mac costs 76,000 dong. The average monthly income is 8.3 million." },
+      { kind: "rank", at: 12.2, name: "The share", title: "SHARE OF A MONTH’S WAGES",
+        headline: "0.9%", band: "NOT AN AFFORDABILITY PROBLEM", legend: "WHAT A BIG MAC COSTS YOU",
+        rows: [["A month’s wages", 100, "100%"], ["One Big Mac", 0.9, "0.9%"]],
+        note: "Under one percent of a month's wages — this was never about affording it." },
+    ],
+  });
+</script>
+</body>
+</html>

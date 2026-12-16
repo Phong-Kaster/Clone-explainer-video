@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Forty million dollars, four restaurants</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/kinetic-data-poster/kinetic-data-poster.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s09",
+    title: "Forty million dollars, four restaurants",
+    tail: 8.42,
+    cards: [
+      { kind: "rank", at: 0, name: "Burger King", title: "BURGER KING VIETNAM",
+        headline: "$40M", band: "COMMITTED IN 2012", legend: "RESTAURANTS",
+        rows: [["Promised by 2017", 60], ["Peak reached", 16], ["Open today", 4]],
+        note: "Burger King committed forty million dollars and aimed for sixty restaurants." },
+      { kind: "share", at: 11.0, name: "Delivered", title: "OF THE PLAN DELIVERED",
+        band: "FOUR OF SIXTY",
+        part: 4, whole: 60, partText: "4", restText: "56",
+        partLabel: "Open today", restLabel: "Never opened, or closed",
+        note: "It peaked at around sixteen. Today there are four." },
+    ],
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Seven point one percent</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/kinetic-data-poster/kinetic-data-poster.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s03b",
+    title: "Seven point one percent",
+    tail: 9.39,
+    cards: [
+      { kind: "share", at: 0, name: "Market share", title: "McDONALD’S SHARE",
+        band: "OF VIETNAM’S FAST-FOOD MARKET",
+        part: 7.1, whole: 100, partText: "7.1%", restText: "92.9%",
+        partLabel: "McDonald’s", restLabel: "Jollibee, Lotteria, KFC",
+        note: "Jollibee 22%, Lotteria 21.5%, KFC 13.4%, McDonald’s 7.1%." },
+      { kind: "share", at: 9.5, name: "Last of four", title: "LAST OF THE BIG FOUR",
+        band: "ELEVEN YEARS IN",
+        part: 7.1, whole: 100, partText: "7.1%", restText: "92.9%",
+        partLabel: "McDonald’s", restLabel: "The other three",
+        note: "Last of the big four, eleven years in." },
+    ],
+  });
+</script>
+</body>
+</html>

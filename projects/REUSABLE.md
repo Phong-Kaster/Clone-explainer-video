@@ -15,15 +15,24 @@ and calls `mount()`; nothing else is written per episode.
 | Status | Template | Uses in ep01 | What it gives every future episode |
 | --- | --- | ---: | --- |
 | ✅ | `swiss-kinetic/swiss-kinetic.js` | 5 | Chapter cards, thesis statements, closers. Any number of beats, any runtime. |
-| ⬜ | `kinetic-data-poster/` | 4 | Rankings, big numbers, share donuts |
+| ✅ | `kinetic-data-poster/kinetic-data-poster.js` | 4 | Ranked bars with a headline total; two-disc share comparison. Any card count, any runtime, minority or majority subject. |
 | ⬜ | `border-microcartography/` | 3 | Country maps, highlight + magnifier inset |
 | ⬜ | `infographics-flat-motion/` | 3 | Characters explaining a mechanism |
 | ⬜ | `polymatter-vector-econ/` | 2 | Two-value price comparison |
 
-**Why these are reusable, not just copies:** each one removes a hardcoded limit from the
-upstream demo. `swiss-kinetic` for example indexed its geometry by beat number, so it could
-only ever have six beats and a 20-second runtime. Beats now carry an `art` field chosen
-independently of the beat count, and duration derives from the last beat plus a tail.
+**Why these are reusable, not just copies:** each removes a hardcoded limit from the upstream
+demo — limits that only surface when you point the style at different data.
+
+- `swiss-kinetic` indexed its geometry by beat number, so it could only ever have six beats,
+  and its runtime was fixed at 20s. Beats now carry an `art` field chosen independently of
+  the beat count, and duration derives from the last beat plus a tail.
+- `kinetic-data-poster` assumed five-second chapters (its easing constants broke at any other
+  length) and, in the share card, that the highlighted slice was the **majority** — Tesla's
+  Model 3/Y was 94% of deliveries. Point it at a minority (McDonald's 7.1%) and the companion
+  disc outgrew the 1920px frame and ran under the type. Areas now stay proportional, the larger
+  disc takes the base radius, and the two layout slots swap so the larger disc gets the roomy one.
+  Numbers also print through `formatNumber()`, which rounds decimals away, so rows accept an
+  explicit display string: `[label, value, text]`.
 
 ## 2 · Method — knowledge that does not expire
 
@@ -35,6 +44,8 @@ independently of the beat count, and duration derives from the last beat plus a 
 | ✅ | **Sentence cues drive visual beats** | `script/v*.json` carries word-aligned cues. Beat boundaries go on sentence boundaries, so cuts land with the voice instead of near it. |
 | ✅ | **Phonetic spelling for the TTS only** | `bahn-mee`, `Foo Kwok`, `Nya Chang` in the script files; correct spelling on screen. The English neural voice mangles Vietnamese orthography. |
 | ✅ | **Split any beat over ~24s** | Style arcs are ~20-24s. Three beats were split in ep01 after measurement. |
+| ✅ | **readcheck is necessary, not sufficient** | It samples frames. In ep01 it passed a share card whose disc visually ran under the headline. Always eyeball a contact sheet of poster frames as well. |
+| ✅ | **Pick the card kind by magnitude** | A two-disc share comparison stops reading below ~5%. For 0.9% (a Big Mac against a monthly wage) a ranked bar carries it — the sliver next to a full bar *is* the argument. |
 
 ## 3 · Engine patches
 

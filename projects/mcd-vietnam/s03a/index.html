@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Thirty-nine against two hundred and twenty-two</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { mount } from "/templates/kinetic-data-poster/kinetic-data-poster.js";
+
+  // Card times are the sentence boundaries measured in script/v*.json.
+  mount({
+    id: "mcdvn-s03a",
+    title: "Thirty-nine against two hundred and twenty-two",
+    tail: 14.18,
+    cards: [
+      { kind: "rank", at: 0, name: "The count", title: "McDONALD’S VIETNAM",
+        headline: "39", band: "STORES, ELEVEN YEARS IN", legend: "THE COUNT",
+        rows: [["2025", 39], ["2024", 35]],
+        note: "Thirty-five stores in 2024. Thirty-nine in 2025." },
+      { kind: "rank", at: 7.0, name: "The ranking", title: "STORES IN VIETNAM",
+        band: "McDONALD’S RANKS LAST", legend: "BY CHAIN · 2025",
+        rows: [["Lotteria", 222], ["Jollibee", 213], ["KFC", 172], ["McDonald’s", 39]],
+        note: "Lotteria built 222. Jollibee 213. KFC 172." },
+    ],
+  });
+</script>
+</body>
+</html>
