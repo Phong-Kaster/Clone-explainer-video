@@ -1,0 +1,826 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 25.728,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.543,
+      "text": "The same number it missed the first",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.096,
+          "end": 0.235
+        },
+        {
+          "text": "same",
+          "start": 0.247,
+          "end": 0.525
+        },
+        {
+          "text": "number",
+          "start": 0.536,
+          "end": 0.791
+        },
+        {
+          "text": "it",
+          "start": 0.802,
+          "end": 0.895
+        },
+        {
+          "text": "missed",
+          "start": 0.906,
+          "end": 1.173
+        },
+        {
+          "text": "the",
+          "start": 1.184,
+          "end": 1.277
+        },
+        {
+          "text": "first",
+          "start": 1.288,
+          "end": 1.543
+        }
+      ]
+    },
+    {
+      "start": 1.555,
+      "end": 4.225,
+      "text": "time now on a shorter clock The",
+      "words": [
+        {
+          "text": "time",
+          "start": 1.555,
+          "end": 1.867
+        },
+        {
+          "text": "now",
+          "start": 2.087,
+          "end": 2.33
+        },
+        {
+          "text": "on",
+          "start": 2.342,
+          "end": 2.434
+        },
+        {
+          "text": "a",
+          "start": 2.446,
+          "end": 2.481
+        },
+        {
+          "text": "shorter",
+          "start": 2.492,
+          "end": 2.828
+        },
+        {
+          "text": "clock",
+          "start": 2.839,
+          "end": 3.302
+        },
+        {
+          "text": "The",
+          "start": 4.097,
+          "end": 4.225
+        }
+      ]
+    },
+    {
+      "start": 4.236,
+      "end": 7.604,
+      "text": "plan at least is different Instead of",
+      "words": [
+        {
+          "text": "plan",
+          "start": 4.236,
+          "end": 4.676
+        },
+        {
+          "text": "at",
+          "start": 4.884,
+          "end": 5.058
+        },
+        {
+          "text": "least",
+          "start": 5.069,
+          "end": 5.428
+        },
+        {
+          "text": "is",
+          "start": 5.637,
+          "end": 5.775
+        },
+        {
+          "text": "different",
+          "start": 5.787,
+          "end": 6.308
+        },
+        {
+          "text": "Instead",
+          "start": 7.106,
+          "end": 7.512
+        },
+        {
+          "text": "of",
+          "start": 7.523,
+          "end": 7.604
+        }
+      ]
+    },
+    {
+      "start": 7.616,
+      "end": 9.687,
+      "text": "the two largest cities it is aiming",
+      "words": [
+        {
+          "text": "the",
+          "start": 7.616,
+          "end": 7.708
+        },
+        {
+          "text": "two",
+          "start": 7.72,
+          "end": 7.951
+        },
+        {
+          "text": "largest",
+          "start": 7.963,
+          "end": 8.356
+        },
+        {
+          "text": "cities",
+          "start": 8.368,
+          "end": 8.796
+        },
+        {
+          "text": "it",
+          "start": 9.086,
+          "end": 9.167
+        },
+        {
+          "text": "is",
+          "start": 9.178,
+          "end": 9.352
+        },
+        {
+          "text": "aiming",
+          "start": 9.363,
+          "end": 9.687
+        }
+      ]
+    },
+    {
+      "start": 9.699,
+      "end": 12.373,
+      "text": "at Foo Kwok Da Nang Hway Nya",
+      "words": [
+        {
+          "text": "at",
+          "start": 9.699,
+          "end": 9.792
+        },
+        {
+          "text": "Foo",
+          "start": 9.803,
+          "end": 10.046
+        },
+        {
+          "text": "Kwok",
+          "start": 10.058,
+          "end": 10.475
+        },
+        {
+          "text": "Da",
+          "start": 10.706,
+          "end": 10.799
+        },
+        {
+          "text": "Nang",
+          "start": 10.81,
+          "end": 11.227
+        },
+        {
+          "text": "Hway",
+          "start": 11.482,
+          "end": 11.887
+        },
+        {
+          "text": "Nya",
+          "start": 12.141,
+          "end": 12.373
+        }
+      ]
+    },
+    {
+      "start": 12.384,
+      "end": 15.197,
+      "text": "Chang Da Lat and Vung Tau And",
+      "words": [
+        {
+          "text": "Chang",
+          "start": 12.384,
+          "end": 12.789
+        },
+        {
+          "text": "Da",
+          "start": 13.009,
+          "end": 13.102
+        },
+        {
+          "text": "Lat",
+          "start": 13.113,
+          "end": 13.461
+        },
+        {
+          "text": "and",
+          "start": 13.565,
+          "end": 13.646
+        },
+        {
+          "text": "Vung",
+          "start": 13.657,
+          "end": 13.889
+        },
+        {
+          "text": "Tau",
+          "start": 13.9,
+          "end": 14.271
+        },
+        {
+          "text": "And",
+          "start": 15.069,
+          "end": 15.197
+        }
+      ]
+    },
+    {
+      "start": 15.208,
+      "end": 16.991,
+      "text": "the company finally said the quiet part",
+      "words": [
+        {
+          "text": "the",
+          "start": 15.208,
+          "end": 15.289
+        },
+        {
+          "text": "company",
+          "start": 15.301,
+          "end": 15.66
+        },
+        {
+          "text": "finally",
+          "start": 15.671,
+          "end": 16.111
+        },
+        {
+          "text": "said",
+          "start": 16.123,
+          "end": 16.319
+        },
+        {
+          "text": "the",
+          "start": 16.331,
+          "end": 16.389
+        },
+        {
+          "text": "quiet",
+          "start": 16.4,
+          "end": 16.748
+        },
+        {
+          "text": "part",
+          "start": 16.759,
+          "end": 16.991
+        }
+      ]
+    },
+    {
+      "start": 17.002,
+      "end": 19.653,
+      "text": "out loud Its brand is in its",
+      "words": [
+        {
+          "text": "out",
+          "start": 17.002,
+          "end": 17.199
+        },
+        {
+          "text": "loud",
+          "start": 17.211,
+          "end": 17.604
+        },
+        {
+          "text": "Its",
+          "start": 18.403,
+          "end": 18.6
+        },
+        {
+          "text": "brand",
+          "start": 18.611,
+          "end": 18.97
+        },
+        {
+          "text": "is",
+          "start": 18.982,
+          "end": 19.282
+        },
+        {
+          "text": "in",
+          "start": 19.398,
+          "end": 19.514
+        },
+        {
+          "text": "its",
+          "start": 19.525,
+          "end": 19.653
+        }
+      ]
+    },
+    {
+      "start": 19.664,
+      "end": 22.35,
+      "text": "own words perceived as a premium establishment",
+      "words": [
+        {
+          "text": "own",
+          "start": 19.664,
+          "end": 19.873
+        },
+        {
+          "text": "words",
+          "start": 19.884,
+          "end": 20.324
+        },
+        {
+          "text": "perceived",
+          "start": 20.509,
+          "end": 21.007
+        },
+        {
+          "text": "as",
+          "start": 21.018,
+          "end": 21.123
+        },
+        {
+          "text": "a",
+          "start": 21.134,
+          "end": 21.192
+        },
+        {
+          "text": "premium",
+          "start": 21.204,
+          "end": 21.609
+        },
+        {
+          "text": "establishment",
+          "start": 21.62,
+          "end": 22.35
+        }
+      ]
+    },
+    {
+      "start": 22.639,
+      "end": 23.495,
+      "text": "and it would like to serve a",
+      "words": [
+        {
+          "text": "and",
+          "start": 22.639,
+          "end": 22.72
+        },
+        {
+          "text": "it",
+          "start": 22.732,
+          "end": 22.789
+        },
+        {
+          "text": "would",
+          "start": 22.801,
+          "end": 22.905
+        },
+        {
+          "text": "like",
+          "start": 22.917,
+          "end": 23.079
+        },
+        {
+          "text": "to",
+          "start": 23.09,
+          "end": 23.16
+        },
+        {
+          "text": "serve",
+          "start": 23.171,
+          "end": 23.414
+        },
+        {
+          "text": "a",
+          "start": 23.426,
+          "end": 23.495
+        }
+      ]
+    },
+    {
+      "start": 23.507,
+      "end": 24.907,
+      "text": "wider range of customers",
+      "words": [
+        {
+          "text": "wider",
+          "start": 23.507,
+          "end": 23.854
+        },
+        {
+          "text": "range",
+          "start": 23.866,
+          "end": 24.144
+        },
+        {
+          "text": "of",
+          "start": 24.155,
+          "end": 24.236
+        },
+        {
+          "text": "customers",
+          "start": 24.248,
+          "end": 24.907
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "The",
+      "start": 0.096,
+      "end": 0.235
+    },
+    {
+      "text": "same",
+      "start": 0.247,
+      "end": 0.525
+    },
+    {
+      "text": "number",
+      "start": 0.536,
+      "end": 0.791
+    },
+    {
+      "text": "it",
+      "start": 0.802,
+      "end": 0.895
+    },
+    {
+      "text": "missed",
+      "start": 0.906,
+      "end": 1.173
+    },
+    {
+      "text": "the",
+      "start": 1.184,
+      "end": 1.277
+    },
+    {
+      "text": "first",
+      "start": 1.288,
+      "end": 1.543
+    },
+    {
+      "text": "time",
+      "start": 1.555,
+      "end": 1.867
+    },
+    {
+      "text": "now",
+      "start": 2.087,
+      "end": 2.33
+    },
+    {
+      "text": "on",
+      "start": 2.342,
+      "end": 2.434
+    },
+    {
+      "text": "a",
+      "start": 2.446,
+      "end": 2.481
+    },
+    {
+      "text": "shorter",
+      "start": 2.492,
+      "end": 2.828
+    },
+    {
+      "text": "clock",
+      "start": 2.839,
+      "end": 3.302
+    },
+    {
+      "text": "The",
+      "start": 4.097,
+      "end": 4.225
+    },
+    {
+      "text": "plan",
+      "start": 4.236,
+      "end": 4.676
+    },
+    {
+      "text": "at",
+      "start": 4.884,
+      "end": 5.058
+    },
+    {
+      "text": "least",
+      "start": 5.069,
+      "end": 5.428
+    },
+    {
+      "text": "is",
+      "start": 5.637,
+      "end": 5.775
+    },
+    {
+      "text": "different",
+      "start": 5.787,
+      "end": 6.308
+    },
+    {
+      "text": "Instead",
+      "start": 7.106,
+      "end": 7.512
+    },
+    {
+      "text": "of",
+      "start": 7.523,
+      "end": 7.604
+    },
+    {
+      "text": "the",
+      "start": 7.616,
+      "end": 7.708
+    },
+    {
+      "text": "two",
+      "start": 7.72,
+      "end": 7.951
+    },
+    {
+      "text": "largest",
+      "start": 7.963,
+      "end": 8.356
+    },
+    {
+      "text": "cities",
+      "start": 8.368,
+      "end": 8.796
+    },
+    {
+      "text": "it",
+      "start": 9.086,
+      "end": 9.167
+    },
+    {
+      "text": "is",
+      "start": 9.178,
+      "end": 9.352
+    },
+    {
+      "text": "aiming",
+      "start": 9.363,
+      "end": 9.687
+    },
+    {
+      "text": "at",
+      "start": 9.699,
+      "end": 9.792
+    },
+    {
+      "text": "Foo",
+      "start": 9.803,
+      "end": 10.046
+    },
+    {
+      "text": "Kwok",
+      "start": 10.058,
+      "end": 10.475
+    },
+    {
+      "text": "Da",
+      "start": 10.706,
+      "end": 10.799
+    },
+    {
+      "text": "Nang",
+      "start": 10.81,
+      "end": 11.227
+    },
+    {
+      "text": "Hway",
+      "start": 11.482,
+      "end": 11.887
+    },
+    {
+      "text": "Nya",
+      "start": 12.141,
+      "end": 12.373
+    },
+    {
+      "text": "Chang",
+      "start": 12.384,
+      "end": 12.789
+    },
+    {
+      "text": "Da",
+      "start": 13.009,
+      "end": 13.102
+    },
+    {
+      "text": "Lat",
+      "start": 13.113,
+      "end": 13.461
+    },
+    {
+      "text": "and",
+      "start": 13.565,
+      "end": 13.646
+    },
+    {
+      "text": "Vung",
+      "start": 13.657,
+      "end": 13.889
+    },
+    {
+      "text": "Tau",
+      "start": 13.9,
+      "end": 14.271
+    },
+    {
+      "text": "And",
+      "start": 15.069,
+      "end": 15.197
+    },
+    {
+      "text": "the",
+      "start": 15.208,
+      "end": 15.289
+    },
+    {
+      "text": "company",
+      "start": 15.301,
+      "end": 15.66
+    },
+    {
+      "text": "finally",
+      "start": 15.671,
+      "end": 16.111
+    },
+    {
+      "text": "said",
+      "start": 16.123,
+      "end": 16.319
+    },
+    {
+      "text": "the",
+      "start": 16.331,
+      "end": 16.389
+    },
+    {
+      "text": "quiet",
+      "start": 16.4,
+      "end": 16.748
+    },
+    {
+      "text": "part",
+      "start": 16.759,
+      "end": 16.991
+    },
+    {
+      "text": "out",
+      "start": 17.002,
+      "end": 17.199
+    },
+    {
+      "text": "loud",
+      "start": 17.211,
+      "end": 17.604
+    },
+    {
+      "text": "Its",
+      "start": 18.403,
+      "end": 18.6
+    },
+    {
+      "text": "brand",
+      "start": 18.611,
+      "end": 18.97
+    },
+    {
+      "text": "is",
+      "start": 18.982,
+      "end": 19.282
+    },
+    {
+      "text": "in",
+      "start": 19.398,
+      "end": 19.514
+    },
+    {
+      "text": "its",
+      "start": 19.525,
+      "end": 19.653
+    },
+    {
+      "text": "own",
+      "start": 19.664,
+      "end": 19.873
+    },
+    {
+      "text": "words",
+      "start": 19.884,
+      "end": 20.324
+    },
+    {
+      "text": "perceived",
+      "start": 20.509,
+      "end": 21.007
+    },
+    {
+      "text": "as",
+      "start": 21.018,
+      "end": 21.123
+    },
+    {
+      "text": "a",
+      "start": 21.134,
+      "end": 21.192
+    },
+    {
+      "text": "premium",
+      "start": 21.204,
+      "end": 21.609
+    },
+    {
+      "text": "establishment",
+      "start": 21.62,
+      "end": 22.35
+    },
+    {
+      "text": "and",
+      "start": 22.639,
+      "end": 22.72
+    },
+    {
+      "text": "it",
+      "start": 22.732,
+      "end": 22.789
+    },
+    {
+      "text": "would",
+      "start": 22.801,
+      "end": 22.905
+    },
+    {
+      "text": "like",
+      "start": 22.917,
+      "end": 23.079
+    },
+    {
+      "text": "to",
+      "start": 23.09,
+      "end": 23.16
+    },
+    {
+      "text": "serve",
+      "start": 23.171,
+      "end": 23.414
+    },
+    {
+      "text": "a",
+      "start": 23.426,
+      "end": 23.495
+    },
+    {
+      "text": "wider",
+      "start": 23.507,
+      "end": 23.854
+    },
+    {
+      "text": "range",
+      "start": 23.866,
+      "end": 24.144
+    },
+    {
+      "text": "of",
+      "start": 24.155,
+      "end": 24.236
+    },
+    {
+      "text": "customers",
+      "start": 24.248,
+      "end": 24.907
+    }
+  ]
+}

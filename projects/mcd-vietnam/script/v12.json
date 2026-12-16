@@ -1,0 +1,210 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 9.72,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 3.268,
+      "text": "And then in January twenty twenty-six McDonald's",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.096,
+          "end": 0.281
+        },
+        {
+          "text": "then",
+          "start": 0.293,
+          "end": 0.606
+        },
+        {
+          "text": "in",
+          "start": 0.802,
+          "end": 0.987
+        },
+        {
+          "text": "January",
+          "start": 0.999,
+          "end": 1.462
+        },
+        {
+          "text": "twenty",
+          "start": 1.474,
+          "end": 1.775
+        },
+        {
+          "text": "twenty-six",
+          "start": 1.786,
+          "end": 2.481
+        },
+        {
+          "text": "McDonald's",
+          "start": 2.7,
+          "end": 3.268
+        }
+      ]
+    },
+    {
+      "start": 3.279,
+      "end": 6.296,
+      "text": "Vietnam announced its new target One hundred",
+      "words": [
+        {
+          "text": "Vietnam",
+          "start": 3.279,
+          "end": 3.754
+        },
+        {
+          "text": "announced",
+          "start": 3.765,
+          "end": 4.159
+        },
+        {
+          "text": "its",
+          "start": 4.17,
+          "end": 4.286
+        },
+        {
+          "text": "new",
+          "start": 4.298,
+          "end": 4.471
+        },
+        {
+          "text": "target",
+          "start": 4.483,
+          "end": 4.946
+        },
+        {
+          "text": "One",
+          "start": 5.741,
+          "end": 5.972
+        },
+        {
+          "text": "hundred",
+          "start": 5.984,
+          "end": 6.296
+        }
+      ]
+    },
+    {
+      "start": 6.308,
+      "end": 8.912,
+      "text": "stores Within three years",
+      "words": [
+        {
+          "text": "stores",
+          "start": 6.308,
+          "end": 6.898
+        },
+        {
+          "text": "Within",
+          "start": 7.697,
+          "end": 8.09
+        },
+        {
+          "text": "three",
+          "start": 8.102,
+          "end": 8.38
+        },
+        {
+          "text": "years",
+          "start": 8.391,
+          "end": 8.912
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "And",
+      "start": 0.096,
+      "end": 0.281
+    },
+    {
+      "text": "then",
+      "start": 0.293,
+      "end": 0.606
+    },
+    {
+      "text": "in",
+      "start": 0.802,
+      "end": 0.987
+    },
+    {
+      "text": "January",
+      "start": 0.999,
+      "end": 1.462
+    },
+    {
+      "text": "twenty",
+      "start": 1.474,
+      "end": 1.775
+    },
+    {
+      "text": "twenty-six",
+      "start": 1.786,
+      "end": 2.481
+    },
+    {
+      "text": "McDonald's",
+      "start": 2.7,
+      "end": 3.268
+    },
+    {
+      "text": "Vietnam",
+      "start": 3.279,
+      "end": 3.754
+    },
+    {
+      "text": "announced",
+      "start": 3.765,
+      "end": 4.159
+    },
+    {
+      "text": "its",
+      "start": 4.17,
+      "end": 4.286
+    },
+    {
+      "text": "new",
+      "start": 4.298,
+      "end": 4.471
+    },
+    {
+      "text": "target",
+      "start": 4.483,
+      "end": 4.946
+    },
+    {
+      "text": "One",
+      "start": 5.741,
+      "end": 5.972
+    },
+    {
+      "text": "hundred",
+      "start": 5.984,
+      "end": 6.296
+    },
+    {
+      "text": "stores",
+      "start": 6.308,
+      "end": 6.898
+    },
+    {
+      "text": "Within",
+      "start": 7.697,
+      "end": 8.09
+    },
+    {
+      "text": "three",
+      "start": 8.102,
+      "end": 8.38
+    },
+    {
+      "text": "years",
+      "start": 8.391,
+      "end": 8.912
+    }
+  ]
+}

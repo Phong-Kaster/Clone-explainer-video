@@ -1,0 +1,4 @@
+# Narration audio is regenerated from script/*.txt by tts_align.py in seconds.
+# The measured durations live in the committed *.json, so the timeline stays reproducible.
+*.wav
+*.mp4

@@ -1,0 +1,538 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 18.024,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.566,
+      "text": "So look at what the companies ahead",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.096,
+          "end": 0.351
+        },
+        {
+          "text": "look",
+          "start": 0.362,
+          "end": 0.571
+        },
+        {
+          "text": "at",
+          "start": 0.582,
+          "end": 0.663
+        },
+        {
+          "text": "what",
+          "start": 0.675,
+          "end": 0.802
+        },
+        {
+          "text": "the",
+          "start": 0.814,
+          "end": 0.895
+        },
+        {
+          "text": "companies",
+          "start": 0.906,
+          "end": 1.323
+        },
+        {
+          "text": "ahead",
+          "start": 1.335,
+          "end": 1.566
+        }
+      ]
+    },
+    {
+      "start": 1.578,
+      "end": 4.433,
+      "text": "of McDonald's actually did K F C",
+      "words": [
+        {
+          "text": "of",
+          "start": 1.578,
+          "end": 1.647
+        },
+        {
+          "text": "McDonald's",
+          "start": 1.659,
+          "end": 2.203
+        },
+        {
+          "text": "actually",
+          "start": 2.214,
+          "end": 2.596
+        },
+        {
+          "text": "did",
+          "start": 2.608,
+          "end": 2.955
+        },
+        {
+          "text": "K",
+          "start": 3.75,
+          "end": 4.039
+        },
+        {
+          "text": "F",
+          "start": 4.051,
+          "end": 4.236
+        },
+        {
+          "text": "C",
+          "start": 4.248,
+          "end": 4.433
+        }
+      ]
+    },
+    {
+      "start": 4.444,
+      "end": 6.227,
+      "text": "put rice and vegetables on the menu",
+      "words": [
+        {
+          "text": "put",
+          "start": 4.444,
+          "end": 4.676
+        },
+        {
+          "text": "rice",
+          "start": 4.688,
+          "end": 5.0
+        },
+        {
+          "text": "and",
+          "start": 5.012,
+          "end": 5.104
+        },
+        {
+          "text": "vegetables",
+          "start": 5.116,
+          "end": 5.637
+        },
+        {
+          "text": "on",
+          "start": 5.648,
+          "end": 5.752
+        },
+        {
+          "text": "the",
+          "start": 5.764,
+          "end": 5.81
+        },
+        {
+          "text": "menu",
+          "start": 5.822,
+          "end": 6.227
+        }
+      ]
+    },
+    {
+      "start": 7.025,
+      "end": 9.699,
+      "text": "Jollibee retuned its seasoning sweeter and more",
+      "words": [
+        {
+          "text": "Jollibee",
+          "start": 7.025,
+          "end": 7.558
+        },
+        {
+          "text": "retuned",
+          "start": 7.569,
+          "end": 8.032
+        },
+        {
+          "text": "its",
+          "start": 8.044,
+          "end": 8.194
+        },
+        {
+          "text": "seasoning",
+          "start": 8.206,
+          "end": 8.634
+        },
+        {
+          "text": "sweeter",
+          "start": 8.866,
+          "end": 9.282
+        },
+        {
+          "text": "and",
+          "start": 9.294,
+          "end": 9.387
+        },
+        {
+          "text": "more",
+          "start": 9.398,
+          "end": 9.699
+        }
+      ]
+    },
+    {
+      "start": 9.711,
+      "end": 12.176,
+      "text": "aromatic until the fried chicken landed somewhere",
+      "words": [
+        {
+          "text": "aromatic",
+          "start": 9.711,
+          "end": 10.255
+        },
+        {
+          "text": "until",
+          "start": 10.509,
+          "end": 10.741
+        },
+        {
+          "text": "the",
+          "start": 10.752,
+          "end": 10.833
+        },
+        {
+          "text": "fried",
+          "start": 10.845,
+          "end": 11.157
+        },
+        {
+          "text": "chicken",
+          "start": 11.169,
+          "end": 11.482
+        },
+        {
+          "text": "landed",
+          "start": 11.493,
+          "end": 11.794
+        },
+        {
+          "text": "somewhere",
+          "start": 11.806,
+          "end": 12.176
+        }
+      ]
+    },
+    {
+      "start": 12.188,
+      "end": 15.833,
+      "text": "near Vietnamese fish sauce wings Lotteria added",
+      "words": [
+        {
+          "text": "near",
+          "start": 12.188,
+          "end": 12.396
+        },
+        {
+          "text": "Vietnamese",
+          "start": 12.407,
+          "end": 12.975
+        },
+        {
+          "text": "fish",
+          "start": 12.986,
+          "end": 13.252
+        },
+        {
+          "text": "sauce",
+          "start": 13.264,
+          "end": 13.576
+        },
+        {
+          "text": "wings",
+          "start": 13.588,
+          "end": 14.097
+        },
+        {
+          "text": "Lotteria",
+          "start": 14.896,
+          "end": 15.532
+        },
+        {
+          "text": "added",
+          "start": 15.544,
+          "end": 15.833
+        }
+      ]
+    },
+    {
+      "start": 15.845,
+      "end": 17.211,
+      "text": "rice dishes on the way in",
+      "words": [
+        {
+          "text": "rice",
+          "start": 15.845,
+          "end": 16.134
+        },
+        {
+          "text": "dishes",
+          "start": 16.146,
+          "end": 16.505
+        },
+        {
+          "text": "on",
+          "start": 16.516,
+          "end": 16.632
+        },
+        {
+          "text": "the",
+          "start": 16.643,
+          "end": 16.701
+        },
+        {
+          "text": "way",
+          "start": 16.713,
+          "end": 16.921
+        },
+        {
+          "text": "in",
+          "start": 16.933,
+          "end": 17.211
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "So",
+      "start": 0.096,
+      "end": 0.351
+    },
+    {
+      "text": "look",
+      "start": 0.362,
+      "end": 0.571
+    },
+    {
+      "text": "at",
+      "start": 0.582,
+      "end": 0.663
+    },
+    {
+      "text": "what",
+      "start": 0.675,
+      "end": 0.802
+    },
+    {
+      "text": "the",
+      "start": 0.814,
+      "end": 0.895
+    },
+    {
+      "text": "companies",
+      "start": 0.906,
+      "end": 1.323
+    },
+    {
+      "text": "ahead",
+      "start": 1.335,
+      "end": 1.566
+    },
+    {
+      "text": "of",
+      "start": 1.578,
+      "end": 1.647
+    },
+    {
+      "text": "McDonald's",
+      "start": 1.659,
+      "end": 2.203
+    },
+    {
+      "text": "actually",
+      "start": 2.214,
+      "end": 2.596
+    },
+    {
+      "text": "did",
+      "start": 2.608,
+      "end": 2.955
+    },
+    {
+      "text": "K",
+      "start": 3.75,
+      "end": 4.039
+    },
+    {
+      "text": "F",
+      "start": 4.051,
+      "end": 4.236
+    },
+    {
+      "text": "C",
+      "start": 4.248,
+      "end": 4.433
+    },
+    {
+      "text": "put",
+      "start": 4.444,
+      "end": 4.676
+    },
+    {
+      "text": "rice",
+      "start": 4.688,
+      "end": 5.0
+    },
+    {
+      "text": "and",
+      "start": 5.012,
+      "end": 5.104
+    },
+    {
+      "text": "vegetables",
+      "start": 5.116,
+      "end": 5.637
+    },
+    {
+      "text": "on",
+      "start": 5.648,
+      "end": 5.752
+    },
+    {
+      "text": "the",
+      "start": 5.764,
+      "end": 5.81
+    },
+    {
+      "text": "menu",
+      "start": 5.822,
+      "end": 6.227
+    },
+    {
+      "text": "Jollibee",
+      "start": 7.025,
+      "end": 7.558
+    },
+    {
+      "text": "retuned",
+      "start": 7.569,
+      "end": 8.032
+    },
+    {
+      "text": "its",
+      "start": 8.044,
+      "end": 8.194
+    },
+    {
+      "text": "seasoning",
+      "start": 8.206,
+      "end": 8.634
+    },
+    {
+      "text": "sweeter",
+      "start": 8.866,
+      "end": 9.282
+    },
+    {
+      "text": "and",
+      "start": 9.294,
+      "end": 9.387
+    },
+    {
+      "text": "more",
+      "start": 9.398,
+      "end": 9.699
+    },
+    {
+      "text": "aromatic",
+      "start": 9.711,
+      "end": 10.255
+    },
+    {
+      "text": "until",
+      "start": 10.509,
+      "end": 10.741
+    },
+    {
+      "text": "the",
+      "start": 10.752,
+      "end": 10.833
+    },
+    {
+      "text": "fried",
+      "start": 10.845,
+      "end": 11.157
+    },
+    {
+      "text": "chicken",
+      "start": 11.169,
+      "end": 11.482
+    },
+    {
+      "text": "landed",
+      "start": 11.493,
+      "end": 11.794
+    },
+    {
+      "text": "somewhere",
+      "start": 11.806,
+      "end": 12.176
+    },
+    {
+      "text": "near",
+      "start": 12.188,
+      "end": 12.396
+    },
+    {
+      "text": "Vietnamese",
+      "start": 12.407,
+      "end": 12.975
+    },
+    {
+      "text": "fish",
+      "start": 12.986,
+      "end": 13.252
+    },
+    {
+      "text": "sauce",
+      "start": 13.264,
+      "end": 13.576
+    },
+    {
+      "text": "wings",
+      "start": 13.588,
+      "end": 14.097
+    },
+    {
+      "text": "Lotteria",
+      "start": 14.896,
+      "end": 15.532
+    },
+    {
+      "text": "added",
+      "start": 15.544,
+      "end": 15.833
+    },
+    {
+      "text": "rice",
+      "start": 15.845,
+      "end": 16.134
+    },
+    {
+      "text": "dishes",
+      "start": 16.146,
+      "end": 16.505
+    },
+    {
+      "text": "on",
+      "start": 16.516,
+      "end": 16.632
+    },
+    {
+      "text": "the",
+      "start": 16.643,
+      "end": 16.701
+    },
+    {
+      "text": "way",
+      "start": 16.713,
+      "end": 16.921
+    },
+    {
+      "text": "in",
+      "start": 16.933,
+      "end": 17.211
+    }
+  ]
+}

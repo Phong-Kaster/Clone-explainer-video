@@ -1,0 +1,779 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 22.632,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.636,
+      "text": "Here is the number that explains it",
+      "words": [
+        {
+          "text": "Here",
+          "start": 0.096,
+          "end": 0.305
+        },
+        {
+          "text": "is",
+          "start": 0.316,
+          "end": 0.432
+        },
+        {
+          "text": "the",
+          "start": 0.444,
+          "end": 0.524
+        },
+        {
+          "text": "number",
+          "start": 0.536,
+          "end": 0.837
+        },
+        {
+          "text": "that",
+          "start": 0.849,
+          "end": 0.964
+        },
+        {
+          "text": "explains",
+          "start": 0.976,
+          "end": 1.474
+        },
+        {
+          "text": "it",
+          "start": 1.485,
+          "end": 1.636
+        }
+      ]
+    },
+    {
+      "start": 1.867,
+      "end": 2.828,
+      "text": "and it is not the one you",
+      "words": [
+        {
+          "text": "and",
+          "start": 1.867,
+          "end": 1.971
+        },
+        {
+          "text": "it",
+          "start": 1.983,
+          "end": 2.064
+        },
+        {
+          "text": "is",
+          "start": 2.075,
+          "end": 2.191
+        },
+        {
+          "text": "not",
+          "start": 2.203,
+          "end": 2.423
+        },
+        {
+          "text": "the",
+          "start": 2.434,
+          "end": 2.515
+        },
+        {
+          "text": "one",
+          "start": 2.527,
+          "end": 2.712
+        },
+        {
+          "text": "you",
+          "start": 2.724,
+          "end": 2.828
+        }
+      ]
+    },
+    {
+      "start": 2.839,
+      "end": 6.447,
+      "text": "expect A Big Mac costs seventy-six thousand",
+      "words": [
+        {
+          "text": "expect",
+          "start": 2.839,
+          "end": 3.43
+        },
+        {
+          "text": "A",
+          "start": 4.225,
+          "end": 4.352
+        },
+        {
+          "text": "Big",
+          "start": 4.363,
+          "end": 4.606
+        },
+        {
+          "text": "Mac",
+          "start": 4.618,
+          "end": 4.931
+        },
+        {
+          "text": "costs",
+          "start": 4.942,
+          "end": 5.393
+        },
+        {
+          "text": "seventy-six",
+          "start": 5.405,
+          "end": 6.03
+        },
+        {
+          "text": "thousand",
+          "start": 6.042,
+          "end": 6.447
+        }
+      ]
+    },
+    {
+      "start": 6.458,
+      "end": 9.664,
+      "text": "dong The average monthly income in Vietnam",
+      "words": [
+        {
+          "text": "dong",
+          "start": 6.458,
+          "end": 6.852
+        },
+        {
+          "text": "The",
+          "start": 7.65,
+          "end": 7.812
+        },
+        {
+          "text": "average",
+          "start": 7.824,
+          "end": 8.194
+        },
+        {
+          "text": "monthly",
+          "start": 8.206,
+          "end": 8.576
+        },
+        {
+          "text": "income",
+          "start": 8.588,
+          "end": 8.97
+        },
+        {
+          "text": "in",
+          "start": 8.982,
+          "end": 9.086
+        },
+        {
+          "text": "Vietnam",
+          "start": 9.097,
+          "end": 9.664
+        }
+      ]
+    },
+    {
+      "start": 9.676,
+      "end": 12.187,
+      "text": "is eight point three million So a",
+      "words": [
+        {
+          "text": "is",
+          "start": 9.676,
+          "end": 9.873
+        },
+        {
+          "text": "eight",
+          "start": 9.884,
+          "end": 10.058
+        },
+        {
+          "text": "point",
+          "start": 10.069,
+          "end": 10.336
+        },
+        {
+          "text": "three",
+          "start": 10.347,
+          "end": 10.567
+        },
+        {
+          "text": "million",
+          "start": 10.579,
+          "end": 11.042
+        },
+        {
+          "text": "So",
+          "start": 11.84,
+          "end": 12.106
+        },
+        {
+          "text": "a",
+          "start": 12.118,
+          "end": 12.187
+        }
+      ]
+    },
+    {
+      "start": 12.199,
+      "end": 13.773,
+      "text": "Big Mac is under one percent of",
+      "words": [
+        {
+          "text": "Big",
+          "start": 12.199,
+          "end": 12.442
+        },
+        {
+          "text": "Mac",
+          "start": 12.454,
+          "end": 12.755
+        },
+        {
+          "text": "is",
+          "start": 12.766,
+          "end": 12.905
+        },
+        {
+          "text": "under",
+          "start": 12.917,
+          "end": 13.16
+        },
+        {
+          "text": "one",
+          "start": 13.171,
+          "end": 13.345
+        },
+        {
+          "text": "percent",
+          "start": 13.357,
+          "end": 13.704
+        },
+        {
+          "text": "of",
+          "start": 13.715,
+          "end": 13.773
+        }
+      ]
+    },
+    {
+      "start": 13.785,
+      "end": 16.273,
+      "text": "a month's wages This was never a",
+      "words": [
+        {
+          "text": "a",
+          "start": 13.785,
+          "end": 13.843
+        },
+        {
+          "text": "month's",
+          "start": 13.854,
+          "end": 14.132
+        },
+        {
+          "text": "wages",
+          "start": 14.143,
+          "end": 14.722
+        },
+        {
+          "text": "This",
+          "start": 15.521,
+          "end": 15.764
+        },
+        {
+          "text": "was",
+          "start": 15.775,
+          "end": 15.903
+        },
+        {
+          "text": "never",
+          "start": 15.914,
+          "end": 16.204
+        },
+        {
+          "text": "a",
+          "start": 16.215,
+          "end": 16.273
+        }
+      ]
+    },
+    {
+      "start": 16.285,
+      "end": 18.333,
+      "text": "story about people being unable to afford",
+      "words": [
+        {
+          "text": "story",
+          "start": 16.285,
+          "end": 16.667
+        },
+        {
+          "text": "about",
+          "start": 16.678,
+          "end": 16.933
+        },
+        {
+          "text": "people",
+          "start": 16.944,
+          "end": 17.234
+        },
+        {
+          "text": "being",
+          "start": 17.245,
+          "end": 17.5
+        },
+        {
+          "text": "unable",
+          "start": 17.512,
+          "end": 17.847
+        },
+        {
+          "text": "to",
+          "start": 17.859,
+          "end": 17.975
+        },
+        {
+          "text": "afford",
+          "start": 17.986,
+          "end": 18.333
+        }
+      ]
+    },
+    {
+      "start": 18.345,
+      "end": 20.417,
+      "text": "it It is a story about what",
+      "words": [
+        {
+          "text": "it",
+          "start": 18.345,
+          "end": 18.53
+        },
+        {
+          "text": "It",
+          "start": 19.329,
+          "end": 19.456
+        },
+        {
+          "text": "is",
+          "start": 19.468,
+          "end": 19.56
+        },
+        {
+          "text": "a",
+          "start": 19.572,
+          "end": 19.63
+        },
+        {
+          "text": "story",
+          "start": 19.641,
+          "end": 20.0
+        },
+        {
+          "text": "about",
+          "start": 20.012,
+          "end": 20.243
+        },
+        {
+          "text": "what",
+          "start": 20.255,
+          "end": 20.417
+        }
+      ]
+    },
+    {
+      "start": 20.428,
+      "end": 21.829,
+      "text": "sits next to it on the street",
+      "words": [
+        {
+          "text": "sits",
+          "start": 20.428,
+          "end": 20.718
+        },
+        {
+          "text": "next",
+          "start": 20.729,
+          "end": 20.995
+        },
+        {
+          "text": "to",
+          "start": 21.007,
+          "end": 21.111
+        },
+        {
+          "text": "it",
+          "start": 21.123,
+          "end": 21.215
+        },
+        {
+          "text": "on",
+          "start": 21.227,
+          "end": 21.343
+        },
+        {
+          "text": "the",
+          "start": 21.354,
+          "end": 21.412
+        },
+        {
+          "text": "street",
+          "start": 21.424,
+          "end": 21.829
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "Here",
+      "start": 0.096,
+      "end": 0.305
+    },
+    {
+      "text": "is",
+      "start": 0.316,
+      "end": 0.432
+    },
+    {
+      "text": "the",
+      "start": 0.444,
+      "end": 0.524
+    },
+    {
+      "text": "number",
+      "start": 0.536,
+      "end": 0.837
+    },
+    {
+      "text": "that",
+      "start": 0.849,
+      "end": 0.964
+    },
+    {
+      "text": "explains",
+      "start": 0.976,
+      "end": 1.474
+    },
+    {
+      "text": "it",
+      "start": 1.485,
+      "end": 1.636
+    },
+    {
+      "text": "and",
+      "start": 1.867,
+      "end": 1.971
+    },
+    {
+      "text": "it",
+      "start": 1.983,
+      "end": 2.064
+    },
+    {
+      "text": "is",
+      "start": 2.075,
+      "end": 2.191
+    },
+    {
+      "text": "not",
+      "start": 2.203,
+      "end": 2.423
+    },
+    {
+      "text": "the",
+      "start": 2.434,
+      "end": 2.515
+    },
+    {
+      "text": "one",
+      "start": 2.527,
+      "end": 2.712
+    },
+    {
+      "text": "you",
+      "start": 2.724,
+      "end": 2.828
+    },
+    {
+      "text": "expect",
+      "start": 2.839,
+      "end": 3.43
+    },
+    {
+      "text": "A",
+      "start": 4.225,
+      "end": 4.352
+    },
+    {
+      "text": "Big",
+      "start": 4.363,
+      "end": 4.606
+    },
+    {
+      "text": "Mac",
+      "start": 4.618,
+      "end": 4.931
+    },
+    {
+      "text": "costs",
+      "start": 4.942,
+      "end": 5.393
+    },
+    {
+      "text": "seventy-six",
+      "start": 5.405,
+      "end": 6.03
+    },
+    {
+      "text": "thousand",
+      "start": 6.042,
+      "end": 6.447
+    },
+    {
+      "text": "dong",
+      "start": 6.458,
+      "end": 6.852
+    },
+    {
+      "text": "The",
+      "start": 7.65,
+      "end": 7.812
+    },
+    {
+      "text": "average",
+      "start": 7.824,
+      "end": 8.194
+    },
+    {
+      "text": "monthly",
+      "start": 8.206,
+      "end": 8.576
+    },
+    {
+      "text": "income",
+      "start": 8.588,
+      "end": 8.97
+    },
+    {
+      "text": "in",
+      "start": 8.982,
+      "end": 9.086
+    },
+    {
+      "text": "Vietnam",
+      "start": 9.097,
+      "end": 9.664
+    },
+    {
+      "text": "is",
+      "start": 9.676,
+      "end": 9.873
+    },
+    {
+      "text": "eight",
+      "start": 9.884,
+      "end": 10.058
+    },
+    {
+      "text": "point",
+      "start": 10.069,
+      "end": 10.336
+    },
+    {
+      "text": "three",
+      "start": 10.347,
+      "end": 10.567
+    },
+    {
+      "text": "million",
+      "start": 10.579,
+      "end": 11.042
+    },
+    {
+      "text": "So",
+      "start": 11.84,
+      "end": 12.106
+    },
+    {
+      "text": "a",
+      "start": 12.118,
+      "end": 12.187
+    },
+    {
+      "text": "Big",
+      "start": 12.199,
+      "end": 12.442
+    },
+    {
+      "text": "Mac",
+      "start": 12.454,
+      "end": 12.755
+    },
+    {
+      "text": "is",
+      "start": 12.766,
+      "end": 12.905
+    },
+    {
+      "text": "under",
+      "start": 12.917,
+      "end": 13.16
+    },
+    {
+      "text": "one",
+      "start": 13.171,
+      "end": 13.345
+    },
+    {
+      "text": "percent",
+      "start": 13.357,
+      "end": 13.704
+    },
+    {
+      "text": "of",
+      "start": 13.715,
+      "end": 13.773
+    },
+    {
+      "text": "a",
+      "start": 13.785,
+      "end": 13.843
+    },
+    {
+      "text": "month's",
+      "start": 13.854,
+      "end": 14.132
+    },
+    {
+      "text": "wages",
+      "start": 14.143,
+      "end": 14.722
+    },
+    {
+      "text": "This",
+      "start": 15.521,
+      "end": 15.764
+    },
+    {
+      "text": "was",
+      "start": 15.775,
+      "end": 15.903
+    },
+    {
+      "text": "never",
+      "start": 15.914,
+      "end": 16.204
+    },
+    {
+      "text": "a",
+      "start": 16.215,
+      "end": 16.273
+    },
+    {
+      "text": "story",
+      "start": 16.285,
+      "end": 16.667
+    },
+    {
+      "text": "about",
+      "start": 16.678,
+      "end": 16.933
+    },
+    {
+      "text": "people",
+      "start": 16.944,
+      "end": 17.234
+    },
+    {
+      "text": "being",
+      "start": 17.245,
+      "end": 17.5
+    },
+    {
+      "text": "unable",
+      "start": 17.512,
+      "end": 17.847
+    },
+    {
+      "text": "to",
+      "start": 17.859,
+      "end": 17.975
+    },
+    {
+      "text": "afford",
+      "start": 17.986,
+      "end": 18.333
+    },
+    {
+      "text": "it",
+      "start": 18.345,
+      "end": 18.53
+    },
+    {
+      "text": "It",
+      "start": 19.329,
+      "end": 19.456
+    },
+    {
+      "text": "is",
+      "start": 19.468,
+      "end": 19.56
+    },
+    {
+      "text": "a",
+      "start": 19.572,
+      "end": 19.63
+    },
+    {
+      "text": "story",
+      "start": 19.641,
+      "end": 20.0
+    },
+    {
+      "text": "about",
+      "start": 20.012,
+      "end": 20.243
+    },
+    {
+      "text": "what",
+      "start": 20.255,
+      "end": 20.417
+    },
+    {
+      "text": "sits",
+      "start": 20.428,
+      "end": 20.718
+    },
+    {
+      "text": "next",
+      "start": 20.729,
+      "end": 20.995
+    },
+    {
+      "text": "to",
+      "start": 21.007,
+      "end": 21.111
+    },
+    {
+      "text": "it",
+      "start": 21.123,
+      "end": 21.215
+    },
+    {
+      "text": "on",
+      "start": 21.227,
+      "end": 21.343
+    },
+    {
+      "text": "the",
+      "start": 21.354,
+      "end": 21.412
+    },
+    {
+      "text": "street",
+      "start": 21.424,
+      "end": 21.829
+    }
+  ]
+}

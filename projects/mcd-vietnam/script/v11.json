@@ -1,0 +1,692 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 23.064,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 3.565,
+      "text": "The arithmetic underneath is unforgiving A McDonald's",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.096,
+          "end": 0.2
+        },
+        {
+          "text": "arithmetic",
+          "start": 0.212,
+          "end": 0.825
+        },
+        {
+          "text": "underneath",
+          "start": 0.837,
+          "end": 1.3
+        },
+        {
+          "text": "is",
+          "start": 1.312,
+          "end": 1.462
+        },
+        {
+          "text": "unforgiving",
+          "start": 1.474,
+          "end": 2.11
+        },
+        {
+          "text": "A",
+          "start": 2.905,
+          "end": 2.998
+        },
+        {
+          "text": "McDonald's",
+          "start": 3.009,
+          "end": 3.565
+        }
+      ]
+    },
+    {
+      "start": 3.576,
+      "end": 5.741,
+      "text": "franchise in Vietnam pays four percent of",
+      "words": [
+        {
+          "text": "franchise",
+          "start": 3.576,
+          "end": 4.132
+        },
+        {
+          "text": "in",
+          "start": 4.144,
+          "end": 4.248
+        },
+        {
+          "text": "Vietnam",
+          "start": 4.259,
+          "end": 4.745
+        },
+        {
+          "text": "pays",
+          "start": 4.757,
+          "end": 5.069
+        },
+        {
+          "text": "four",
+          "start": 5.081,
+          "end": 5.289
+        },
+        {
+          "text": "percent",
+          "start": 5.301,
+          "end": 5.648
+        },
+        {
+          "text": "of",
+          "start": 5.66,
+          "end": 5.741
+        }
+      ]
+    },
+    {
+      "start": 5.752,
+      "end": 8.102,
+      "text": "sales to McDonald's every month and rent",
+      "words": [
+        {
+          "text": "sales",
+          "start": 5.752,
+          "end": 6.134
+        },
+        {
+          "text": "to",
+          "start": 6.146,
+          "end": 6.238
+        },
+        {
+          "text": "McDonald's",
+          "start": 6.25,
+          "end": 6.875
+        },
+        {
+          "text": "every",
+          "start": 6.887,
+          "end": 7.095
+        },
+        {
+          "text": "month",
+          "start": 7.106,
+          "end": 7.442
+        },
+        {
+          "text": "and",
+          "start": 7.731,
+          "end": 7.894
+        },
+        {
+          "text": "rent",
+          "start": 7.905,
+          "end": 8.102
+        }
+      ]
+    },
+    {
+      "start": 8.113,
+      "end": 10.648,
+      "text": "takes another eight and a half That",
+      "words": [
+        {
+          "text": "takes",
+          "start": 8.113,
+          "end": 8.368
+        },
+        {
+          "text": "another",
+          "start": 8.38,
+          "end": 8.738
+        },
+        {
+          "text": "eight",
+          "start": 8.75,
+          "end": 8.958
+        },
+        {
+          "text": "and",
+          "start": 8.97,
+          "end": 9.062
+        },
+        {
+          "text": "a",
+          "start": 9.074,
+          "end": 9.109
+        },
+        {
+          "text": "half",
+          "start": 9.12,
+          "end": 9.618
+        },
+        {
+          "text": "That",
+          "start": 10.417,
+          "end": 10.648
+        }
+      ]
+    },
+    {
+      "start": 10.66,
+      "end": 12.465,
+      "text": "is thirteen percent of every dong through",
+      "words": [
+        {
+          "text": "is",
+          "start": 10.66,
+          "end": 10.81
+        },
+        {
+          "text": "thirteen",
+          "start": 10.822,
+          "end": 11.273
+        },
+        {
+          "text": "percent",
+          "start": 11.285,
+          "end": 11.632
+        },
+        {
+          "text": "of",
+          "start": 11.643,
+          "end": 11.724
+        },
+        {
+          "text": "every",
+          "start": 11.736,
+          "end": 11.968
+        },
+        {
+          "text": "dong",
+          "start": 11.979,
+          "end": 12.303
+        },
+        {
+          "text": "through",
+          "start": 12.315,
+          "end": 12.465
+        }
+      ]
+    },
+    {
+      "start": 12.477,
+      "end": 14.062,
+      "text": "the till before a single patty is",
+      "words": [
+        {
+          "text": "the",
+          "start": 12.477,
+          "end": 12.569
+        },
+        {
+          "text": "till",
+          "start": 12.581,
+          "end": 12.824
+        },
+        {
+          "text": "before",
+          "start": 12.836,
+          "end": 13.137
+        },
+        {
+          "text": "a",
+          "start": 13.148,
+          "end": 13.206
+        },
+        {
+          "text": "single",
+          "start": 13.218,
+          "end": 13.565
+        },
+        {
+          "text": "patty",
+          "start": 13.576,
+          "end": 13.924
+        },
+        {
+          "text": "is",
+          "start": 13.935,
+          "end": 14.062
+        }
+      ]
+    },
+    {
+      "start": 14.074,
+      "end": 17.72,
+      "text": "bought before staff before electricity By the",
+      "words": [
+        {
+          "text": "bought",
+          "start": 14.074,
+          "end": 14.375
+        },
+        {
+          "text": "before",
+          "start": 14.607,
+          "end": 14.942
+        },
+        {
+          "text": "staff",
+          "start": 14.954,
+          "end": 15.405
+        },
+        {
+          "text": "before",
+          "start": 15.602,
+          "end": 15.926
+        },
+        {
+          "text": "electricity",
+          "start": 15.938,
+          "end": 16.667
+        },
+        {
+          "text": "By",
+          "start": 17.465,
+          "end": 17.627
+        },
+        {
+          "text": "the",
+          "start": 17.639,
+          "end": 17.72
+        }
+      ]
+    },
+    {
+      "start": 17.732,
+      "end": 20.451,
+      "text": "end of twenty seventeen the Vietnamese operation",
+      "words": [
+        {
+          "text": "end",
+          "start": 17.732,
+          "end": 17.94
+        },
+        {
+          "text": "of",
+          "start": 17.951,
+          "end": 18.021
+        },
+        {
+          "text": "twenty",
+          "start": 18.032,
+          "end": 18.31
+        },
+        {
+          "text": "seventeen",
+          "start": 18.322,
+          "end": 18.947
+        },
+        {
+          "text": "the",
+          "start": 19.19,
+          "end": 19.271
+        },
+        {
+          "text": "Vietnamese",
+          "start": 19.282,
+          "end": 19.873
+        },
+        {
+          "text": "operation",
+          "start": 19.884,
+          "end": 20.451
+        }
+      ]
+    },
+    {
+      "start": 20.463,
+      "end": 22.245,
+      "text": "had lost five hundred billion dong",
+      "words": [
+        {
+          "text": "had",
+          "start": 20.463,
+          "end": 20.613
+        },
+        {
+          "text": "lost",
+          "start": 20.625,
+          "end": 20.938
+        },
+        {
+          "text": "five",
+          "start": 20.949,
+          "end": 21.204
+        },
+        {
+          "text": "hundred",
+          "start": 21.215,
+          "end": 21.481
+        },
+        {
+          "text": "billion",
+          "start": 21.493,
+          "end": 21.829
+        },
+        {
+          "text": "dong",
+          "start": 21.84,
+          "end": 22.245
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "The",
+      "start": 0.096,
+      "end": 0.2
+    },
+    {
+      "text": "arithmetic",
+      "start": 0.212,
+      "end": 0.825
+    },
+    {
+      "text": "underneath",
+      "start": 0.837,
+      "end": 1.3
+    },
+    {
+      "text": "is",
+      "start": 1.312,
+      "end": 1.462
+    },
+    {
+      "text": "unforgiving",
+      "start": 1.474,
+      "end": 2.11
+    },
+    {
+      "text": "A",
+      "start": 2.905,
+      "end": 2.998
+    },
+    {
+      "text": "McDonald's",
+      "start": 3.009,
+      "end": 3.565
+    },
+    {
+      "text": "franchise",
+      "start": 3.576,
+      "end": 4.132
+    },
+    {
+      "text": "in",
+      "start": 4.144,
+      "end": 4.248
+    },
+    {
+      "text": "Vietnam",
+      "start": 4.259,
+      "end": 4.745
+    },
+    {
+      "text": "pays",
+      "start": 4.757,
+      "end": 5.069
+    },
+    {
+      "text": "four",
+      "start": 5.081,
+      "end": 5.289
+    },
+    {
+      "text": "percent",
+      "start": 5.301,
+      "end": 5.648
+    },
+    {
+      "text": "of",
+      "start": 5.66,
+      "end": 5.741
+    },
+    {
+      "text": "sales",
+      "start": 5.752,
+      "end": 6.134
+    },
+    {
+      "text": "to",
+      "start": 6.146,
+      "end": 6.238
+    },
+    {
+      "text": "McDonald's",
+      "start": 6.25,
+      "end": 6.875
+    },
+    {
+      "text": "every",
+      "start": 6.887,
+      "end": 7.095
+    },
+    {
+      "text": "month",
+      "start": 7.106,
+      "end": 7.442
+    },
+    {
+      "text": "and",
+      "start": 7.731,
+      "end": 7.894
+    },
+    {
+      "text": "rent",
+      "start": 7.905,
+      "end": 8.102
+    },
+    {
+      "text": "takes",
+      "start": 8.113,
+      "end": 8.368
+    },
+    {
+      "text": "another",
+      "start": 8.38,
+      "end": 8.738
+    },
+    {
+      "text": "eight",
+      "start": 8.75,
+      "end": 8.958
+    },
+    {
+      "text": "and",
+      "start": 8.97,
+      "end": 9.062
+    },
+    {
+      "text": "a",
+      "start": 9.074,
+      "end": 9.109
+    },
+    {
+      "text": "half",
+      "start": 9.12,
+      "end": 9.618
+    },
+    {
+      "text": "That",
+      "start": 10.417,
+      "end": 10.648
+    },
+    {
+      "text": "is",
+      "start": 10.66,
+      "end": 10.81
+    },
+    {
+      "text": "thirteen",
+      "start": 10.822,
+      "end": 11.273
+    },
+    {
+      "text": "percent",
+      "start": 11.285,
+      "end": 11.632
+    },
+    {
+      "text": "of",
+      "start": 11.643,
+      "end": 11.724
+    },
+    {
+      "text": "every",
+      "start": 11.736,
+      "end": 11.968
+    },
+    {
+      "text": "dong",
+      "start": 11.979,
+      "end": 12.303
+    },
+    {
+      "text": "through",
+      "start": 12.315,
+      "end": 12.465
+    },
+    {
+      "text": "the",
+      "start": 12.477,
+      "end": 12.569
+    },
+    {
+      "text": "till",
+      "start": 12.581,
+      "end": 12.824
+    },
+    {
+      "text": "before",
+      "start": 12.836,
+      "end": 13.137
+    },
+    {
+      "text": "a",
+      "start": 13.148,
+      "end": 13.206
+    },
+    {
+      "text": "single",
+      "start": 13.218,
+      "end": 13.565
+    },
+    {
+      "text": "patty",
+      "start": 13.576,
+      "end": 13.924
+    },
+    {
+      "text": "is",
+      "start": 13.935,
+      "end": 14.062
+    },
+    {
+      "text": "bought",
+      "start": 14.074,
+      "end": 14.375
+    },
+    {
+      "text": "before",
+      "start": 14.607,
+      "end": 14.942
+    },
+    {
+      "text": "staff",
+      "start": 14.954,
+      "end": 15.405
+    },
+    {
+      "text": "before",
+      "start": 15.602,
+      "end": 15.926
+    },
+    {
+      "text": "electricity",
+      "start": 15.938,
+      "end": 16.667
+    },
+    {
+      "text": "By",
+      "start": 17.465,
+      "end": 17.627
+    },
+    {
+      "text": "the",
+      "start": 17.639,
+      "end": 17.72
+    },
+    {
+      "text": "end",
+      "start": 17.732,
+      "end": 17.94
+    },
+    {
+      "text": "of",
+      "start": 17.951,
+      "end": 18.021
+    },
+    {
+      "text": "twenty",
+      "start": 18.032,
+      "end": 18.31
+    },
+    {
+      "text": "seventeen",
+      "start": 18.322,
+      "end": 18.947
+    },
+    {
+      "text": "the",
+      "start": 19.19,
+      "end": 19.271
+    },
+    {
+      "text": "Vietnamese",
+      "start": 19.282,
+      "end": 19.873
+    },
+    {
+      "text": "operation",
+      "start": 19.884,
+      "end": 20.451
+    },
+    {
+      "text": "had",
+      "start": 20.463,
+      "end": 20.613
+    },
+    {
+      "text": "lost",
+      "start": 20.625,
+      "end": 20.938
+    },
+    {
+      "text": "five",
+      "start": 20.949,
+      "end": 21.204
+    },
+    {
+      "text": "hundred",
+      "start": 21.215,
+      "end": 21.481
+    },
+    {
+      "text": "billion",
+      "start": 21.493,
+      "end": 21.829
+    },
+    {
+      "text": "dong",
+      "start": 21.84,
+      "end": 22.245
+    }
+  ]
+}

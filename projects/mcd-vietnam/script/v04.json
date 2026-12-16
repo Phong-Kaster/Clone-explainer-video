@@ -1,0 +1,508 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 16.68,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.867,
+      "text": "And those stores were not spread across",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.096,
+          "end": 0.247
+        },
+        {
+          "text": "those",
+          "start": 0.258,
+          "end": 0.467
+        },
+        {
+          "text": "stores",
+          "start": 0.478,
+          "end": 0.86
+        },
+        {
+          "text": "were",
+          "start": 0.872,
+          "end": 0.953
+        },
+        {
+          "text": "not",
+          "start": 0.964,
+          "end": 1.196
+        },
+        {
+          "text": "spread",
+          "start": 1.207,
+          "end": 1.508
+        },
+        {
+          "text": "across",
+          "start": 1.52,
+          "end": 1.867
+        }
+      ]
+    },
+    {
+      "start": 1.879,
+      "end": 5.0,
+      "text": "the country Six years after opening all",
+      "words": [
+        {
+          "text": "the",
+          "start": 1.879,
+          "end": 1.96
+        },
+        {
+          "text": "country",
+          "start": 1.971,
+          "end": 2.469
+        },
+        {
+          "text": "Six",
+          "start": 3.264,
+          "end": 3.623
+        },
+        {
+          "text": "years",
+          "start": 3.634,
+          "end": 3.912
+        },
+        {
+          "text": "after",
+          "start": 3.924,
+          "end": 4.236
+        },
+        {
+          "text": "opening",
+          "start": 4.248,
+          "end": 4.618
+        },
+        {
+          "text": "all",
+          "start": 4.826,
+          "end": 5.0
+        }
+      ]
+    },
+    {
+      "start": 5.012,
+      "end": 7.639,
+      "text": "twenty-three McDonald's in Vietnam sat in exactly",
+      "words": [
+        {
+          "text": "twenty-three",
+          "start": 5.012,
+          "end": 5.509
+        },
+        {
+          "text": "McDonald's",
+          "start": 5.521,
+          "end": 6.076
+        },
+        {
+          "text": "in",
+          "start": 6.088,
+          "end": 6.215
+        },
+        {
+          "text": "Vietnam",
+          "start": 6.227,
+          "end": 6.736
+        },
+        {
+          "text": "sat",
+          "start": 6.748,
+          "end": 7.037
+        },
+        {
+          "text": "in",
+          "start": 7.049,
+          "end": 7.141
+        },
+        {
+          "text": "exactly",
+          "start": 7.153,
+          "end": 7.639
+        }
+      ]
+    },
+    {
+      "start": 7.65,
+      "end": 10.625,
+      "text": "two cities Ho Chi Minh City and",
+      "words": [
+        {
+          "text": "two",
+          "start": 7.65,
+          "end": 7.847
+        },
+        {
+          "text": "cities",
+          "start": 7.859,
+          "end": 8.414
+        },
+        {
+          "text": "Ho",
+          "start": 9.213,
+          "end": 9.433
+        },
+        {
+          "text": "Chi",
+          "start": 9.444,
+          "end": 9.618
+        },
+        {
+          "text": "Minh",
+          "start": 9.63,
+          "end": 9.873
+        },
+        {
+          "text": "City",
+          "start": 9.884,
+          "end": 10.278
+        },
+        {
+          "text": "and",
+          "start": 10.475,
+          "end": 10.625
+        }
+      ]
+    },
+    {
+      "start": 10.637,
+      "end": 13.287,
+      "text": "Hanoi A nation of a hundred million",
+      "words": [
+        {
+          "text": "Hanoi",
+          "start": 10.637,
+          "end": 11.146
+        },
+        {
+          "text": "A",
+          "start": 11.944,
+          "end": 12.049
+        },
+        {
+          "text": "nation",
+          "start": 12.06,
+          "end": 12.454
+        },
+        {
+          "text": "of",
+          "start": 12.465,
+          "end": 12.535
+        },
+        {
+          "text": "a",
+          "start": 12.546,
+          "end": 12.604
+        },
+        {
+          "text": "hundred",
+          "start": 12.616,
+          "end": 12.951
+        },
+        {
+          "text": "million",
+          "start": 12.963,
+          "end": 13.287
+        }
+      ]
+    },
+    {
+      "start": 13.299,
+      "end": 15.312,
+      "text": "people and the golden arches had reached",
+      "words": [
+        {
+          "text": "people",
+          "start": 13.299,
+          "end": 13.681
+        },
+        {
+          "text": "and",
+          "start": 13.935,
+          "end": 13.993
+        },
+        {
+          "text": "the",
+          "start": 14.005,
+          "end": 14.086
+        },
+        {
+          "text": "golden",
+          "start": 14.097,
+          "end": 14.444
+        },
+        {
+          "text": "arches",
+          "start": 14.456,
+          "end": 14.826
+        },
+        {
+          "text": "had",
+          "start": 14.838,
+          "end": 14.965
+        },
+        {
+          "text": "reached",
+          "start": 14.977,
+          "end": 15.312
+        }
+      ]
+    },
+    {
+      "start": 15.324,
+      "end": 15.88,
+      "text": "two of them",
+      "words": [
+        {
+          "text": "two",
+          "start": 15.324,
+          "end": 15.509
+        },
+        {
+          "text": "of",
+          "start": 15.521,
+          "end": 15.613
+        },
+        {
+          "text": "them",
+          "start": 15.625,
+          "end": 15.88
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "And",
+      "start": 0.096,
+      "end": 0.247
+    },
+    {
+      "text": "those",
+      "start": 0.258,
+      "end": 0.467
+    },
+    {
+      "text": "stores",
+      "start": 0.478,
+      "end": 0.86
+    },
+    {
+      "text": "were",
+      "start": 0.872,
+      "end": 0.953
+    },
+    {
+      "text": "not",
+      "start": 0.964,
+      "end": 1.196
+    },
+    {
+      "text": "spread",
+      "start": 1.207,
+      "end": 1.508
+    },
+    {
+      "text": "across",
+      "start": 1.52,
+      "end": 1.867
+    },
+    {
+      "text": "the",
+      "start": 1.879,
+      "end": 1.96
+    },
+    {
+      "text": "country",
+      "start": 1.971,
+      "end": 2.469
+    },
+    {
+      "text": "Six",
+      "start": 3.264,
+      "end": 3.623
+    },
+    {
+      "text": "years",
+      "start": 3.634,
+      "end": 3.912
+    },
+    {
+      "text": "after",
+      "start": 3.924,
+      "end": 4.236
+    },
+    {
+      "text": "opening",
+      "start": 4.248,
+      "end": 4.618
+    },
+    {
+      "text": "all",
+      "start": 4.826,
+      "end": 5.0
+    },
+    {
+      "text": "twenty-three",
+      "start": 5.012,
+      "end": 5.509
+    },
+    {
+      "text": "McDonald's",
+      "start": 5.521,
+      "end": 6.076
+    },
+    {
+      "text": "in",
+      "start": 6.088,
+      "end": 6.215
+    },
+    {
+      "text": "Vietnam",
+      "start": 6.227,
+      "end": 6.736
+    },
+    {
+      "text": "sat",
+      "start": 6.748,
+      "end": 7.037
+    },
+    {
+      "text": "in",
+      "start": 7.049,
+      "end": 7.141
+    },
+    {
+      "text": "exactly",
+      "start": 7.153,
+      "end": 7.639
+    },
+    {
+      "text": "two",
+      "start": 7.65,
+      "end": 7.847
+    },
+    {
+      "text": "cities",
+      "start": 7.859,
+      "end": 8.414
+    },
+    {
+      "text": "Ho",
+      "start": 9.213,
+      "end": 9.433
+    },
+    {
+      "text": "Chi",
+      "start": 9.444,
+      "end": 9.618
+    },
+    {
+      "text": "Minh",
+      "start": 9.63,
+      "end": 9.873
+    },
+    {
+      "text": "City",
+      "start": 9.884,
+      "end": 10.278
+    },
+    {
+      "text": "and",
+      "start": 10.475,
+      "end": 10.625
+    },
+    {
+      "text": "Hanoi",
+      "start": 10.637,
+      "end": 11.146
+    },
+    {
+      "text": "A",
+      "start": 11.944,
+      "end": 12.049
+    },
+    {
+      "text": "nation",
+      "start": 12.06,
+      "end": 12.454
+    },
+    {
+      "text": "of",
+      "start": 12.465,
+      "end": 12.535
+    },
+    {
+      "text": "a",
+      "start": 12.546,
+      "end": 12.604
+    },
+    {
+      "text": "hundred",
+      "start": 12.616,
+      "end": 12.951
+    },
+    {
+      "text": "million",
+      "start": 12.963,
+      "end": 13.287
+    },
+    {
+      "text": "people",
+      "start": 13.299,
+      "end": 13.681
+    },
+    {
+      "text": "and",
+      "start": 13.935,
+      "end": 13.993
+    },
+    {
+      "text": "the",
+      "start": 14.005,
+      "end": 14.086
+    },
+    {
+      "text": "golden",
+      "start": 14.097,
+      "end": 14.444
+    },
+    {
+      "text": "arches",
+      "start": 14.456,
+      "end": 14.826
+    },
+    {
+      "text": "had",
+      "start": 14.838,
+      "end": 14.965
+    },
+    {
+      "text": "reached",
+      "start": 14.977,
+      "end": 15.312
+    },
+    {
+      "text": "two",
+      "start": 15.324,
+      "end": 15.509
+    },
+    {
+      "text": "of",
+      "start": 15.521,
+      "end": 15.613
+    },
+    {
+      "text": "them",
+      "start": 15.625,
+      "end": 15.88
+    }
+  ]
+}

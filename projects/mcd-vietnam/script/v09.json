@@ -1,0 +1,441 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 16.416,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.45,
+      "text": "And if that still sounds like a",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.096,
+          "end": 0.27
+        },
+        {
+          "text": "if",
+          "start": 0.281,
+          "end": 0.397
+        },
+        {
+          "text": "that",
+          "start": 0.409,
+          "end": 0.606
+        },
+        {
+          "text": "still",
+          "start": 0.617,
+          "end": 0.918
+        },
+        {
+          "text": "sounds",
+          "start": 0.93,
+          "end": 1.254
+        },
+        {
+          "text": "like",
+          "start": 1.265,
+          "end": 1.393
+        },
+        {
+          "text": "a",
+          "start": 1.404,
+          "end": 1.45
+        }
+      ]
+    },
+    {
+      "start": 1.462,
+      "end": 5.023,
+      "text": "McDonald's problem consider Burger King It entered",
+      "words": [
+        {
+          "text": "McDonald's",
+          "start": 1.462,
+          "end": 2.018
+        },
+        {
+          "text": "problem",
+          "start": 2.029,
+          "end": 2.492
+        },
+        {
+          "text": "consider",
+          "start": 2.666,
+          "end": 3.082
+        },
+        {
+          "text": "Burger",
+          "start": 3.094,
+          "end": 3.406
+        },
+        {
+          "text": "King",
+          "start": 3.418,
+          "end": 3.777
+        },
+        {
+          "text": "It",
+          "start": 4.572,
+          "end": 4.722
+        },
+        {
+          "text": "entered",
+          "start": 4.734,
+          "end": 5.023
+        }
+      ]
+    },
+    {
+      "start": 5.035,
+      "end": 7.65,
+      "text": "Vietnam in twenty twelve committed forty million",
+      "words": [
+        {
+          "text": "Vietnam",
+          "start": 5.035,
+          "end": 5.532
+        },
+        {
+          "text": "in",
+          "start": 5.544,
+          "end": 5.648
+        },
+        {
+          "text": "twenty",
+          "start": 5.66,
+          "end": 5.949
+        },
+        {
+          "text": "twelve",
+          "start": 5.961,
+          "end": 6.435
+        },
+        {
+          "text": "committed",
+          "start": 6.644,
+          "end": 7.025
+        },
+        {
+          "text": "forty",
+          "start": 7.037,
+          "end": 7.326
+        },
+        {
+          "text": "million",
+          "start": 7.338,
+          "end": 7.65
+        }
+      ]
+    },
+    {
+      "start": 7.662,
+      "end": 10.162,
+      "text": "dollars and aimed for sixty restaurants within",
+      "words": [
+        {
+          "text": "dollars",
+          "start": 7.662,
+          "end": 8.113
+        },
+        {
+          "text": "and",
+          "start": 8.333,
+          "end": 8.53
+        },
+        {
+          "text": "aimed",
+          "start": 8.542,
+          "end": 8.819
+        },
+        {
+          "text": "for",
+          "start": 8.831,
+          "end": 8.981
+        },
+        {
+          "text": "sixty",
+          "start": 8.993,
+          "end": 9.363
+        },
+        {
+          "text": "restaurants",
+          "start": 9.375,
+          "end": 9.873
+        },
+        {
+          "text": "within",
+          "start": 9.884,
+          "end": 10.162
+        }
+      ]
+    },
+    {
+      "start": 10.174,
+      "end": 13.345,
+      "text": "five years It peaked at around sixteen",
+      "words": [
+        {
+          "text": "five",
+          "start": 10.174,
+          "end": 10.475
+        },
+        {
+          "text": "years",
+          "start": 10.486,
+          "end": 10.995
+        },
+        {
+          "text": "It",
+          "start": 11.794,
+          "end": 11.968
+        },
+        {
+          "text": "peaked",
+          "start": 11.979,
+          "end": 12.28
+        },
+        {
+          "text": "at",
+          "start": 12.292,
+          "end": 12.35
+        },
+        {
+          "text": "around",
+          "start": 12.361,
+          "end": 12.662
+        },
+        {
+          "text": "sixteen",
+          "start": 12.674,
+          "end": 13.345
+        }
+      ]
+    },
+    {
+      "start": 14.143,
+      "end": 15.602,
+      "text": "Today there are four",
+      "words": [
+        {
+          "text": "Today",
+          "start": 14.143,
+          "end": 14.572
+        },
+        {
+          "text": "there",
+          "start": 14.838,
+          "end": 15.0
+        },
+        {
+          "text": "are",
+          "start": 15.012,
+          "end": 15.116
+        },
+        {
+          "text": "four",
+          "start": 15.127,
+          "end": 15.602
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "And",
+      "start": 0.096,
+      "end": 0.27
+    },
+    {
+      "text": "if",
+      "start": 0.281,
+      "end": 0.397
+    },
+    {
+      "text": "that",
+      "start": 0.409,
+      "end": 0.606
+    },
+    {
+      "text": "still",
+      "start": 0.617,
+      "end": 0.918
+    },
+    {
+      "text": "sounds",
+      "start": 0.93,
+      "end": 1.254
+    },
+    {
+      "text": "like",
+      "start": 1.265,
+      "end": 1.393
+    },
+    {
+      "text": "a",
+      "start": 1.404,
+      "end": 1.45
+    },
+    {
+      "text": "McDonald's",
+      "start": 1.462,
+      "end": 2.018
+    },
+    {
+      "text": "problem",
+      "start": 2.029,
+      "end": 2.492
+    },
+    {
+      "text": "consider",
+      "start": 2.666,
+      "end": 3.082
+    },
+    {
+      "text": "Burger",
+      "start": 3.094,
+      "end": 3.406
+    },
+    {
+      "text": "King",
+      "start": 3.418,
+      "end": 3.777
+    },
+    {
+      "text": "It",
+      "start": 4.572,
+      "end": 4.722
+    },
+    {
+      "text": "entered",
+      "start": 4.734,
+      "end": 5.023
+    },
+    {
+      "text": "Vietnam",
+      "start": 5.035,
+      "end": 5.532
+    },
+    {
+      "text": "in",
+      "start": 5.544,
+      "end": 5.648
+    },
+    {
+      "text": "twenty",
+      "start": 5.66,
+      "end": 5.949
+    },
+    {
+      "text": "twelve",
+      "start": 5.961,
+      "end": 6.435
+    },
+    {
+      "text": "committed",
+      "start": 6.644,
+      "end": 7.025
+    },
+    {
+      "text": "forty",
+      "start": 7.037,
+      "end": 7.326
+    },
+    {
+      "text": "million",
+      "start": 7.338,
+      "end": 7.65
+    },
+    {
+      "text": "dollars",
+      "start": 7.662,
+      "end": 8.113
+    },
+    {
+      "text": "and",
+      "start": 8.333,
+      "end": 8.53
+    },
+    {
+      "text": "aimed",
+      "start": 8.542,
+      "end": 8.819
+    },
+    {
+      "text": "for",
+      "start": 8.831,
+      "end": 8.981
+    },
+    {
+      "text": "sixty",
+      "start": 8.993,
+      "end": 9.363
+    },
+    {
+      "text": "restaurants",
+      "start": 9.375,
+      "end": 9.873
+    },
+    {
+      "text": "within",
+      "start": 9.884,
+      "end": 10.162
+    },
+    {
+      "text": "five",
+      "start": 10.174,
+      "end": 10.475
+    },
+    {
+      "text": "years",
+      "start": 10.486,
+      "end": 10.995
+    },
+    {
+      "text": "It",
+      "start": 11.794,
+      "end": 11.968
+    },
+    {
+      "text": "peaked",
+      "start": 11.979,
+      "end": 12.28
+    },
+    {
+      "text": "at",
+      "start": 12.292,
+      "end": 12.35
+    },
+    {
+      "text": "around",
+      "start": 12.361,
+      "end": 12.662
+    },
+    {
+      "text": "sixteen",
+      "start": 12.674,
+      "end": 13.345
+    },
+    {
+      "text": "Today",
+      "start": 14.143,
+      "end": 14.572
+    },
+    {
+      "text": "there",
+      "start": 14.838,
+      "end": 15.0
+    },
+    {
+      "text": "are",
+      "start": 15.012,
+      "end": 15.116
+    },
+    {
+      "text": "four",
+      "start": 15.127,
+      "end": 15.602
+    }
+  ]
+}

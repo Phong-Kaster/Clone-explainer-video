@@ -1,0 +1,508 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 16.68,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 2.747,
+      "text": "Which is the entire problem stated precisely",
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.096,
+          "end": 0.316
+        },
+        {
+          "text": "is",
+          "start": 0.328,
+          "end": 0.444
+        },
+        {
+          "text": "the",
+          "start": 0.455,
+          "end": 0.525
+        },
+        {
+          "text": "entire",
+          "start": 0.536,
+          "end": 0.999
+        },
+        {
+          "text": "problem",
+          "start": 1.011,
+          "end": 1.45
+        },
+        {
+          "text": "stated",
+          "start": 1.728,
+          "end": 2.11
+        },
+        {
+          "text": "precisely",
+          "start": 2.122,
+          "end": 2.747
+        }
+      ]
+    },
+    {
+      "start": 2.943,
+      "end": 5.613,
+      "text": "twelve years late And as Burger King",
+      "words": [
+        {
+          "text": "twelve",
+          "start": 2.943,
+          "end": 3.21
+        },
+        {
+          "text": "years",
+          "start": 3.221,
+          "end": 3.487
+        },
+        {
+          "text": "late",
+          "start": 3.499,
+          "end": 3.846
+        },
+        {
+          "text": "And",
+          "start": 4.641,
+          "end": 4.803
+        },
+        {
+          "text": "as",
+          "start": 4.815,
+          "end": 4.965
+        },
+        {
+          "text": "Burger",
+          "start": 4.977,
+          "end": 5.336
+        },
+        {
+          "text": "King",
+          "start": 5.347,
+          "end": 5.613
+        }
+      ]
+    },
+    {
+      "start": 5.625,
+      "end": 7.685,
+      "text": "switched off the lights in Hanoi Shake",
+      "words": [
+        {
+          "text": "switched",
+          "start": 5.625,
+          "end": 5.995
+        },
+        {
+          "text": "off",
+          "start": 6.007,
+          "end": 6.181
+        },
+        {
+          "text": "the",
+          "start": 6.192,
+          "end": 6.296
+        },
+        {
+          "text": "lights",
+          "start": 6.308,
+          "end": 6.586
+        },
+        {
+          "text": "in",
+          "start": 6.597,
+          "end": 6.69
+        },
+        {
+          "text": "Hanoi",
+          "start": 6.701,
+          "end": 7.141
+        },
+        {
+          "text": "Shake",
+          "start": 7.419,
+          "end": 7.685
+        }
+      ]
+    },
+    {
+      "start": 7.697,
+      "end": 10.694,
+      "text": "Shack was preparing to walk in Vietnam",
+      "words": [
+        {
+          "text": "Shack",
+          "start": 7.697,
+          "end": 8.044
+        },
+        {
+          "text": "was",
+          "start": 8.056,
+          "end": 8.183
+        },
+        {
+          "text": "preparing",
+          "start": 8.194,
+          "end": 8.623
+        },
+        {
+          "text": "to",
+          "start": 8.634,
+          "end": 8.727
+        },
+        {
+          "text": "walk",
+          "start": 8.738,
+          "end": 9.005
+        },
+        {
+          "text": "in",
+          "start": 9.016,
+          "end": 9.294
+        },
+        {
+          "text": "Vietnam",
+          "start": 10.093,
+          "end": 10.694
+        }
+      ]
+    },
+    {
+      "start": 10.706,
+      "end": 12.118,
+      "text": "keeps telling the same thing to the",
+      "words": [
+        {
+          "text": "keeps",
+          "start": 10.706,
+          "end": 11.007
+        },
+        {
+          "text": "telling",
+          "start": 11.018,
+          "end": 11.308
+        },
+        {
+          "text": "the",
+          "start": 11.319,
+          "end": 11.389
+        },
+        {
+          "text": "same",
+          "start": 11.4,
+          "end": 11.69
+        },
+        {
+          "text": "thing",
+          "start": 11.701,
+          "end": 11.921
+        },
+        {
+          "text": "to",
+          "start": 11.933,
+          "end": 12.014
+        },
+        {
+          "text": "the",
+          "start": 12.025,
+          "end": 12.118
+        }
+      ]
+    },
+    {
+      "start": 12.13,
+      "end": 15.069,
+      "text": "same kind of company Eventually one of",
+      "words": [
+        {
+          "text": "same",
+          "start": 12.13,
+          "end": 12.442
+        },
+        {
+          "text": "kind",
+          "start": 12.454,
+          "end": 12.662
+        },
+        {
+          "text": "of",
+          "start": 12.674,
+          "end": 12.743
+        },
+        {
+          "text": "company",
+          "start": 12.755,
+          "end": 13.229
+        },
+        {
+          "text": "Eventually",
+          "start": 14.028,
+          "end": 14.641
+        },
+        {
+          "text": "one",
+          "start": 14.85,
+          "end": 14.988
+        },
+        {
+          "text": "of",
+          "start": 15.0,
+          "end": 15.069
+        }
+      ]
+    },
+    {
+      "start": 15.081,
+      "end": 15.868,
+      "text": "them will listen",
+      "words": [
+        {
+          "text": "them",
+          "start": 15.081,
+          "end": 15.255
+        },
+        {
+          "text": "will",
+          "start": 15.266,
+          "end": 15.417
+        },
+        {
+          "text": "listen",
+          "start": 15.428,
+          "end": 15.868
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "Which",
+      "start": 0.096,
+      "end": 0.316
+    },
+    {
+      "text": "is",
+      "start": 0.328,
+      "end": 0.444
+    },
+    {
+      "text": "the",
+      "start": 0.455,
+      "end": 0.525
+    },
+    {
+      "text": "entire",
+      "start": 0.536,
+      "end": 0.999
+    },
+    {
+      "text": "problem",
+      "start": 1.011,
+      "end": 1.45
+    },
+    {
+      "text": "stated",
+      "start": 1.728,
+      "end": 2.11
+    },
+    {
+      "text": "precisely",
+      "start": 2.122,
+      "end": 2.747
+    },
+    {
+      "text": "twelve",
+      "start": 2.943,
+      "end": 3.21
+    },
+    {
+      "text": "years",
+      "start": 3.221,
+      "end": 3.487
+    },
+    {
+      "text": "late",
+      "start": 3.499,
+      "end": 3.846
+    },
+    {
+      "text": "And",
+      "start": 4.641,
+      "end": 4.803
+    },
+    {
+      "text": "as",
+      "start": 4.815,
+      "end": 4.965
+    },
+    {
+      "text": "Burger",
+      "start": 4.977,
+      "end": 5.336
+    },
+    {
+      "text": "King",
+      "start": 5.347,
+      "end": 5.613
+    },
+    {
+      "text": "switched",
+      "start": 5.625,
+      "end": 5.995
+    },
+    {
+      "text": "off",
+      "start": 6.007,
+      "end": 6.181
+    },
+    {
+      "text": "the",
+      "start": 6.192,
+      "end": 6.296
+    },
+    {
+      "text": "lights",
+      "start": 6.308,
+      "end": 6.586
+    },
+    {
+      "text": "in",
+      "start": 6.597,
+      "end": 6.69
+    },
+    {
+      "text": "Hanoi",
+      "start": 6.701,
+      "end": 7.141
+    },
+    {
+      "text": "Shake",
+      "start": 7.419,
+      "end": 7.685
+    },
+    {
+      "text": "Shack",
+      "start": 7.697,
+      "end": 8.044
+    },
+    {
+      "text": "was",
+      "start": 8.056,
+      "end": 8.183
+    },
+    {
+      "text": "preparing",
+      "start": 8.194,
+      "end": 8.623
+    },
+    {
+      "text": "to",
+      "start": 8.634,
+      "end": 8.727
+    },
+    {
+      "text": "walk",
+      "start": 8.738,
+      "end": 9.005
+    },
+    {
+      "text": "in",
+      "start": 9.016,
+      "end": 9.294
+    },
+    {
+      "text": "Vietnam",
+      "start": 10.093,
+      "end": 10.694
+    },
+    {
+      "text": "keeps",
+      "start": 10.706,
+      "end": 11.007
+    },
+    {
+      "text": "telling",
+      "start": 11.018,
+      "end": 11.308
+    },
+    {
+      "text": "the",
+      "start": 11.319,
+      "end": 11.389
+    },
+    {
+      "text": "same",
+      "start": 11.4,
+      "end": 11.69
+    },
+    {
+      "text": "thing",
+      "start": 11.701,
+      "end": 11.921
+    },
+    {
+      "text": "to",
+      "start": 11.933,
+      "end": 12.014
+    },
+    {
+      "text": "the",
+      "start": 12.025,
+      "end": 12.118
+    },
+    {
+      "text": "same",
+      "start": 12.13,
+      "end": 12.442
+    },
+    {
+      "text": "kind",
+      "start": 12.454,
+      "end": 12.662
+    },
+    {
+      "text": "of",
+      "start": 12.674,
+      "end": 12.743
+    },
+    {
+      "text": "company",
+      "start": 12.755,
+      "end": 13.229
+    },
+    {
+      "text": "Eventually",
+      "start": 14.028,
+      "end": 14.641
+    },
+    {
+      "text": "one",
+      "start": 14.85,
+      "end": 14.988
+    },
+    {
+      "text": "of",
+      "start": 15.0,
+      "end": 15.069
+    },
+    {
+      "text": "them",
+      "start": 15.081,
+      "end": 15.255
+    },
+    {
+      "text": "will",
+      "start": 15.266,
+      "end": 15.417
+    },
+    {
+      "text": "listen",
+      "start": 15.428,
+      "end": 15.868
+    }
+  ]
+}

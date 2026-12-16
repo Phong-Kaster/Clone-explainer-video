@@ -1,0 +1,421 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 17.184,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 3.137,
+      "text": "By twenty twenty-four there were thirty-five By",
+      "words": [
+        {
+          "text": "By",
+          "start": 0.096,
+          "end": 0.258
+        },
+        {
+          "text": "twenty",
+          "start": 0.27,
+          "end": 0.606
+        },
+        {
+          "text": "twenty-four",
+          "start": 0.617,
+          "end": 1.15
+        },
+        {
+          "text": "there",
+          "start": 1.161,
+          "end": 1.288
+        },
+        {
+          "text": "were",
+          "start": 1.3,
+          "end": 1.381
+        },
+        {
+          "text": "thirty-five",
+          "start": 1.393,
+          "end": 2.18
+        },
+        {
+          "text": "By",
+          "start": 2.975,
+          "end": 3.137
+        }
+      ]
+    },
+    {
+      "start": 3.148,
+      "end": 6.887,
+      "text": "twenty twenty-five thirty-nine In the same country",
+      "words": [
+        {
+          "text": "twenty",
+          "start": 3.148,
+          "end": 3.495
+        },
+        {
+          "text": "twenty-five",
+          "start": 3.507,
+          "end": 4.19
+        },
+        {
+          "text": "thirty-nine",
+          "start": 4.41,
+          "end": 5.081
+        },
+        {
+          "text": "In",
+          "start": 5.88,
+          "end": 6.018
+        },
+        {
+          "text": "the",
+          "start": 6.03,
+          "end": 6.111
+        },
+        {
+          "text": "same",
+          "start": 6.123,
+          "end": 6.424
+        },
+        {
+          "text": "country",
+          "start": 6.435,
+          "end": 6.887
+        }
+      ]
+    },
+    {
+      "start": 7.049,
+      "end": 9.282,
+      "text": "over the same years Lotteria had built",
+      "words": [
+        {
+          "text": "over",
+          "start": 7.049,
+          "end": 7.269
+        },
+        {
+          "text": "the",
+          "start": 7.28,
+          "end": 7.361
+        },
+        {
+          "text": "same",
+          "start": 7.373,
+          "end": 7.674
+        },
+        {
+          "text": "years",
+          "start": 7.685,
+          "end": 8.09
+        },
+        {
+          "text": "Lotteria",
+          "start": 8.31,
+          "end": 8.854
+        },
+        {
+          "text": "had",
+          "start": 8.866,
+          "end": 9.062
+        },
+        {
+          "text": "built",
+          "start": 9.074,
+          "end": 9.282
+        }
+      ]
+    },
+    {
+      "start": 9.294,
+      "end": 12.523,
+      "text": "two hundred and twenty-two Jollibee two hundred",
+      "words": [
+        {
+          "text": "two",
+          "start": 9.294,
+          "end": 9.468
+        },
+        {
+          "text": "hundred",
+          "start": 9.479,
+          "end": 9.722
+        },
+        {
+          "text": "and",
+          "start": 9.734,
+          "end": 9.815
+        },
+        {
+          "text": "twenty-two",
+          "start": 9.826,
+          "end": 10.451
+        },
+        {
+          "text": "Jollibee",
+          "start": 11.25,
+          "end": 11.852
+        },
+        {
+          "text": "two",
+          "start": 12.083,
+          "end": 12.257
+        },
+        {
+          "text": "hundred",
+          "start": 12.268,
+          "end": 12.523
+        }
+      ]
+    },
+    {
+      "start": 12.535,
+      "end": 15.521,
+      "text": "and thirteen K F C one hundred",
+      "words": [
+        {
+          "text": "and",
+          "start": 12.535,
+          "end": 12.604
+        },
+        {
+          "text": "thirteen",
+          "start": 12.616,
+          "end": 13.241
+        },
+        {
+          "text": "K",
+          "start": 14.039,
+          "end": 14.329
+        },
+        {
+          "text": "F",
+          "start": 14.34,
+          "end": 14.525
+        },
+        {
+          "text": "C",
+          "start": 14.537,
+          "end": 14.884
+        },
+        {
+          "text": "one",
+          "start": 15.093,
+          "end": 15.243
+        },
+        {
+          "text": "hundred",
+          "start": 15.255,
+          "end": 15.521
+        }
+      ]
+    },
+    {
+      "start": 15.532,
+      "end": 16.377,
+      "text": "and seventy-two",
+      "words": [
+        {
+          "text": "and",
+          "start": 15.532,
+          "end": 15.637
+        },
+        {
+          "text": "seventy-two",
+          "start": 15.648,
+          "end": 16.377
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "By",
+      "start": 0.096,
+      "end": 0.258
+    },
+    {
+      "text": "twenty",
+      "start": 0.27,
+      "end": 0.606
+    },
+    {
+      "text": "twenty-four",
+      "start": 0.617,
+      "end": 1.15
+    },
+    {
+      "text": "there",
+      "start": 1.161,
+      "end": 1.288
+    },
+    {
+      "text": "were",
+      "start": 1.3,
+      "end": 1.381
+    },
+    {
+      "text": "thirty-five",
+      "start": 1.393,
+      "end": 2.18
+    },
+    {
+      "text": "By",
+      "start": 2.975,
+      "end": 3.137
+    },
+    {
+      "text": "twenty",
+      "start": 3.148,
+      "end": 3.495
+    },
+    {
+      "text": "twenty-five",
+      "start": 3.507,
+      "end": 4.19
+    },
+    {
+      "text": "thirty-nine",
+      "start": 4.41,
+      "end": 5.081
+    },
+    {
+      "text": "In",
+      "start": 5.88,
+      "end": 6.018
+    },
+    {
+      "text": "the",
+      "start": 6.03,
+      "end": 6.111
+    },
+    {
+      "text": "same",
+      "start": 6.123,
+      "end": 6.424
+    },
+    {
+      "text": "country",
+      "start": 6.435,
+      "end": 6.887
+    },
+    {
+      "text": "over",
+      "start": 7.049,
+      "end": 7.269
+    },
+    {
+      "text": "the",
+      "start": 7.28,
+      "end": 7.361
+    },
+    {
+      "text": "same",
+      "start": 7.373,
+      "end": 7.674
+    },
+    {
+      "text": "years",
+      "start": 7.685,
+      "end": 8.09
+    },
+    {
+      "text": "Lotteria",
+      "start": 8.31,
+      "end": 8.854
+    },
+    {
+      "text": "had",
+      "start": 8.866,
+      "end": 9.062
+    },
+    {
+      "text": "built",
+      "start": 9.074,
+      "end": 9.282
+    },
+    {
+      "text": "two",
+      "start": 9.294,
+      "end": 9.468
+    },
+    {
+      "text": "hundred",
+      "start": 9.479,
+      "end": 9.722
+    },
+    {
+      "text": "and",
+      "start": 9.734,
+      "end": 9.815
+    },
+    {
+      "text": "twenty-two",
+      "start": 9.826,
+      "end": 10.451
+    },
+    {
+      "text": "Jollibee",
+      "start": 11.25,
+      "end": 11.852
+    },
+    {
+      "text": "two",
+      "start": 12.083,
+      "end": 12.257
+    },
+    {
+      "text": "hundred",
+      "start": 12.268,
+      "end": 12.523
+    },
+    {
+      "text": "and",
+      "start": 12.535,
+      "end": 12.604
+    },
+    {
+      "text": "thirteen",
+      "start": 12.616,
+      "end": 13.241
+    },
+    {
+      "text": "K",
+      "start": 14.039,
+      "end": 14.329
+    },
+    {
+      "text": "F",
+      "start": 14.34,
+      "end": 14.525
+    },
+    {
+      "text": "C",
+      "start": 14.537,
+      "end": 14.884
+    },
+    {
+      "text": "one",
+      "start": 15.093,
+      "end": 15.243
+    },
+    {
+      "text": "hundred",
+      "start": 15.255,
+      "end": 15.521
+    },
+    {
+      "text": "and",
+      "start": 15.532,
+      "end": 15.637
+    },
+    {
+      "text": "seventy-two",
+      "start": 15.648,
+      "end": 16.377
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 19.008,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 2.886,
+      "text": "In February twenty fourteen McDonald's opened its",
+      "words": [
+        {
+          "text": "In",
+          "start": 0.096,
+          "end": 0.258
+        },
+        {
+          "text": "February",
+          "start": 0.27,
+          "end": 0.744
+        },
+        {
+          "text": "twenty",
+          "start": 0.756,
+          "end": 1.045
+        },
+        {
+          "text": "fourteen",
+          "start": 1.057,
+          "end": 1.612
+        },
+        {
+          "text": "McDonald's",
+          "start": 1.867,
+          "end": 2.469
+        },
+        {
+          "text": "opened",
+          "start": 2.481,
+          "end": 2.747
+        },
+        {
+          "text": "its",
+          "start": 2.758,
+          "end": 2.886
+        }
+      ]
+    },
+    {
+      "start": 2.897,
+      "end": 4.784,
+      "text": "first restaurant in Ho Chi Minh City",
+      "words": [
+        {
+          "text": "first",
+          "start": 2.897,
+          "end": 3.187
+        },
+        {
+          "text": "restaurant",
+          "start": 3.198,
+          "end": 3.684
+        },
+        {
+          "text": "in",
+          "start": 3.696,
+          "end": 3.8
+        },
+        {
+          "text": "Ho",
+          "start": 3.812,
+          "end": 3.974
+        },
+        {
+          "text": "Chi",
+          "start": 3.985,
+          "end": 4.147
+        },
+        {
+          "text": "Minh",
+          "start": 4.159,
+          "end": 4.379
+        },
+        {
+          "text": "City",
+          "start": 4.39,
+          "end": 4.784
+        }
+      ]
+    },
+    {
+      "start": 5.579,
+      "end": 7.859,
+      "text": "The man behind it Henry Nguyen had",
+      "words": [
+        {
+          "text": "The",
+          "start": 5.579,
+          "end": 5.706
+        },
+        {
+          "text": "man",
+          "start": 5.718,
+          "end": 5.984
+        },
+        {
+          "text": "behind",
+          "start": 5.995,
+          "end": 6.354
+        },
+        {
+          "text": "it",
+          "start": 6.366,
+          "end": 6.505
+        },
+        {
+          "text": "Henry",
+          "start": 6.748,
+          "end": 7.049
+        },
+        {
+          "text": "Nguyen",
+          "start": 7.06,
+          "end": 7.442
+        },
+        {
+          "text": "had",
+          "start": 7.72,
+          "end": 7.859
+        }
+      ]
+    },
+    {
+      "start": 7.87,
+      "end": 10.058,
+      "text": "spent about ten years securing the licence",
+      "words": [
+        {
+          "text": "spent",
+          "start": 7.87,
+          "end": 8.125
+        },
+        {
+          "text": "about",
+          "start": 8.137,
+          "end": 8.391
+        },
+        {
+          "text": "ten",
+          "start": 8.403,
+          "end": 8.646
+        },
+        {
+          "text": "years",
+          "start": 8.657,
+          "end": 8.9
+        },
+        {
+          "text": "securing",
+          "start": 8.912,
+          "end": 9.329
+        },
+        {
+          "text": "the",
+          "start": 9.34,
+          "end": 9.421
+        },
+        {
+          "text": "licence",
+          "start": 9.433,
+          "end": 10.058
+        }
+      ]
+    },
+    {
+      "start": 10.857,
+      "end": 12.708,
+      "text": "He set a target that sounded modest",
+      "words": [
+        {
+          "text": "He",
+          "start": 10.857,
+          "end": 11.007
+        },
+        {
+          "text": "set",
+          "start": 11.018,
+          "end": 11.227
+        },
+        {
+          "text": "a",
+          "start": 11.238,
+          "end": 11.296
+        },
+        {
+          "text": "target",
+          "start": 11.308,
+          "end": 11.725
+        },
+        {
+          "text": "that",
+          "start": 11.736,
+          "end": 11.887
+        },
+        {
+          "text": "sounded",
+          "start": 11.898,
+          "end": 12.28
+        },
+        {
+          "text": "modest",
+          "start": 12.292,
+          "end": 12.708
+        }
+      ]
+    },
+    {
+      "start": 12.72,
+      "end": 14.722,
+      "text": "for the largest restaurant company on earth",
+      "words": [
+        {
+          "text": "for",
+          "start": 12.72,
+          "end": 12.812
+        },
+        {
+          "text": "the",
+          "start": 12.824,
+          "end": 12.917
+        },
+        {
+          "text": "largest",
+          "start": 12.928,
+          "end": 13.345
+        },
+        {
+          "text": "restaurant",
+          "start": 13.357,
+          "end": 13.796
+        },
+        {
+          "text": "company",
+          "start": 13.808,
+          "end": 14.201
+        },
+        {
+          "text": "on",
+          "start": 14.213,
+          "end": 14.34
+        },
+        {
+          "text": "earth",
+          "start": 14.352,
+          "end": 14.722
+        }
+      ]
+    },
+    {
+      "start": 15.521,
+      "end": 17.662,
+      "text": "One hundred stores in Vietnam within a",
+      "words": [
+        {
+          "text": "One",
+          "start": 15.521,
+          "end": 15.741
+        },
+        {
+          "text": "hundred",
+          "start": 15.752,
+          "end": 16.065
+        },
+        {
+          "text": "stores",
+          "start": 16.076,
+          "end": 16.447
+        },
+        {
+          "text": "in",
+          "start": 16.458,
+          "end": 16.562
+        },
+        {
+          "text": "Vietnam",
+          "start": 16.574,
+          "end": 17.118
+        },
+        {
+          "text": "within",
+          "start": 17.315,
+          "end": 17.569
+        },
+        {
+          "text": "a",
+          "start": 17.581,
+          "end": 17.662
+        }
+      ]
+    },
+    {
+      "start": 17.674,
+      "end": 18.194,
+      "text": "decade",
+      "words": [
+        {
+          "text": "decade",
+          "start": 17.674,
+          "end": 18.194
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "In",
+      "start": 0.096,
+      "end": 0.258
+    },
+    {
+      "text": "February",
+      "start": 0.27,
+      "end": 0.744
+    },
+    {
+      "text": "twenty",
+      "start": 0.756,
+      "end": 1.045
+    },
+    {
+      "text": "fourteen",
+      "start": 1.057,
+      "end": 1.612
+    },
+    {
+      "text": "McDonald's",
+      "start": 1.867,
+      "end": 2.469
+    },
+    {
+      "text": "opened",
+      "start": 2.481,
+      "end": 2.747
+    },
+    {
+      "text": "its",
+      "start": 2.758,
+      "end": 2.886
+    },
+    {
+      "text": "first",
+      "start": 2.897,
+      "end": 3.187
+    },
+    {
+      "text": "restaurant",
+      "start": 3.198,
+      "end": 3.684
+    },
+    {
+      "text": "in",
+      "start": 3.696,
+      "end": 3.8
+    },
+    {
+      "text": "Ho",
+      "start": 3.812,
+      "end": 3.974
+    },
+    {
+      "text": "Chi",
+      "start": 3.985,
+      "end": 4.147
+    },
+    {
+      "text": "Minh",
+      "start": 4.159,
+      "end": 4.379
+    },
+    {
+      "text": "City",
+      "start": 4.39,
+      "end": 4.784
+    },
+    {
+      "text": "The",
+      "start": 5.579,
+      "end": 5.706
+    },
+    {
+      "text": "man",
+      "start": 5.718,
+      "end": 5.984
+    },
+    {
+      "text": "behind",
+      "start": 5.995,
+      "end": 6.354
+    },
+    {
+      "text": "it",
+      "start": 6.366,
+      "end": 6.505
+    },
+    {
+      "text": "Henry",
+      "start": 6.748,
+      "end": 7.049
+    },
+    {
+      "text": "Nguyen",
+      "start": 7.06,
+      "end": 7.442
+    },
+    {
+      "text": "had",
+      "start": 7.72,
+      "end": 7.859
+    },
+    {
+      "text": "spent",
+      "start": 7.87,
+      "end": 8.125
+    },
+    {
+      "text": "about",
+      "start": 8.137,
+      "end": 8.391
+    },
+    {
+      "text": "ten",
+      "start": 8.403,
+      "end": 8.646
+    },
+    {
+      "text": "years",
+      "start": 8.657,
+      "end": 8.9
+    },
+    {
+      "text": "securing",
+      "start": 8.912,
+      "end": 9.329
+    },
+    {
+      "text": "the",
+      "start": 9.34,
+      "end": 9.421
+    },
+    {
+      "text": "licence",
+      "start": 9.433,
+      "end": 10.058
+    },
+    {
+      "text": "He",
+      "start": 10.857,
+      "end": 11.007
+    },
+    {
+      "text": "set",
+      "start": 11.018,
+      "end": 11.227
+    },
+    {
+      "text": "a",
+      "start": 11.238,
+      "end": 11.296
+    },
+    {
+      "text": "target",
+      "start": 11.308,
+      "end": 11.725
+    },
+    {
+      "text": "that",
+      "start": 11.736,
+      "end": 11.887
+    },
+    {
+      "text": "sounded",
+      "start": 11.898,
+      "end": 12.28
+    },
+    {
+      "text": "modest",
+      "start": 12.292,
+      "end": 12.708
+    },
+    {
+      "text": "for",
+      "start": 12.72,
+      "end": 12.812
+    },
+    {
+      "text": "the",
+      "start": 12.824,
+      "end": 12.917
+    },
+    {
+      "text": "largest",
+      "start": 12.928,
+      "end": 13.345
+    },
+    {
+      "text": "restaurant",
+      "start": 13.357,
+      "end": 13.796
+    },
+    {
+      "text": "company",
+      "start": 13.808,
+      "end": 14.201
+    },
+    {
+      "text": "on",
+      "start": 14.213,
+      "end": 14.34
+    },
+    {
+      "text": "earth",
+      "start": 14.352,
+      "end": 14.722
+    },
+    {
+      "text": "One",
+      "start": 15.521,
+      "end": 15.741
+    },
+    {
+      "text": "hundred",
+      "start": 15.752,
+      "end": 16.065
+    },
+    {
+      "text": "stores",
+      "start": 16.076,
+      "end": 16.447
+    },
+    {
+      "text": "in",
+      "start": 16.458,
+      "end": 16.562
+    },
+    {
+      "text": "Vietnam",
+      "start": 16.574,
+      "end": 17.118
+    },
+    {
+      "text": "within",
+      "start": 17.315,
+      "end": 17.569
+    },
+    {
+      "text": "a",
+      "start": 17.581,
+      "end": 17.662
+    },
+    {
+      "text": "decade",
+      "start": 17.674,
+      "end": 18.194
+    }
+  ]
+}

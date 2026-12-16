@@ -1,0 +1,729 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 24.096,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 2.481,
+      "text": "And Vietnamese street kitchens are built to hold that",
+      "words": [
+        {
+          "text": "And Vietnamese street",
+          "start": 0.096,
+          "end": 1.103
+        },
+        {
+          "text": "kitchens",
+          "start": 1.115,
+          "end": 1.531
+        },
+        {
+          "text": "are",
+          "start": 1.543,
+          "end": 1.67
+        },
+        {
+          "text": "built",
+          "start": 1.682,
+          "end": 1.925
+        },
+        {
+          "text": "to",
+          "start": 1.937,
+          "end": 2.029
+        },
+        {
+          "text": "hold",
+          "start": 2.041,
+          "end": 2.295
+        },
+        {
+          "text": "that",
+          "start": 2.307,
+          "end": 2.481
+        }
+      ]
+    },
+    {
+      "start": 2.492,
+      "end": 6.296,
+      "text": "price A stall sells one dish It",
+      "words": [
+        {
+          "text": "price",
+          "start": 2.492,
+          "end": 2.99
+        },
+        {
+          "text": "A",
+          "start": 3.785,
+          "end": 3.889
+        },
+        {
+          "text": "stall",
+          "start": 3.9,
+          "end": 4.259
+        },
+        {
+          "text": "sells",
+          "start": 4.271,
+          "end": 4.606
+        },
+        {
+          "text": "one",
+          "start": 4.618,
+          "end": 4.861
+        },
+        {
+          "text": "dish",
+          "start": 4.873,
+          "end": 5.324
+        },
+        {
+          "text": "It",
+          "start": 6.123,
+          "end": 6.296
+        }
+      ]
+    },
+    {
+      "start": 6.308,
+      "end": 8.449,
+      "text": "cooks that dish all day every day",
+      "words": [
+        {
+          "text": "cooks",
+          "start": 6.308,
+          "end": 6.609
+        },
+        {
+          "text": "that",
+          "start": 6.62,
+          "end": 6.782
+        },
+        {
+          "text": "dish",
+          "start": 6.794,
+          "end": 7.037
+        },
+        {
+          "text": "all",
+          "start": 7.049,
+          "end": 7.245
+        },
+        {
+          "text": "day",
+          "start": 7.257,
+          "end": 7.593
+        },
+        {
+          "text": "every",
+          "start": 7.812,
+          "end": 8.102
+        },
+        {
+          "text": "day",
+          "start": 8.113,
+          "end": 8.449
+        }
+      ]
+    },
+    {
+      "start": 8.681,
+      "end": 11.597,
+      "text": "on thin margins and high volume Rent",
+      "words": [
+        {
+          "text": "on",
+          "start": 8.681,
+          "end": 8.877
+        },
+        {
+          "text": "thin",
+          "start": 8.889,
+          "end": 9.155
+        },
+        {
+          "text": "margins",
+          "start": 9.167,
+          "end": 9.653
+        },
+        {
+          "text": "and",
+          "start": 9.664,
+          "end": 9.757
+        },
+        {
+          "text": "high",
+          "start": 9.768,
+          "end": 9.977
+        },
+        {
+          "text": "volume",
+          "start": 9.988,
+          "end": 10.521
+        },
+        {
+          "text": "Rent",
+          "start": 11.319,
+          "end": 11.597
+        }
+      ]
+    },
+    {
+      "start": 11.609,
+      "end": 13.657,
+      "text": "is low overheads are light and the",
+      "words": [
+        {
+          "text": "is",
+          "start": 11.609,
+          "end": 11.748
+        },
+        {
+          "text": "low",
+          "start": 11.759,
+          "end": 12.118
+        },
+        {
+          "text": "overheads",
+          "start": 12.292,
+          "end": 12.801
+        },
+        {
+          "text": "are",
+          "start": 12.812,
+          "end": 12.928
+        },
+        {
+          "text": "light",
+          "start": 12.94,
+          "end": 13.264
+        },
+        {
+          "text": "and",
+          "start": 13.461,
+          "end": 13.553
+        },
+        {
+          "text": "the",
+          "start": 13.565,
+          "end": 13.657
+        }
+      ]
+    },
+    {
+      "start": 13.669,
+      "end": 16.134,
+      "text": "queue keeps moving In most of the",
+      "words": [
+        {
+          "text": "queue",
+          "start": 13.669,
+          "end": 13.982
+        },
+        {
+          "text": "keeps",
+          "start": 13.993,
+          "end": 14.294
+        },
+        {
+          "text": "moving",
+          "start": 14.306,
+          "end": 14.745
+        },
+        {
+          "text": "In",
+          "start": 15.544,
+          "end": 15.694
+        },
+        {
+          "text": "most",
+          "start": 15.706,
+          "end": 15.984
+        },
+        {
+          "text": "of",
+          "start": 15.995,
+          "end": 16.042
+        },
+        {
+          "text": "the",
+          "start": 16.053,
+          "end": 16.134
+        }
+      ]
+    },
+    {
+      "start": 16.146,
+      "end": 17.894,
+      "text": "world cooking at home is the cheap",
+      "words": [
+        {
+          "text": "world",
+          "start": 16.146,
+          "end": 16.528
+        },
+        {
+          "text": "cooking",
+          "start": 16.736,
+          "end": 17.037
+        },
+        {
+          "text": "at",
+          "start": 17.049,
+          "end": 17.095
+        },
+        {
+          "text": "home",
+          "start": 17.107,
+          "end": 17.384
+        },
+        {
+          "text": "is",
+          "start": 17.396,
+          "end": 17.5
+        },
+        {
+          "text": "the",
+          "start": 17.512,
+          "end": 17.604
+        },
+        {
+          "text": "cheap",
+          "start": 17.616,
+          "end": 17.894
+        }
+      ]
+    },
+    {
+      "start": 17.905,
+      "end": 19.688,
+      "text": "option and eating out is the luxury",
+      "words": [
+        {
+          "text": "option",
+          "start": 17.905,
+          "end": 18.264
+        },
+        {
+          "text": "and",
+          "start": 18.275,
+          "end": 18.391
+        },
+        {
+          "text": "eating",
+          "start": 18.403,
+          "end": 18.657
+        },
+        {
+          "text": "out",
+          "start": 18.669,
+          "end": 18.901
+        },
+        {
+          "text": "is",
+          "start": 18.912,
+          "end": 19.016
+        },
+        {
+          "text": "the",
+          "start": 19.028,
+          "end": 19.132
+        },
+        {
+          "text": "luxury",
+          "start": 19.143,
+          "end": 19.688
+        }
+      ]
+    },
+    {
+      "start": 20.486,
+      "end": 22.593,
+      "text": "In Vietnam it often runs the other",
+      "words": [
+        {
+          "text": "In",
+          "start": 20.486,
+          "end": 20.648
+        },
+        {
+          "text": "Vietnam",
+          "start": 20.66,
+          "end": 21.25
+        },
+        {
+          "text": "it",
+          "start": 21.516,
+          "end": 21.609
+        },
+        {
+          "text": "often",
+          "start": 21.62,
+          "end": 21.991
+        },
+        {
+          "text": "runs",
+          "start": 22.002,
+          "end": 22.245
+        },
+        {
+          "text": "the",
+          "start": 22.257,
+          "end": 22.35
+        },
+        {
+          "text": "other",
+          "start": 22.361,
+          "end": 22.593
+        }
+      ]
+    },
+    {
+      "start": 22.604,
+      "end": 23.287,
+      "text": "way around",
+      "words": [
+        {
+          "text": "way",
+          "start": 22.604,
+          "end": 22.755
+        },
+        {
+          "text": "around",
+          "start": 22.766,
+          "end": 23.287
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "And Vietnamese street",
+      "start": 0.096,
+      "end": 1.103
+    },
+    {
+      "text": "kitchens",
+      "start": 1.115,
+      "end": 1.531
+    },
+    {
+      "text": "are",
+      "start": 1.543,
+      "end": 1.67
+    },
+    {
+      "text": "built",
+      "start": 1.682,
+      "end": 1.925
+    },
+    {
+      "text": "to",
+      "start": 1.937,
+      "end": 2.029
+    },
+    {
+      "text": "hold",
+      "start": 2.041,
+      "end": 2.295
+    },
+    {
+      "text": "that",
+      "start": 2.307,
+      "end": 2.481
+    },
+    {
+      "text": "price",
+      "start": 2.492,
+      "end": 2.99
+    },
+    {
+      "text": "A",
+      "start": 3.785,
+      "end": 3.889
+    },
+    {
+      "text": "stall",
+      "start": 3.9,
+      "end": 4.259
+    },
+    {
+      "text": "sells",
+      "start": 4.271,
+      "end": 4.606
+    },
+    {
+      "text": "one",
+      "start": 4.618,
+      "end": 4.861
+    },
+    {
+      "text": "dish",
+      "start": 4.873,
+      "end": 5.324
+    },
+    {
+      "text": "It",
+      "start": 6.123,
+      "end": 6.296
+    },
+    {
+      "text": "cooks",
+      "start": 6.308,
+      "end": 6.609
+    },
+    {
+      "text": "that",
+      "start": 6.62,
+      "end": 6.782
+    },
+    {
+      "text": "dish",
+      "start": 6.794,
+      "end": 7.037
+    },
+    {
+      "text": "all",
+      "start": 7.049,
+      "end": 7.245
+    },
+    {
+      "text": "day",
+      "start": 7.257,
+      "end": 7.593
+    },
+    {
+      "text": "every",
+      "start": 7.812,
+      "end": 8.102
+    },
+    {
+      "text": "day",
+      "start": 8.113,
+      "end": 8.449
+    },
+    {
+      "text": "on",
+      "start": 8.681,
+      "end": 8.877
+    },
+    {
+      "text": "thin",
+      "start": 8.889,
+      "end": 9.155
+    },
+    {
+      "text": "margins",
+      "start": 9.167,
+      "end": 9.653
+    },
+    {
+      "text": "and",
+      "start": 9.664,
+      "end": 9.757
+    },
+    {
+      "text": "high",
+      "start": 9.768,
+      "end": 9.977
+    },
+    {
+      "text": "volume",
+      "start": 9.988,
+      "end": 10.521
+    },
+    {
+      "text": "Rent",
+      "start": 11.319,
+      "end": 11.597
+    },
+    {
+      "text": "is",
+      "start": 11.609,
+      "end": 11.748
+    },
+    {
+      "text": "low",
+      "start": 11.759,
+      "end": 12.118
+    },
+    {
+      "text": "overheads",
+      "start": 12.292,
+      "end": 12.801
+    },
+    {
+      "text": "are",
+      "start": 12.812,
+      "end": 12.928
+    },
+    {
+      "text": "light",
+      "start": 12.94,
+      "end": 13.264
+    },
+    {
+      "text": "and",
+      "start": 13.461,
+      "end": 13.553
+    },
+    {
+      "text": "the",
+      "start": 13.565,
+      "end": 13.657
+    },
+    {
+      "text": "queue",
+      "start": 13.669,
+      "end": 13.982
+    },
+    {
+      "text": "keeps",
+      "start": 13.993,
+      "end": 14.294
+    },
+    {
+      "text": "moving",
+      "start": 14.306,
+      "end": 14.745
+    },
+    {
+      "text": "In",
+      "start": 15.544,
+      "end": 15.694
+    },
+    {
+      "text": "most",
+      "start": 15.706,
+      "end": 15.984
+    },
+    {
+      "text": "of",
+      "start": 15.995,
+      "end": 16.042
+    },
+    {
+      "text": "the",
+      "start": 16.053,
+      "end": 16.134
+    },
+    {
+      "text": "world",
+      "start": 16.146,
+      "end": 16.528
+    },
+    {
+      "text": "cooking",
+      "start": 16.736,
+      "end": 17.037
+    },
+    {
+      "text": "at",
+      "start": 17.049,
+      "end": 17.095
+    },
+    {
+      "text": "home",
+      "start": 17.107,
+      "end": 17.384
+    },
+    {
+      "text": "is",
+      "start": 17.396,
+      "end": 17.5
+    },
+    {
+      "text": "the",
+      "start": 17.512,
+      "end": 17.604
+    },
+    {
+      "text": "cheap",
+      "start": 17.616,
+      "end": 17.894
+    },
+    {
+      "text": "option",
+      "start": 17.905,
+      "end": 18.264
+    },
+    {
+      "text": "and",
+      "start": 18.275,
+      "end": 18.391
+    },
+    {
+      "text": "eating",
+      "start": 18.403,
+      "end": 18.657
+    },
+    {
+      "text": "out",
+      "start": 18.669,
+      "end": 18.901
+    },
+    {
+      "text": "is",
+      "start": 18.912,
+      "end": 19.016
+    },
+    {
+      "text": "the",
+      "start": 19.028,
+      "end": 19.132
+    },
+    {
+      "text": "luxury",
+      "start": 19.143,
+      "end": 19.688
+    },
+    {
+      "text": "In",
+      "start": 20.486,
+      "end": 20.648
+    },
+    {
+      "text": "Vietnam",
+      "start": 20.66,
+      "end": 21.25
+    },
+    {
+      "text": "it",
+      "start": 21.516,
+      "end": 21.609
+    },
+    {
+      "text": "often",
+      "start": 21.62,
+      "end": 21.991
+    },
+    {
+      "text": "runs",
+      "start": 22.002,
+      "end": 22.245
+    },
+    {
+      "text": "the",
+      "start": 22.257,
+      "end": 22.35
+    },
+    {
+      "text": "other",
+      "start": 22.361,
+      "end": 22.593
+    },
+    {
+      "text": "way",
+      "start": 22.604,
+      "end": 22.755
+    },
+    {
+      "text": "around",
+      "start": 22.766,
+      "end": 23.287
+    }
+  ]
+}

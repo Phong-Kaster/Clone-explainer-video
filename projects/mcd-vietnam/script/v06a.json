@@ -1,0 +1,344 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 12.672,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 3.206,
+      "text": "A bahn-mee is twenty-five thousand dong A",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.096,
+          "end": 0.224
+        },
+        {
+          "text": "bahn-mee",
+          "start": 0.235,
+          "end": 0.733
+        },
+        {
+          "text": "is",
+          "start": 0.744,
+          "end": 0.883
+        },
+        {
+          "text": "twenty-five",
+          "start": 0.895,
+          "end": 1.462
+        },
+        {
+          "text": "thousand",
+          "start": 1.474,
+          "end": 1.89
+        },
+        {
+          "text": "dong",
+          "start": 1.902,
+          "end": 2.295
+        },
+        {
+          "text": "A",
+          "start": 3.09,
+          "end": 3.206
+        }
+      ]
+    },
+    {
+      "start": 3.218,
+      "end": 5.312,
+      "text": "full street meal runs thirty to fifty",
+      "words": [
+        {
+          "text": "full",
+          "start": 3.218,
+          "end": 3.461
+        },
+        {
+          "text": "street",
+          "start": 3.472,
+          "end": 3.75
+        },
+        {
+          "text": "meal",
+          "start": 3.762,
+          "end": 4.039
+        },
+        {
+          "text": "runs",
+          "start": 4.051,
+          "end": 4.363
+        },
+        {
+          "text": "thirty",
+          "start": 4.375,
+          "end": 4.676
+        },
+        {
+          "text": "to",
+          "start": 4.688,
+          "end": 4.803
+        },
+        {
+          "text": "fifty",
+          "start": 4.815,
+          "end": 5.312
+        }
+      ]
+    },
+    {
+      "start": 6.111,
+      "end": 8.819,
+      "text": "Against that shelf seventy-six thousand does not",
+      "words": [
+        {
+          "text": "Against",
+          "start": 6.111,
+          "end": 6.516
+        },
+        {
+          "text": "that",
+          "start": 6.528,
+          "end": 6.701
+        },
+        {
+          "text": "shelf",
+          "start": 6.713,
+          "end": 7.164
+        },
+        {
+          "text": "seventy-six",
+          "start": 7.396,
+          "end": 8.056
+        },
+        {
+          "text": "thousand",
+          "start": 8.067,
+          "end": 8.426
+        },
+        {
+          "text": "does",
+          "start": 8.438,
+          "end": 8.553
+        },
+        {
+          "text": "not",
+          "start": 8.565,
+          "end": 8.819
+        }
+      ]
+    },
+    {
+      "start": 8.831,
+      "end": 11.354,
+      "text": "read as fast food It reads as",
+      "words": [
+        {
+          "text": "read",
+          "start": 8.831,
+          "end": 9.028
+        },
+        {
+          "text": "as",
+          "start": 9.039,
+          "end": 9.167
+        },
+        {
+          "text": "fast",
+          "start": 9.178,
+          "end": 9.502
+        },
+        {
+          "text": "food",
+          "start": 9.514,
+          "end": 9.896
+        },
+        {
+          "text": "It",
+          "start": 10.694,
+          "end": 10.88
+        },
+        {
+          "text": "reads",
+          "start": 10.891,
+          "end": 11.238
+        },
+        {
+          "text": "as",
+          "start": 11.25,
+          "end": 11.354
+        }
+      ]
+    },
+    {
+      "start": 11.366,
+      "end": 11.863,
+      "text": "a treat",
+      "words": [
+        {
+          "text": "a",
+          "start": 11.366,
+          "end": 11.424
+        },
+        {
+          "text": "treat",
+          "start": 11.435,
+          "end": 11.863
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "A",
+      "start": 0.096,
+      "end": 0.224
+    },
+    {
+      "text": "bahn-mee",
+      "start": 0.235,
+      "end": 0.733
+    },
+    {
+      "text": "is",
+      "start": 0.744,
+      "end": 0.883
+    },
+    {
+      "text": "twenty-five",
+      "start": 0.895,
+      "end": 1.462
+    },
+    {
+      "text": "thousand",
+      "start": 1.474,
+      "end": 1.89
+    },
+    {
+      "text": "dong",
+      "start": 1.902,
+      "end": 2.295
+    },
+    {
+      "text": "A",
+      "start": 3.09,
+      "end": 3.206
+    },
+    {
+      "text": "full",
+      "start": 3.218,
+      "end": 3.461
+    },
+    {
+      "text": "street",
+      "start": 3.472,
+      "end": 3.75
+    },
+    {
+      "text": "meal",
+      "start": 3.762,
+      "end": 4.039
+    },
+    {
+      "text": "runs",
+      "start": 4.051,
+      "end": 4.363
+    },
+    {
+      "text": "thirty",
+      "start": 4.375,
+      "end": 4.676
+    },
+    {
+      "text": "to",
+      "start": 4.688,
+      "end": 4.803
+    },
+    {
+      "text": "fifty",
+      "start": 4.815,
+      "end": 5.312
+    },
+    {
+      "text": "Against",
+      "start": 6.111,
+      "end": 6.516
+    },
+    {
+      "text": "that",
+      "start": 6.528,
+      "end": 6.701
+    },
+    {
+      "text": "shelf",
+      "start": 6.713,
+      "end": 7.164
+    },
+    {
+      "text": "seventy-six",
+      "start": 7.396,
+      "end": 8.056
+    },
+    {
+      "text": "thousand",
+      "start": 8.067,
+      "end": 8.426
+    },
+    {
+      "text": "does",
+      "start": 8.438,
+      "end": 8.553
+    },
+    {
+      "text": "not",
+      "start": 8.565,
+      "end": 8.819
+    },
+    {
+      "text": "read",
+      "start": 8.831,
+      "end": 9.028
+    },
+    {
+      "text": "as",
+      "start": 9.039,
+      "end": 9.167
+    },
+    {
+      "text": "fast",
+      "start": 9.178,
+      "end": 9.502
+    },
+    {
+      "text": "food",
+      "start": 9.514,
+      "end": 9.896
+    },
+    {
+      "text": "It",
+      "start": 10.694,
+      "end": 10.88
+    },
+    {
+      "text": "reads",
+      "start": 10.891,
+      "end": 11.238
+    },
+    {
+      "text": "as",
+      "start": 11.25,
+      "end": 11.354
+    },
+    {
+      "text": "a",
+      "start": 11.366,
+      "end": 11.424
+    },
+    {
+      "text": "treat",
+      "start": 11.435,
+      "end": 11.863
+    }
+  ]
+}

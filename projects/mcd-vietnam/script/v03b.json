@@ -1,0 +1,364 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 15.888,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 2.839,
+      "text": "Measured by market share Jollibee holds twenty-two",
+      "words": [
+        {
+          "text": "Measured",
+          "start": 0.096,
+          "end": 0.49
+        },
+        {
+          "text": "by",
+          "start": 0.501,
+          "end": 0.617
+        },
+        {
+          "text": "market",
+          "start": 0.629,
+          "end": 0.976
+        },
+        {
+          "text": "share",
+          "start": 0.988,
+          "end": 1.358
+        },
+        {
+          "text": "Jollibee",
+          "start": 1.543,
+          "end": 2.041
+        },
+        {
+          "text": "holds",
+          "start": 2.052,
+          "end": 2.365
+        },
+        {
+          "text": "twenty-two",
+          "start": 2.376,
+          "end": 2.839
+        }
+      ]
+    },
+    {
+      "start": 2.851,
+      "end": 7.431,
+      "text": "percent Lotteria twenty-one and a half K",
+      "words": [
+        {
+          "text": "percent",
+          "start": 2.851,
+          "end": 3.383
+        },
+        {
+          "text": "Lotteria",
+          "start": 4.178,
+          "end": 4.815
+        },
+        {
+          "text": "twenty-one",
+          "start": 4.954,
+          "end": 5.532
+        },
+        {
+          "text": "and",
+          "start": 5.637,
+          "end": 5.741
+        },
+        {
+          "text": "a",
+          "start": 5.752,
+          "end": 5.787
+        },
+        {
+          "text": "half",
+          "start": 5.799,
+          "end": 6.319
+        },
+        {
+          "text": "K",
+          "start": 7.118,
+          "end": 7.431
+        }
+      ]
+    },
+    {
+      "start": 7.442,
+      "end": 11.1,
+      "text": "F C thirteen point four McDonald's holds",
+      "words": [
+        {
+          "text": "F",
+          "start": 7.442,
+          "end": 7.65
+        },
+        {
+          "text": "C",
+          "start": 7.662,
+          "end": 7.986
+        },
+        {
+          "text": "thirteen",
+          "start": 8.206,
+          "end": 8.727
+        },
+        {
+          "text": "point",
+          "start": 8.738,
+          "end": 8.981
+        },
+        {
+          "text": "four",
+          "start": 8.993,
+          "end": 9.421
+        },
+        {
+          "text": "McDonald's",
+          "start": 10.22,
+          "end": 10.822
+        },
+        {
+          "text": "holds",
+          "start": 10.833,
+          "end": 11.1
+        }
+      ]
+    },
+    {
+      "start": 11.111,
+      "end": 13.588,
+      "text": "seven point one Last of the big",
+      "words": [
+        {
+          "text": "seven",
+          "start": 11.111,
+          "end": 11.435
+        },
+        {
+          "text": "point",
+          "start": 11.447,
+          "end": 11.713
+        },
+        {
+          "text": "one",
+          "start": 11.725,
+          "end": 12.037
+        },
+        {
+          "text": "Last",
+          "start": 12.836,
+          "end": 13.194
+        },
+        {
+          "text": "of",
+          "start": 13.206,
+          "end": 13.275
+        },
+        {
+          "text": "the",
+          "start": 13.287,
+          "end": 13.368
+        },
+        {
+          "text": "big",
+          "start": 13.38,
+          "end": 13.588
+        }
+      ]
+    },
+    {
+      "start": 13.6,
+      "end": 15.081,
+      "text": "four eleven years in",
+      "words": [
+        {
+          "text": "four",
+          "start": 13.6,
+          "end": 13.958
+        },
+        {
+          "text": "eleven",
+          "start": 14.167,
+          "end": 14.491
+        },
+        {
+          "text": "years",
+          "start": 14.502,
+          "end": 14.792
+        },
+        {
+          "text": "in",
+          "start": 14.803,
+          "end": 15.081
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "Measured",
+      "start": 0.096,
+      "end": 0.49
+    },
+    {
+      "text": "by",
+      "start": 0.501,
+      "end": 0.617
+    },
+    {
+      "text": "market",
+      "start": 0.629,
+      "end": 0.976
+    },
+    {
+      "text": "share",
+      "start": 0.988,
+      "end": 1.358
+    },
+    {
+      "text": "Jollibee",
+      "start": 1.543,
+      "end": 2.041
+    },
+    {
+      "text": "holds",
+      "start": 2.052,
+      "end": 2.365
+    },
+    {
+      "text": "twenty-two",
+      "start": 2.376,
+      "end": 2.839
+    },
+    {
+      "text": "percent",
+      "start": 2.851,
+      "end": 3.383
+    },
+    {
+      "text": "Lotteria",
+      "start": 4.178,
+      "end": 4.815
+    },
+    {
+      "text": "twenty-one",
+      "start": 4.954,
+      "end": 5.532
+    },
+    {
+      "text": "and",
+      "start": 5.637,
+      "end": 5.741
+    },
+    {
+      "text": "a",
+      "start": 5.752,
+      "end": 5.787
+    },
+    {
+      "text": "half",
+      "start": 5.799,
+      "end": 6.319
+    },
+    {
+      "text": "K",
+      "start": 7.118,
+      "end": 7.431
+    },
+    {
+      "text": "F",
+      "start": 7.442,
+      "end": 7.65
+    },
+    {
+      "text": "C",
+      "start": 7.662,
+      "end": 7.986
+    },
+    {
+      "text": "thirteen",
+      "start": 8.206,
+      "end": 8.727
+    },
+    {
+      "text": "point",
+      "start": 8.738,
+      "end": 8.981
+    },
+    {
+      "text": "four",
+      "start": 8.993,
+      "end": 9.421
+    },
+    {
+      "text": "McDonald's",
+      "start": 10.22,
+      "end": 10.822
+    },
+    {
+      "text": "holds",
+      "start": 10.833,
+      "end": 11.1
+    },
+    {
+      "text": "seven",
+      "start": 11.111,
+      "end": 11.435
+    },
+    {
+      "text": "point",
+      "start": 11.447,
+      "end": 11.713
+    },
+    {
+      "text": "one",
+      "start": 11.725,
+      "end": 12.037
+    },
+    {
+      "text": "Last",
+      "start": 12.836,
+      "end": 13.194
+    },
+    {
+      "text": "of",
+      "start": 13.206,
+      "end": 13.275
+    },
+    {
+      "text": "the",
+      "start": 13.287,
+      "end": 13.368
+    },
+    {
+      "text": "big",
+      "start": 13.38,
+      "end": 13.588
+    },
+    {
+      "text": "four",
+      "start": 13.6,
+      "end": 13.958
+    },
+    {
+      "text": "eleven",
+      "start": 14.167,
+      "end": 14.491
+    },
+    {
+      "text": "years",
+      "start": 14.502,
+      "end": 14.792
+    },
+    {
+      "text": "in",
+      "start": 14.803,
+      "end": 15.081
+    }
+  ]
+}

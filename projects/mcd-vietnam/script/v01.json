@@ -1,0 +1,394 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 13.848,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 4.745,
+      "text": "Twenty-five thousand dong Or seventy-six thousand In",
+      "words": [
+        {
+          "text": "Twenty-five",
+          "start": 0.096,
+          "end": 0.663
+        },
+        {
+          "text": "thousand",
+          "start": 0.675,
+          "end": 1.126
+        },
+        {
+          "text": "dong",
+          "start": 1.138,
+          "end": 1.543
+        },
+        {
+          "text": "Or",
+          "start": 2.338,
+          "end": 2.512
+        },
+        {
+          "text": "seventy-six",
+          "start": 2.523,
+          "end": 3.206
+        },
+        {
+          "text": "thousand",
+          "start": 3.218,
+          "end": 3.785
+        },
+        {
+          "text": "In",
+          "start": 4.583,
+          "end": 4.745
+        }
+      ]
+    },
+    {
+      "start": 4.757,
+      "end": 7.06,
+      "text": "Vietnam that is the distance between lunch",
+      "words": [
+        {
+          "text": "Vietnam",
+          "start": 4.757,
+          "end": 5.382
+        },
+        {
+          "text": "that",
+          "start": 5.602,
+          "end": 5.741
+        },
+        {
+          "text": "is",
+          "start": 5.752,
+          "end": 5.856
+        },
+        {
+          "text": "the",
+          "start": 5.868,
+          "end": 5.972
+        },
+        {
+          "text": "distance",
+          "start": 5.984,
+          "end": 6.4
+        },
+        {
+          "text": "between",
+          "start": 6.412,
+          "end": 6.759
+        },
+        {
+          "text": "lunch",
+          "start": 6.771,
+          "end": 7.06
+        }
+      ]
+    },
+    {
+      "start": 7.072,
+      "end": 9.213,
+      "text": "and a decision One of them is",
+      "words": [
+        {
+          "text": "and",
+          "start": 7.072,
+          "end": 7.176
+        },
+        {
+          "text": "a",
+          "start": 7.188,
+          "end": 7.245
+        },
+        {
+          "text": "decision",
+          "start": 7.257,
+          "end": 7.801
+        },
+        {
+          "text": "One",
+          "start": 8.6,
+          "end": 8.808
+        },
+        {
+          "text": "of",
+          "start": 8.819,
+          "end": 8.9
+        },
+        {
+          "text": "them",
+          "start": 8.912,
+          "end": 9.097
+        },
+        {
+          "text": "is",
+          "start": 9.109,
+          "end": 9.213
+        }
+      ]
+    },
+    {
+      "start": 9.225,
+      "end": 10.428,
+      "text": "a bahn-mee from a cart on the",
+      "words": [
+        {
+          "text": "a",
+          "start": 9.225,
+          "end": 9.282
+        },
+        {
+          "text": "bahn-mee",
+          "start": 9.294,
+          "end": 9.734
+        },
+        {
+          "text": "from",
+          "start": 9.745,
+          "end": 9.907
+        },
+        {
+          "text": "a",
+          "start": 9.919,
+          "end": 9.977
+        },
+        {
+          "text": "cart",
+          "start": 9.988,
+          "end": 10.255
+        },
+        {
+          "text": "on",
+          "start": 10.266,
+          "end": 10.359
+        },
+        {
+          "text": "the",
+          "start": 10.37,
+          "end": 10.428
+        }
+      ]
+    },
+    {
+      "start": 10.44,
+      "end": 13.044,
+      "text": "corner The other is a Big Mac",
+      "words": [
+        {
+          "text": "corner",
+          "start": 10.44,
+          "end": 10.891
+        },
+        {
+          "text": "The",
+          "start": 11.69,
+          "end": 11.829
+        },
+        {
+          "text": "other",
+          "start": 11.84,
+          "end": 12.13
+        },
+        {
+          "text": "is",
+          "start": 12.141,
+          "end": 12.257
+        },
+        {
+          "text": "a",
+          "start": 12.268,
+          "end": 12.338
+        },
+        {
+          "text": "Big",
+          "start": 12.35,
+          "end": 12.581
+        },
+        {
+          "text": "Mac",
+          "start": 12.593,
+          "end": 13.044
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "Twenty-five",
+      "start": 0.096,
+      "end": 0.663
+    },
+    {
+      "text": "thousand",
+      "start": 0.675,
+      "end": 1.126
+    },
+    {
+      "text": "dong",
+      "start": 1.138,
+      "end": 1.543
+    },
+    {
+      "text": "Or",
+      "start": 2.338,
+      "end": 2.512
+    },
+    {
+      "text": "seventy-six",
+      "start": 2.523,
+      "end": 3.206
+    },
+    {
+      "text": "thousand",
+      "start": 3.218,
+      "end": 3.785
+    },
+    {
+      "text": "In",
+      "start": 4.583,
+      "end": 4.745
+    },
+    {
+      "text": "Vietnam",
+      "start": 4.757,
+      "end": 5.382
+    },
+    {
+      "text": "that",
+      "start": 5.602,
+      "end": 5.741
+    },
+    {
+      "text": "is",
+      "start": 5.752,
+      "end": 5.856
+    },
+    {
+      "text": "the",
+      "start": 5.868,
+      "end": 5.972
+    },
+    {
+      "text": "distance",
+      "start": 5.984,
+      "end": 6.4
+    },
+    {
+      "text": "between",
+      "start": 6.412,
+      "end": 6.759
+    },
+    {
+      "text": "lunch",
+      "start": 6.771,
+      "end": 7.06
+    },
+    {
+      "text": "and",
+      "start": 7.072,
+      "end": 7.176
+    },
+    {
+      "text": "a",
+      "start": 7.188,
+      "end": 7.245
+    },
+    {
+      "text": "decision",
+      "start": 7.257,
+      "end": 7.801
+    },
+    {
+      "text": "One",
+      "start": 8.6,
+      "end": 8.808
+    },
+    {
+      "text": "of",
+      "start": 8.819,
+      "end": 8.9
+    },
+    {
+      "text": "them",
+      "start": 8.912,
+      "end": 9.097
+    },
+    {
+      "text": "is",
+      "start": 9.109,
+      "end": 9.213
+    },
+    {
+      "text": "a",
+      "start": 9.225,
+      "end": 9.282
+    },
+    {
+      "text": "bahn-mee",
+      "start": 9.294,
+      "end": 9.734
+    },
+    {
+      "text": "from",
+      "start": 9.745,
+      "end": 9.907
+    },
+    {
+      "text": "a",
+      "start": 9.919,
+      "end": 9.977
+    },
+    {
+      "text": "cart",
+      "start": 9.988,
+      "end": 10.255
+    },
+    {
+      "text": "on",
+      "start": 10.266,
+      "end": 10.359
+    },
+    {
+      "text": "the",
+      "start": 10.37,
+      "end": 10.428
+    },
+    {
+      "text": "corner",
+      "start": 10.44,
+      "end": 10.891
+    },
+    {
+      "text": "The",
+      "start": 11.69,
+      "end": 11.829
+    },
+    {
+      "text": "other",
+      "start": 11.84,
+      "end": 12.13
+    },
+    {
+      "text": "is",
+      "start": 12.141,
+      "end": 12.257
+    },
+    {
+      "text": "a",
+      "start": 12.268,
+      "end": 12.338
+    },
+    {
+      "text": "Big",
+      "start": 12.35,
+      "end": 12.581
+    },
+    {
+      "text": "Mac",
+      "start": 12.593,
+      "end": 13.044
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 15.672,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.555,
+      "text": "And all three of them arrived in",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.096,
+          "end": 0.281
+        },
+        {
+          "text": "all",
+          "start": 0.293,
+          "end": 0.49
+        },
+        {
+          "text": "three",
+          "start": 0.501,
+          "end": 0.791
+        },
+        {
+          "text": "of",
+          "start": 0.802,
+          "end": 0.883
+        },
+        {
+          "text": "them",
+          "start": 0.895,
+          "end": 1.034
+        },
+        {
+          "text": "arrived",
+          "start": 1.045,
+          "end": 1.485
+        },
+        {
+          "text": "in",
+          "start": 1.497,
+          "end": 1.555
+        }
+      ]
+    },
+    {
+      "start": 1.566,
+      "end": 4.826,
+      "text": "the late nineteen nineties Fifteen years before",
+      "words": [
+        {
+          "text": "the",
+          "start": 1.566,
+          "end": 1.647
+        },
+        {
+          "text": "late",
+          "start": 1.659,
+          "end": 1.879
+        },
+        {
+          "text": "nineteen",
+          "start": 1.89,
+          "end": 2.284
+        },
+        {
+          "text": "nineties",
+          "start": 2.295,
+          "end": 2.874
+        },
+        {
+          "text": "Fifteen",
+          "start": 3.669,
+          "end": 4.201
+        },
+        {
+          "text": "years",
+          "start": 4.213,
+          "end": 4.502
+        },
+        {
+          "text": "before",
+          "start": 4.514,
+          "end": 4.826
+        }
+      ]
+    },
+    {
+      "start": 4.838,
+      "end": 6.944,
+      "text": "McDonald's while the market was still being",
+      "words": [
+        {
+          "text": "McDonald's",
+          "start": 4.838,
+          "end": 5.486
+        },
+        {
+          "text": "while",
+          "start": 5.694,
+          "end": 5.845
+        },
+        {
+          "text": "the",
+          "start": 5.856,
+          "end": 5.926
+        },
+        {
+          "text": "market",
+          "start": 5.938,
+          "end": 6.285
+        },
+        {
+          "text": "was",
+          "start": 6.296,
+          "end": 6.435
+        },
+        {
+          "text": "still",
+          "start": 6.447,
+          "end": 6.713
+        },
+        {
+          "text": "being",
+          "start": 6.725,
+          "end": 6.944
+        }
+      ]
+    },
+    {
+      "start": 6.956,
+      "end": 10.463,
+      "text": "formed McDonald's arrived in twenty fourteen at",
+      "words": [
+        {
+          "text": "formed",
+          "start": 6.956,
+          "end": 7.454
+        },
+        {
+          "text": "McDonald's",
+          "start": 8.252,
+          "end": 8.808
+        },
+        {
+          "text": "arrived",
+          "start": 8.819,
+          "end": 9.225
+        },
+        {
+          "text": "in",
+          "start": 9.236,
+          "end": 9.306
+        },
+        {
+          "text": "twenty",
+          "start": 9.317,
+          "end": 9.583
+        },
+        {
+          "text": "fourteen",
+          "start": 9.595,
+          "end": 10.162
+        },
+        {
+          "text": "at",
+          "start": 10.37,
+          "end": 10.463
+        }
+      ]
+    },
+    {
+      "start": 10.475,
+      "end": 12.268,
+      "text": "the tail end of Vietnam's fast food",
+      "words": [
+        {
+          "text": "the",
+          "start": 10.475,
+          "end": 10.556
+        },
+        {
+          "text": "tail",
+          "start": 10.567,
+          "end": 10.914
+        },
+        {
+          "text": "end",
+          "start": 10.926,
+          "end": 11.076
+        },
+        {
+          "text": "of",
+          "start": 11.088,
+          "end": 11.146
+        },
+        {
+          "text": "Vietnam's",
+          "start": 11.157,
+          "end": 11.655
+        },
+        {
+          "text": "fast",
+          "start": 11.667,
+          "end": 12.014
+        },
+        {
+          "text": "food",
+          "start": 12.025,
+          "end": 12.268
+        }
+      ]
+    },
+    {
+      "start": 12.28,
+      "end": 14.143,
+      "text": "boom with the same menu it sells",
+      "words": [
+        {
+          "text": "boom",
+          "start": 12.28,
+          "end": 12.569
+        },
+        {
+          "text": "with",
+          "start": 12.812,
+          "end": 12.928
+        },
+        {
+          "text": "the",
+          "start": 12.94,
+          "end": 13.032
+        },
+        {
+          "text": "same",
+          "start": 13.044,
+          "end": 13.322
+        },
+        {
+          "text": "menu",
+          "start": 13.333,
+          "end": 13.646
+        },
+        {
+          "text": "it",
+          "start": 13.657,
+          "end": 13.773
+        },
+        {
+          "text": "sells",
+          "start": 13.785,
+          "end": 14.143
+        }
+      ]
+    },
+    {
+      "start": 14.155,
+      "end": 14.861,
+      "text": "in Chicago",
+      "words": [
+        {
+          "text": "in",
+          "start": 14.155,
+          "end": 14.248
+        },
+        {
+          "text": "Chicago",
+          "start": 14.259,
+          "end": 14.861
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "And",
+      "start": 0.096,
+      "end": 0.281
+    },
+    {
+      "text": "all",
+      "start": 0.293,
+      "end": 0.49
+    },
+    {
+      "text": "three",
+      "start": 0.501,
+      "end": 0.791
+    },
+    {
+      "text": "of",
+      "start": 0.802,
+      "end": 0.883
+    },
+    {
+      "text": "them",
+      "start": 0.895,
+      "end": 1.034
+    },
+    {
+      "text": "arrived",
+      "start": 1.045,
+      "end": 1.485
+    },
+    {
+      "text": "in",
+      "start": 1.497,
+      "end": 1.555
+    },
+    {
+      "text": "the",
+      "start": 1.566,
+      "end": 1.647
+    },
+    {
+      "text": "late",
+      "start": 1.659,
+      "end": 1.879
+    },
+    {
+      "text": "nineteen",
+      "start": 1.89,
+      "end": 2.284
+    },
+    {
+      "text": "nineties",
+      "start": 2.295,
+      "end": 2.874
+    },
+    {
+      "text": "Fifteen",
+      "start": 3.669,
+      "end": 4.201
+    },
+    {
+      "text": "years",
+      "start": 4.213,
+      "end": 4.502
+    },
+    {
+      "text": "before",
+      "start": 4.514,
+      "end": 4.826
+    },
+    {
+      "text": "McDonald's",
+      "start": 4.838,
+      "end": 5.486
+    },
+    {
+      "text": "while",
+      "start": 5.694,
+      "end": 5.845
+    },
+    {
+      "text": "the",
+      "start": 5.856,
+      "end": 5.926
+    },
+    {
+      "text": "market",
+      "start": 5.938,
+      "end": 6.285
+    },
+    {
+      "text": "was",
+      "start": 6.296,
+      "end": 6.435
+    },
+    {
+      "text": "still",
+      "start": 6.447,
+      "end": 6.713
+    },
+    {
+      "text": "being",
+      "start": 6.725,
+      "end": 6.944
+    },
+    {
+      "text": "formed",
+      "start": 6.956,
+      "end": 7.454
+    },
+    {
+      "text": "McDonald's",
+      "start": 8.252,
+      "end": 8.808
+    },
+    {
+      "text": "arrived",
+      "start": 8.819,
+      "end": 9.225
+    },
+    {
+      "text": "in",
+      "start": 9.236,
+      "end": 9.306
+    },
+    {
+      "text": "twenty",
+      "start": 9.317,
+      "end": 9.583
+    },
+    {
+      "text": "fourteen",
+      "start": 9.595,
+      "end": 10.162
+    },
+    {
+      "text": "at",
+      "start": 10.37,
+      "end": 10.463
+    },
+    {
+      "text": "the",
+      "start": 10.475,
+      "end": 10.556
+    },
+    {
+      "text": "tail",
+      "start": 10.567,
+      "end": 10.914
+    },
+    {
+      "text": "end",
+      "start": 10.926,
+      "end": 11.076
+    },
+    {
+      "text": "of",
+      "start": 11.088,
+      "end": 11.146
+    },
+    {
+      "text": "Vietnam's",
+      "start": 11.157,
+      "end": 11.655
+    },
+    {
+      "text": "fast",
+      "start": 11.667,
+      "end": 12.014
+    },
+    {
+      "text": "food",
+      "start": 12.025,
+      "end": 12.268
+    },
+    {
+      "text": "boom",
+      "start": 12.28,
+      "end": 12.569
+    },
+    {
+      "text": "with",
+      "start": 12.812,
+      "end": 12.928
+    },
+    {
+      "text": "the",
+      "start": 12.94,
+      "end": 13.032
+    },
+    {
+      "text": "same",
+      "start": 13.044,
+      "end": 13.322
+    },
+    {
+      "text": "menu",
+      "start": 13.333,
+      "end": 13.646
+    },
+    {
+      "text": "it",
+      "start": 13.657,
+      "end": 13.773
+    },
+    {
+      "text": "sells",
+      "start": 13.785,
+      "end": 14.143
+    },
+    {
+      "text": "in",
+      "start": 14.155,
+      "end": 14.248
+    },
+    {
+      "text": "Chicago",
+      "start": 14.259,
+      "end": 14.861
+    }
+  ]
+}

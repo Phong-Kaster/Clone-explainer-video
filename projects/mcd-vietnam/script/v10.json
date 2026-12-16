@@ -1,0 +1,451 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "duration": 14.232,
+  "cues": [
+    {
+      "start": 0.096,
+      "end": 1.358,
+      "text": "All four of them are in Ho",
+      "words": [
+        {
+          "text": "All",
+          "start": 0.096,
+          "end": 0.374
+        },
+        {
+          "text": "four",
+          "start": 0.386,
+          "end": 0.663
+        },
+        {
+          "text": "of",
+          "start": 0.675,
+          "end": 0.756
+        },
+        {
+          "text": "them",
+          "start": 0.768,
+          "end": 0.953
+        },
+        {
+          "text": "are",
+          "start": 0.964,
+          "end": 1.08
+        },
+        {
+          "text": "in",
+          "start": 1.092,
+          "end": 1.184
+        },
+        {
+          "text": "Ho",
+          "start": 1.196,
+          "end": 1.358
+        }
+      ]
+    },
+    {
+      "start": 1.369,
+      "end": 4.236,
+      "text": "Chi Minh City Burger King has closed",
+      "words": [
+        {
+          "text": "Chi",
+          "start": 1.369,
+          "end": 1.543
+        },
+        {
+          "text": "Minh",
+          "start": 1.555,
+          "end": 1.786
+        },
+        {
+          "text": "City",
+          "start": 1.798,
+          "end": 2.203
+        },
+        {
+          "text": "Burger",
+          "start": 2.998,
+          "end": 3.333
+        },
+        {
+          "text": "King",
+          "start": 3.345,
+          "end": 3.657
+        },
+        {
+          "text": "has",
+          "start": 3.669,
+          "end": 3.843
+        },
+        {
+          "text": "closed",
+          "start": 3.854,
+          "end": 4.236
+        }
+      ]
+    },
+    {
+      "start": 4.248,
+      "end": 7.199,
+      "text": "every single outlet in Hanoi Tay Ho",
+      "words": [
+        {
+          "text": "every",
+          "start": 4.248,
+          "end": 4.479
+        },
+        {
+          "text": "single",
+          "start": 4.491,
+          "end": 4.873
+        },
+        {
+          "text": "outlet",
+          "start": 4.884,
+          "end": 5.243
+        },
+        {
+          "text": "in",
+          "start": 5.255,
+          "end": 5.359
+        },
+        {
+          "text": "Hanoi",
+          "start": 5.37,
+          "end": 5.833
+        },
+        {
+          "text": "Tay",
+          "start": 6.632,
+          "end": 6.875
+        },
+        {
+          "text": "Ho",
+          "start": 6.887,
+          "end": 7.199
+        }
+      ]
+    },
+    {
+      "start": 7.396,
+      "end": 10.718,
+      "text": "Ba Dinh Cau Giay all dark The",
+      "words": [
+        {
+          "text": "Ba",
+          "start": 7.396,
+          "end": 7.593
+        },
+        {
+          "text": "Dinh",
+          "start": 7.604,
+          "end": 7.986
+        },
+        {
+          "text": "Cau",
+          "start": 8.148,
+          "end": 8.368
+        },
+        {
+          "text": "Giay",
+          "start": 8.38,
+          "end": 8.877
+        },
+        {
+          "text": "all",
+          "start": 9.12,
+          "end": 9.317
+        },
+        {
+          "text": "dark",
+          "start": 9.329,
+          "end": 9.792
+        },
+        {
+          "text": "The",
+          "start": 10.59,
+          "end": 10.718
+        }
+      ]
+    },
+    {
+      "start": 10.729,
+      "end": 12.095,
+      "text": "only place left to buy one in",
+      "words": [
+        {
+          "text": "only",
+          "start": 10.729,
+          "end": 10.961
+        },
+        {
+          "text": "place",
+          "start": 10.972,
+          "end": 11.285
+        },
+        {
+          "text": "left",
+          "start": 11.296,
+          "end": 11.528
+        },
+        {
+          "text": "to",
+          "start": 11.539,
+          "end": 11.62
+        },
+        {
+          "text": "buy",
+          "start": 11.632,
+          "end": 11.806
+        },
+        {
+          "text": "one",
+          "start": 11.817,
+          "end": 12.037
+        },
+        {
+          "text": "in",
+          "start": 12.049,
+          "end": 12.095
+        }
+      ]
+    },
+    {
+      "start": 12.107,
+      "end": 13.414,
+      "text": "the capital is the airport",
+      "words": [
+        {
+          "text": "the",
+          "start": 12.107,
+          "end": 12.176
+        },
+        {
+          "text": "capital",
+          "start": 12.188,
+          "end": 12.639
+        },
+        {
+          "text": "is",
+          "start": 12.65,
+          "end": 12.778
+        },
+        {
+          "text": "the",
+          "start": 12.789,
+          "end": 12.859
+        },
+        {
+          "text": "airport",
+          "start": 12.87,
+          "end": 13.414
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "All",
+      "start": 0.096,
+      "end": 0.374
+    },
+    {
+      "text": "four",
+      "start": 0.386,
+      "end": 0.663
+    },
+    {
+      "text": "of",
+      "start": 0.675,
+      "end": 0.756
+    },
+    {
+      "text": "them",
+      "start": 0.768,
+      "end": 0.953
+    },
+    {
+      "text": "are",
+      "start": 0.964,
+      "end": 1.08
+    },
+    {
+      "text": "in",
+      "start": 1.092,
+      "end": 1.184
+    },
+    {
+      "text": "Ho",
+      "start": 1.196,
+      "end": 1.358
+    },
+    {
+      "text": "Chi",
+      "start": 1.369,
+      "end": 1.543
+    },
+    {
+      "text": "Minh",
+      "start": 1.555,
+      "end": 1.786
+    },
+    {
+      "text": "City",
+      "start": 1.798,
+      "end": 2.203
+    },
+    {
+      "text": "Burger",
+      "start": 2.998,
+      "end": 3.333
+    },
+    {
+      "text": "King",
+      "start": 3.345,
+      "end": 3.657
+    },
+    {
+      "text": "has",
+      "start": 3.669,
+      "end": 3.843
+    },
+    {
+      "text": "closed",
+      "start": 3.854,
+      "end": 4.236
+    },
+    {
+      "text": "every",
+      "start": 4.248,
+      "end": 4.479
+    },
+    {
+      "text": "single",
+      "start": 4.491,
+      "end": 4.873
+    },
+    {
+      "text": "outlet",
+      "start": 4.884,
+      "end": 5.243
+    },
+    {
+      "text": "in",
+      "start": 5.255,
+      "end": 5.359
+    },
+    {
+      "text": "Hanoi",
+      "start": 5.37,
+      "end": 5.833
+    },
+    {
+      "text": "Tay",
+      "start": 6.632,
+      "end": 6.875
+    },
+    {
+      "text": "Ho",
+      "start": 6.887,
+      "end": 7.199
+    },
+    {
+      "text": "Ba",
+      "start": 7.396,
+      "end": 7.593
+    },
+    {
+      "text": "Dinh",
+      "start": 7.604,
+      "end": 7.986
+    },
+    {
+      "text": "Cau",
+      "start": 8.148,
+      "end": 8.368
+    },
+    {
+      "text": "Giay",
+      "start": 8.38,
+      "end": 8.877
+    },
+    {
+      "text": "all",
+      "start": 9.12,
+      "end": 9.317
+    },
+    {
+      "text": "dark",
+      "start": 9.329,
+      "end": 9.792
+    },
+    {
+      "text": "The",
+      "start": 10.59,
+      "end": 10.718
+    },
+    {
+      "text": "only",
+      "start": 10.729,
+      "end": 10.961
+    },
+    {
+      "text": "place",
+      "start": 10.972,
+      "end": 11.285
+    },
+    {
+      "text": "left",
+      "start": 11.296,
+      "end": 11.528
+    },
+    {
+      "text": "to",
+      "start": 11.539,
+      "end": 11.62
+    },
+    {
+      "text": "buy",
+      "start": 11.632,
+      "end": 11.806
+    },
+    {
+      "text": "one",
+      "start": 11.817,
+      "end": 12.037
+    },
+    {
+      "text": "in",
+      "start": 12.049,
+      "end": 12.095
+    },
+    {
+      "text": "the",
+      "start": 12.107,
+      "end": 12.176
+    },
+    {
+      "text": "capital",
+      "start": 12.188,
+      "end": 12.639
+    },
+    {
+      "text": "is",
+      "start": 12.65,
+      "end": 12.778
+    },
+    {
+      "text": "the",
+      "start": 12.789,
+      "end": 12.859
+    },
+    {
+      "text": "airport",
+      "start": 12.87,
+      "end": 13.414
+    }
+  ]
+}
