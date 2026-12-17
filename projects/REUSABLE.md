@@ -17,7 +17,7 @@ and calls `mount()`; nothing else is written per episode.
 | ✅ | `swiss-kinetic/swiss-kinetic.js` | 5 | Chapter cards, thesis statements, closers. Any number of beats, any runtime. |
 | ✅ | `kinetic-data-poster/kinetic-data-poster.js` | 4 | Ranked bars with a headline total; two-disc share comparison. Any card count, any runtime, minority or majority subject. |
 | ✅ | `border-microcartography/border-map.js` + `vietnam-atlas.js` | 3 | Any country map: procedural relief, true lon/lat projection, highlighted host country, city dots, red caption bar. |
-| ⬜ | `infographics-flat-motion/` | 3 | Characters explaining a mechanism |
+| 🔄 | `infographics-flat-motion/` | 3 | Characters explaining a mechanism. DNA skin + outline done (`templates/_dna/channel-dna.js`); the rig and the five sets still have to come out of the demo into a CONFIG module. |
 | ⬜ | `polymatter-vector-econ/` | 2 | Two-value price comparison |
 
 **Why these are reusable, not just copies:** each removes a hardcoded limit from the upstream
@@ -65,10 +65,43 @@ belts (Annamite chain, northern highlands, Yunnan edge, Thai/Burmese ranges) tha
 procedural terrain generator needs. Any future Vietnam episode imports it unchanged; another
 country is the same recipe with a different country name in the extraction script.
 
+### Channel DNA — the house look, decided once
+
+`templates/_dna/channel-dna.js` holds the channel's visual identity as a layer applied over a
+style's own drawing calls, not as redrawn art. Three knobs and a palette:
+
+- **Palette snap.** Every fill in a frame — figures, sets, props, sky — is mapped to its
+  nearest entry in a fixed 20-colour list. One lever re-skins a whole scene, and two unrelated
+  scenes come out looking like the same channel. It is by far the cheapest identity lever found.
+- **`INKED()` silhouette outline.** The group is rendered offscreen, tinted, and stamped in a
+  ring behind the clean copy.
+- **`head` / `hand` multipliers**, and a `flatten` flag that drops the translucent shade/light
+  overlays.
+
+**Why an outline and not just a palette:** `@TheInfographicsShow`'s single clearest signature
+is that it has *no* outlines. A restyle that only changes colour still reads as that channel —
+this was visible side by side in the probe (variant D vs variant E). Adding an outline changes
+the identity at the structural level, which is also the answer to the "can we be sued" question:
+style is not copyrightable and the template contains none of their assets, but looking like a
+clone farm is a channel problem regardless of the law.
+
+Three findings that cost a render each:
+
+| Finding | Why |
+| --- | --- |
+| **A palette needs its mid desaturated band** | Without `#75606B` / `#5A6472` / `#4F4A55` / `#343B44`, suit lapel trims (`#374867`, `#795362`) find no near neighbour and snap into the dark end of the skin ramp — brown wedges on every shoulder. |
+| **A palette needs a colour for whatever the episode draws** | Food pulled entirely into brick until `#D9A24B` (crumb) and `#6E8B5E` (herb) were added. Budget one or two palette slots per new subject. |
+| **Stamp outlines on whole pixels, and clear the scratch canvas whole** | Fractional `drawImage` destinations make the resampler reach outside the sub-rectangle and pick up the previous group's pixels — a hard vertical seam across the frame. Blit narrow, clear wide. |
+
+`INKED()` takes the group's box in local coordinates and blits only that rectangle. The
+full-frame version was 20 full 1920×1080 copies *per figure* — fine for stills, far too slow for
+a 6-minute render.
+
 ## 3 · Tooling
 
 | Status | Asset | Note |
 | --- | --- | --- |
+| ✅ | `projects/_tools/restyle_flat_motion.py` | Applies the channel DNA to the upstream flat-motion demo (never editing it in place) and optionally swaps its five shots for a scene file. Scaffolding until the real CONFIG template exists. |
 | ✅ | `projects/_tools/assemble.py` | Builds a film from `seg:beat` pairs — renders each segment silently, lays every narration clip on **one continuous audio timeline**, masters it with a single BGM bed plus Foley at the cuts, then concats and muxes. One bed across the whole film is why music does not restart at each cut. Works for a full episode or any preview subset. |
 
 ## 4 · Engine patches

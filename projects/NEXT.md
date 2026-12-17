@@ -1,4 +1,4 @@
-# Where we stopped — 2026-12-16
+# Where we stopped — 2026-12-17
 
 Branch `studio`. `main` mirrors upstream and holds none of our work.
 Sync is `git fetch upstream && git checkout main && git merge --ff-only upstream/main && git push origin main && git checkout studio && git merge main`.
@@ -14,8 +14,11 @@ Target length 5:35 (335.1s), measured from the narration, not guessed. See `mcd-
 | `swiss-kinetic` | s02, s07b, s08, s12, s14 | ✅ built, retimed |
 | `kinetic-data-poster` | s03a, s03b, s05, s09 | ✅ built |
 | `border-microcartography` | s04, s10, s13 | ✅ built |
-| **`polymatter-vector-econ`** | **s01, s06a** | ⬜ **template not built** |
-| **`oversimplified-history-stage`** | **s06b, s07a, s11** | ⬜ **template not built** |
+| **`infographics-flat-motion`** | **s01, s06a, s06b, s07a, s11** | ⬜ **DNA skin done, template not built** |
+
+`polymatter-vector-econ` and `oversimplified-history-stage` are **out of the DNA** as of
+2026-12-17 — see the decision below. All five of their segments were unbuilt, so the swap cost
+nothing.
 
 Narration for all 17 is written and measured (`mcd-vietnam/script/`). The `.wav` files are
 gitignored — regenerate with:
@@ -37,16 +40,42 @@ python projects/_tools/assemble.py projects/mcd-vietnam out/preview.mp4 \
 
 ### Next action
 
-Build the last two templates, then the five remaining segments, then assemble all 17.
-Roughly half a day.
-
-**One decision is already made and not yet applied:** `infographics-flat-motion` (collection 02,
-Viral Shorts) is replaced by **`oversimplified-history-stage`** (collection 05, @OverSimplified
-9.71M) for s06b, s07a and s11. Those three segments were never built, so the swap costs nothing
-and moves the DNA further into the collection that actually matches the niche. Probe its chapters
-with poster frames before committing, per the rule in `REUSABLE.md`.
+Build `templates/infographics-flat-motion/` — lift the character rig and the five sets
+(`bank`, `hearing`, `market`, `lesson`, `payoff`) out of the upstream demo into a module a
+segment drives from a CONFIG, the way the other three templates work. The DNA skin it will
+wear is already done and committed. Then the five remaining segments, then assemble all 17.
 
 ---
+
+## Decisions taken on 2026-12-17 (do not relitigate)
+
+**`infographics-flat-motion` is the character slot, carrying five segments instead of three.**
+Seven 2D styles were rendered and compared frame by frame (contact sheets regenerable via
+`projects/_tools/restyle_flat_motion.py`). It is the only one whose rig takes wrist coordinates
+and solves the elbow, has `talk`/`blink`/`angry`/`lean`, and ships a named reusable cast — i.e.
+the only one that can carry recurring characters across episodes. Its two defects are fixed by
+config, not code: the default hand is a plain circle at radius 32 (now ×0.58) and there is no
+walk cycle (not needed — flat-vector explainers stage, they do not walk).
+
+**`polymatter-vector-econ` and `oversimplified-history-stage` leave the DNA.** The first bakes
+a Walmart spark and a tortilla bag into chapter 1; the second's maps are hand-drawn schematics
+with no lon/lat, so pointing them at Vietnam means redrawing by hand. Both were already flagged
+in this file; with a working character slot neither earns its remaining segments.
+
+**The channel's look is variant E** — 7px ink outline, restrained slate/brick/bone palette,
+shading flattened. Recorded in `templates/_dna/channel-dna.js`; the reasoning, and the three
+palette findings that cost a render each, are in `REUSABLE.md`.
+
+**Style imitation is a brand problem, not a legal one.** Copyright does not protect style, and
+the template contains no upstream assets — it is procedural code. The real risk is looking like
+one of the many AI channels using that same un-outlined flat look, which is why the outline
+matters. Separate and real: do not copy a channel's *name*, logo or thumbnail formula.
+
+**Topic choice is not gated on novelty.** Rejecting well-covered subjects (Nokia, Blockbuster,
+IKEA) was wrong — recommendation needs proven demand, and for a channel with no history a
+familiar title is easier, not harder. The moat is the pipeline and the local knowledge, not the
+subject. The test is "what does our version do better, and is it visible in the thumbnail?"
+Angle, not event, is what has to be fresh.
 
 ## Decisions taken on 2026-12-16 (do not relitigate)
 
@@ -87,3 +116,22 @@ templates, and keeps the local-knowledge moat. Sourced already.
 **Still worth adding later:** `empire-territory-timelapse` (@RealLifeLore) — "Market Conquest Map
 Timelapse", built for regional rollout timelines. Exactly this niche's recurring shot. Needs rewiring
 onto a projection, but `vietnam-atlas.js` already exists. ~1 day. Defer to episode 02+.
+
+---
+
+## Episode 01 thumbnail
+
+`projects/mcd-vietnam/thumbnail/scene.js`, rendered with:
+
+```bash
+python projects/_tools/restyle_flat_motion.py out/thumbnail/mcd.html     --scene projects/mcd-vietnam/thumbnail/scene.js
+node core/render/render-video.mjs out/thumbnail/mcd.html --poster out/thumbnail/mcd.webp
+```
+
+Two headline options were rendered: *"McDONALD'S / LOST VIETNAM"* and *"IT BEAT / McDONALD'S"*.
+**Prefer the second.** McDonald's has not left Vietnam — it missed its own 100-store target
+badly, which is not the same thing, and an overstated thumbnail is the cheapest possible way
+for a new channel to lose an argument in its own comments.
+
+**Unverified:** the ₫25,000 bánh mì price on the tag comes from `RESEARCH.md` and has not been
+re-sourced. Check it before publishing.
